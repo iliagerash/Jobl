@@ -59,6 +59,7 @@ Resume extraction (paying candidates):
 - [Sync Worker](#sync-worker)
 - [Resume XML Import](#resume-xml-import)
 - [Production Deployment](#production-deployment)
+  - [Deploying updates / restarting](#deploying-updates--restarting)
 
 ---
 
@@ -1082,7 +1083,7 @@ sudo systemctl start jobl-api
 sudo systemctl status jobl-api
 ```
 
-The service runs as `webadmin` on `127.0.0.1:8001` with 2 Uvicorn workers.
+The service runs as `webadmin` on `0.0.0.0:8001` with 4 Uvicorn workers (see `deploy/jobl-api.service`). It is enabled at boot and restarted automatically on failure (`Restart=on-failure`, 5s delay). nginx proxies `api.jobl.ai` to `127.0.0.1:8001`.
 
 ### 4. Configure nginx + TLS
 
@@ -1107,6 +1108,37 @@ mkdir -p /home/webadmin/Jobl/logs
 # Example cron: import resume XML feeds hourly
 40 * * * * cd /home/webadmin/Jobl/api.jobl.ai && .venv/bin/jobl-sync-resumes >> /home/webadmin/Jobl/logs/jobl-sync-resumes.log 2>&1
 ```
+
+### Deploying updates / restarting
+
+Production (`46.224.133.10`) runs the API only via the `jobl-api` systemd service: no pm2, supervisor or screen. The app directory is a git checkout of this repo.
+
+```bash
+cd /home/webadmin/Jobl/api.jobl.ai
+git pull
+.venv/bin/pip install -e ".[ml]"      # only if dependencies changed
+.venv/bin/alembic upgrade head        # only if there are new migrations
+sudo systemctl restart jobl-api
+sudo systemctl status jobl-api
+sudo journalctl -u jobl-api -f        # watch startup / model loading
+```
+
+Other service commands:
+
+```bash
+sudo systemctl stop jobl-api
+sudo systemctl start jobl-api
+```
+
+If you change `deploy/jobl-api.service`, copy it again and reload systemd before restarting:
+
+```bash
+sudo cp deploy/jobl-api.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl restart jobl-api
+```
+
+Changes to `.env` take effect only after a restart. Startup loads all models into every worker (about 13 GB in total with 4 workers), so the API takes a while before it answers requests.
 
 ### Logs
 
