@@ -18,7 +18,7 @@ Job board flow (direct submissions):
           → stored in board's MariaDB VECTOR(1024) column
 
 Resume extraction (paying candidates):
-  Job board → OpenAI API (gpt-5-nano) with locked extraction prompt
+  Job board → OpenAI API (gpt-6-luna) with locked extraction prompt
             → 18 structured fields (not self-hosted)
 ```
 

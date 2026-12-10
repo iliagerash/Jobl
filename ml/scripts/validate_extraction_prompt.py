@@ -210,7 +210,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Validate the Component 3 extraction prompt against sample jobs via OpenAI")
     parser.add_argument("--input", default="ml/data/interim/jobs.jsonl", help="JSONL file to sample from")
     parser.add_argument("--limit", type=int, default=20, help="Number of samples to test (default: 20)")
-    parser.add_argument("--model", default="gpt-5-nano", help="OpenAI model to use (default: gpt-5-nano)")
+    parser.add_argument("--model", default="gpt-6-luna", help="OpenAI model to use (default: gpt-6-luna)")
     parser.add_argument("--api-key", default=None, help="OpenAI API key (default: OPENAI_API_KEY env var)")
     parser.add_argument("--debug", action="store_true", help="Print full prompts and responses")
     args = parser.parse_args()

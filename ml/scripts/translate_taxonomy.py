@@ -2,7 +2,7 @@
 translate_taxonomy.py
 ──────────────────────
 Add a translation of the reviewed taxonomy into a new language, using
-OpenAI (gpt-5-nano by default — same model review_taxonomy.py uses).
+OpenAI (gpt-6-luna by default — same model review_taxonomy.py uses).
 
 Submits keywords in batches, asks the model for a natural, standard
 job-title translation of each "en" entry, and writes the result back
@@ -114,7 +114,7 @@ def main():
     parser.add_argument("--lang", required=True, help="Target language code, e.g. 'gr' (matches app/services/language.py codes)")
     parser.add_argument("--lang-name", required=True, help="Target language name for the prompt, e.g. 'Greek'")
     parser.add_argument("--batch-size", type=int, default=50)
-    parser.add_argument("--model", default="gpt-5-nano")
+    parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--dry-run", action="store_true", help="Preview the first batch's prompt, make no API calls")
     args = parser.parse_args()
 

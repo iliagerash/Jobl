@@ -1,7 +1,7 @@
 """
 review_taxonomy.py
 ───────────────────
-Review and fix taxonomy keywords using OpenAI API (gpt-5-nano).
+Review and fix taxonomy keywords using OpenAI API (gpt-6-luna).
 Submits keywords in batches of 50, asks the model to:
 - Flag and fix generic titles (e.g. "Specialist" → "HR Specialist")
 - Fix inaccurate French translations
@@ -13,7 +13,7 @@ Usage:
     python -u ml/scripts/review_taxonomy.py
     python -u ml/scripts/review_taxonomy.py --dry-run
     python -u ml/scripts/review_taxonomy.py --batch-size 50
-    python -u ml/scripts/review_taxonomy.py --model gpt-5-nano
+    python -u ml/scripts/review_taxonomy.py --model gpt-6-luna
 
 Outputs:
     ml/data/taxonomy/taxonomy_reviewed.json
@@ -128,7 +128,7 @@ def main():
     parser = argparse.ArgumentParser(description="Review taxonomy with OpenAI")
     parser.add_argument("--taxonomy-dir", default=TAXONOMY_DIR)
     parser.add_argument("--batch-size", type=int, default=50)
-    parser.add_argument("--model", default="gpt-5-nano")
+    parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
