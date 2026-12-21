@@ -1,43 +1,80 @@
 import logging
-import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any
 
+import httpx
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
 
 from app.services.language import detect_language_code
 
 logger = logging.getLogger("jobl.sync")
 
+# Each run starts this far below its cursor: the Parser gives ids at insert and commits can
+# land out of order, so a job committed late would otherwise be skipped; the upsert into
+# `jobs` is idempotent (the Parser's MIGRATION_PLAN.md §3.10).
+OVERLAP = 1000
+ATTEMPTS = 4
+
 
 @dataclass
 class SyncResult:
     fetched: int
-    marked_exported: int
+    marked_exported: int  # kept for the log line: the Parser keeps no export marker any more
     upserted: int
+
+
+class ExportApi:
+    """The Parser's /export/v1/all/jobs: every job of a market above a cursor, oldest first."""
+
+    def __init__(self, base_url: str, token: str, ca_file: str) -> None:
+        self.client = httpx.Client(
+            base_url=base_url.rstrip("/"),
+            headers={"Authorization": f"Bearer {token}"},
+            verify=ca_file,
+            timeout=120,
+        )
+
+    def page(self, market: str, after_id: int, limit: int) -> dict[str, Any]:
+        last: Exception | None = None
+        for attempt in range(ATTEMPTS):
+            try:
+                r = self.client.get(
+                    "/export/v1/all/jobs", params={"market": market, "after_id": after_id, "limit": limit}
+                )
+                if r.status_code in (401, 403, 404, 422):
+                    r.raise_for_status()  # no retry: the token, the allowlist or the market is wrong
+                r.raise_for_status()
+                return r.json()
+            except httpx.HTTPStatusError as e:
+                if e.response.status_code in (401, 403, 404, 422):
+                    raise
+                last = e
+            except httpx.HTTPError as e:
+                last = e
+            time.sleep(5 * (attempt + 1))
+        raise RuntimeError(f"export API unreachable for {market}: {last}")
+
+    def close(self) -> None:
+        self.client.close()
 
 
 class SyncWorker:
     def __init__(
         self,
-        source_db_driver: str,
-        source_db_host: str,
-        source_db_port: int,
-        source_db_user: str,
-        source_db_password: str,
-        source_db_ssl_disabled: bool,
+        export_url: str,
+        export_token: str,
+        ca_file: str,
         target_database_url: str,
         export_destination: str,
     ) -> None:
-        self.source_db_driver = source_db_driver
-        self.source_db_host = source_db_host
-        self.source_db_port = source_db_port
-        self.source_db_user = source_db_user
-        self.source_db_password = source_db_password
-        self.source_db_ssl_disabled = source_db_ssl_disabled
+        self.export_url = export_url
+        self.export_token = export_token
+        self.ca_file = ca_file
         self.target_database_url = target_database_url
-        self.export_destination = export_destination
+        self.export_destination = export_destination  # the cursor's key in sync_state
 
     def run_once(
         self,
@@ -46,17 +83,7 @@ class SyncWorker:
         only_countries: set[str] | None = None,
         resync: bool = False,
     ) -> SyncResult:
-        logger.info(
-            "sync iteration started batch_size=%s destination=%s",
-            batch_size,
-            self.export_destination,
-        )
-        logger.info(
-            "source_db_host=%s source_db_port=%s source_db_user=%s",
-            self.source_db_host,
-            self.source_db_port,
-            self.source_db_user,
-        )
+        logger.info("sync iteration started batch_size=%s source=%s", batch_size, self.export_url)
         logger.info("target_db=%s", self._redact_url(self.target_database_url))
         source_countries = self._load_source_countries()
         if only_dbs:
@@ -64,181 +91,62 @@ class SyncWorker:
         if only_countries:
             normalised = {c.strip().upper() for c in only_countries}
             source_countries = [
-                c for c in source_countries
-                if self._normalize_country_code(c.get("country_code")) in normalised
+                c for c in source_countries if self._normalize_country_code(c.get("country_code")) in normalised
             ]
         logger.info("source countries loaded count=%s", len(source_countries))
-        if source_countries:
-            logger.info("source dbs=%s", ", ".join(c["db_name"] for c in source_countries))
 
         total_fetched = 0
         total_upserted = 0
-        total_marked_exported = 0
-
+        api = ExportApi(self.export_url, self.export_token, self.ca_file)
         target_engine = create_engine(self.target_database_url, pool_pre_ping=True)
         try:
             for country in source_countries:
-                db_name = str(country["db_name"])
-                default_country_code = self._normalize_country_code(country.get("country_code"))
-                default_currency = self._normalize_currency(country.get("currency"))
+                db_name = str(country["db_name"])  # the Parser's market code
                 config = country.get("config")
-                last_job_id = 0 if resync else self._get_last_job_id(target_engine=target_engine, source_db=db_name)
-
-                source_engine = self._create_source_engine(db_name)
+                cursor = 0 if resync else self._get_last_job_id(target_engine=target_engine, source_db=db_name)
+                after_id = max(0, cursor - OVERLAP)
+                fetched = upserted = skipped = batches = 0
                 try:
-                    require_country_code_from_city = self.country_code_in_city_enabled(config)
-                    has_city_country_code_column = self._city_has_country_code_column(source_engine, db_name)
-                    use_country_code_from_city = require_country_code_from_city and has_city_country_code_column
-                    if require_country_code_from_city and not has_city_country_code_column:
-                        logger.warning(
-                            "country_code_in_city enabled but `city.country_code` column not found db=%s; skipping country",
-                            db_name,
-                        )
-                        continue
-
-                    has_job_category_column = self._column_exists(source_engine, db_name, "job", "category")
-                    has_job_category_id_column = self._column_exists(source_engine, db_name, "job", "category_id")
-                    has_job_destination_column = self._column_exists(source_engine, db_name, "job", "destination")
-                    has_job_destination_job_id_column = self._column_exists(source_engine, db_name, "job", "destination_job_id")
-                    has_job_prediction_columns = self._column_exists(source_engine, db_name, "job", "keyword_title")
-
-                    prefer_currency_from_job = self.currency_in_job_enabled(config)
-                    has_job_salary_currency_column = self._job_has_salary_currency_column(source_engine, db_name)
-                    use_currency_from_job = prefer_currency_from_job and has_job_salary_currency_column
-                    if prefer_currency_from_job and not has_job_salary_currency_column:
-                        logger.warning(
-                            "currency_in_job enabled but `job.salary_currency` column not found db=%s; using source_countries.currency",
-                            db_name,
-                        )
-
-                    region_city_column = self.region_in_city_column(config)
-                    use_region_from_city = False
-                    if region_city_column:
-                        has_city_region_column = self._column_exists(source_engine, db_name, "city", region_city_column)
-                        use_region_from_city = has_city_region_column
-                        if not has_city_region_column:
-                            logger.warning(
-                                "region_in_city column not found db=%s column=%s; falling back to region table",
-                                db_name,
-                                region_city_column,
-                            )
-                            region_city_column = None
-                    if not region_city_column:
-                        region_city_column = "region"
-                        use_region_from_city = self._column_exists(source_engine, db_name, "city", region_city_column)
-
-                    if config and isinstance(config, dict) and "region_in_city" in config and not use_region_from_city:
-                        logger.warning(
-                            "region_in_city configured but city column unavailable db=%s; falling back to region table",
-                            db_name,
-                        )
-                    has_region_table = self._table_exists(source_engine, db_name, "region")
-                    has_city_region_id = self._column_exists(source_engine, db_name, "city", "region_id")
-                    use_region_join = (not use_region_from_city) and has_region_table and has_city_region_id
-
-                    if not use_region_from_city and not use_region_join:
-                        logger.warning(
-                            "no region source available db=%s (no city.region and no region table join path)",
-                            db_name,
-                        )
-
-                    country_fetched = 0
-                    country_upserted = 0
-                    country_marked = 0
-                    country_skipped = 0
-                    batch_no = 0
-
                     while True:
-                        raw_rows = self._fetch_source_rows(
-                            source_engine=source_engine,
-                            batch_size=batch_size,
-                            use_country_code_from_city=use_country_code_from_city,
-                            use_currency_from_job=use_currency_from_job,
-                            use_region_from_city=use_region_from_city,
-                            region_city_column=region_city_column,
-                            use_region_join=use_region_join,
-                            has_category_column=has_job_category_column,
-                            has_category_id_column=has_job_category_id_column,
-                            has_destination_column=has_job_destination_column,
-                            has_destination_job_id_column=has_job_destination_job_id_column,
-                            has_prediction_columns=has_job_prediction_columns,
-                            last_job_id=last_job_id,
-                            skip_export_filter=resync,
-                        )
-                        if not raw_rows:
+                        page = api.page(db_name, after_id, batch_size)
+                        jobs = page.get("jobs") or []
+                        if not jobs:
                             break
-
-                        process_rows, skipped_count = self._filter_rows_for_country_code_requirement(
-                            raw_rows=raw_rows,
-                            require_country_code_from_city=require_country_code_from_city,
+                        rows, skip = self._filter_rows_for_country_code_requirement(
+                            jobs, self.country_code_in_city_enabled(config)
                         )
-
-                        jobs_payload = self._build_jobs_payload(
-                            raw_rows=process_rows,
+                        payload = self._build_jobs_payload(
+                            rows=rows,
                             source_db=db_name,
-                            default_country_code=default_country_code,
-                            default_currency=default_currency,
-                            use_country_code_from_city=use_country_code_from_city,
-                            use_currency_from_job=use_currency_from_job,
-                            has_category_column=has_job_category_column,
-                            has_category_id_column=has_job_category_id_column,
-                            has_destination_column=has_job_destination_column,
-                            has_destination_job_id_column=has_job_destination_job_id_column,
-                            has_prediction_columns=has_job_prediction_columns,
+                            default_country_code=self._normalize_country_code(country.get("country_code")),
+                            default_currency=self._normalize_currency(country.get("currency")),
+                            currency_in_job=self.currency_in_job_enabled(config),
                         )
-
-                        self._upsert_jobs(target_engine=target_engine, payload=jobs_payload)
-                        self._mark_exported(source_engine=source_engine, raw_rows=process_rows)
-                        last_job_id = max(int(row["id"]) for row in raw_rows)
-                        self._set_last_job_id(
-                            target_engine=target_engine,
-                            source_db=db_name,
-                            last_job_id=last_job_id,
-                        )
-
-                        batch_no += 1
-                        fetched_count = len(raw_rows)
-                        processed_count = len(process_rows)
-                        country_fetched += fetched_count
-                        country_upserted += processed_count
-                        country_marked += processed_count
-                        country_skipped += skipped_count
+                        self._upsert_jobs(target_engine=target_engine, payload=payload)
+                        after_id = int(page.get("last_id") or jobs[-1]["id"])
+                        if after_id > cursor:
+                            cursor = after_id
+                            self._set_last_job_id(target_engine=target_engine, source_db=db_name, last_job_id=cursor)
+                        batches += 1
+                        fetched += len(jobs)
+                        upserted += len(payload)
+                        skipped += skip
                         logger.info(
-                            "batch progress db=%s batch=%s fetched=%s processed=%s skipped=%s totals(fetched=%s, upserted=%s, marked=%s, skipped=%s)",
-                            db_name,
-                            batch_no,
-                            fetched_count,
-                            processed_count,
-                            skipped_count,
-                            country_fetched,
-                            country_upserted,
-                            country_marked,
-                            country_skipped,
+                            "batch progress db=%s batch=%s fetched=%s totals(fetched=%s, upserted=%s, skipped=%s)",
+                            db_name, batches, len(jobs), fetched, upserted, skipped,
                         )
-
                     logger.info(
-                        "country sync completed db=%s fetched=%s upserted=%s marked_exported=%s skipped=%s",
-                        db_name,
-                        country_fetched,
-                        country_upserted,
-                        country_marked,
-                        country_skipped,
+                        "country sync completed db=%s fetched=%s upserted=%s skipped=%s cursor=%s",
+                        db_name, fetched, upserted, skipped, cursor,
                     )
-                    total_fetched += country_fetched
-                    total_upserted += country_upserted
-                    total_marked_exported += country_marked
+                    total_fetched += fetched
+                    total_upserted += upserted
                 except Exception:
                     logger.exception("country sync failed db=%s", db_name)
-                finally:
-                    source_engine.dispose()
         finally:
+            api.close()
             target_engine.dispose()
-
-        return SyncResult(
-            fetched=total_fetched,
-            marked_exported=total_marked_exported,
-            upserted=total_upserted,
-        )
+        return SyncResult(fetched=total_fetched, marked_exported=0, upserted=total_upserted)
 
     def _load_source_countries(self) -> list[dict[str, object | None]]:
         engine = create_engine(self.target_database_url, pool_pre_ping=True)
@@ -304,272 +212,79 @@ class SyncWorker:
                 },
             )
 
-    def _city_has_country_code_column(self, source_engine, db_name: str) -> bool:
-        with source_engine.connect() as conn:
-            result = conn.execute(
-                text(
-                    """
-                    SELECT 1
-                    FROM information_schema.columns
-                    WHERE table_schema = :table_schema
-                      AND table_name = 'city'
-                      AND column_name = 'country_code'
-                    LIMIT 1
-                    """
-                ),
-                {"table_schema": db_name},
-            ).first()
-            return result is not None
-
-    def _table_exists(self, source_engine, db_name: str, table_name: str) -> bool:
-        with source_engine.connect() as conn:
-            result = conn.execute(
-                text(
-                    """
-                    SELECT 1
-                    FROM information_schema.tables
-                    WHERE table_schema = :table_schema
-                      AND table_name = :table_name
-                    LIMIT 1
-                    """
-                ),
-                {"table_schema": db_name, "table_name": table_name},
-            ).first()
-            return result is not None
-
-    def _column_exists(self, source_engine, db_name: str, table_name: str, column_name: str) -> bool:
-        with source_engine.connect() as conn:
-            result = conn.execute(
-                text(
-                    """
-                    SELECT 1
-                    FROM information_schema.columns
-                    WHERE table_schema = :table_schema
-                      AND table_name = :table_name
-                      AND column_name = :column_name
-                    LIMIT 1
-                    """
-                ),
-                {"table_schema": db_name, "table_name": table_name, "column_name": column_name},
-            ).first()
-            return result is not None
-
-    def _job_has_salary_currency_column(self, source_engine, db_name: str) -> bool:
-        with source_engine.connect() as conn:
-            result = conn.execute(
-                text(
-                    """
-                    SELECT 1
-                    FROM information_schema.columns
-                    WHERE table_schema = :table_schema
-                      AND table_name = 'job'
-                      AND column_name = 'salary_currency'
-                    LIMIT 1
-                    """
-                ),
-                {"table_schema": db_name},
-            ).first()
-            return result is not None
-
-    def _fetch_source_rows(
-        self,
-        source_engine,
-        batch_size: int,
-        use_country_code_from_city: bool,
-        use_currency_from_job: bool,
-        use_region_from_city: bool,
-        region_city_column: str,
-        use_region_join: bool,
-        has_category_column: bool,
-        has_category_id_column: bool,
-        has_destination_column: bool,
-        has_destination_job_id_column: bool,
-        has_prediction_columns: bool,
-        last_job_id: int,
-        skip_export_filter: bool = False,
-    ) -> list[dict[str, object | None]]:
-        country_code_sql = "c.country_code AS city_country_code," if use_country_code_from_city else "NULL AS city_country_code,"
-        currency_sql = "j.salary_currency AS job_salary_currency," if use_currency_from_job else "NULL AS job_salary_currency,"
-        category_sql = "j.category AS job_category," if has_category_column else "NULL AS job_category,"
-        category_id_sql = "j.category_id AS job_category_id," if has_category_id_column else "NULL AS job_category_id,"
-        destination_sql = "j.destination AS job_destination," if has_destination_column else "NULL AS job_destination,"
-        destination_job_id_sql = "j.destination_job_id AS job_destination_job_id," if has_destination_job_id_column else "NULL AS job_destination_job_id,"
-        if has_prediction_columns:
-            prediction_sql = """j.predicted_salary_min, j.predicted_salary_max, j.predicted_salary_period,
-                j.predicted_revenue, j.predicted_rps, j.priority_tier,
-                j.keyword_id AS job_keyword_id, j.keyword_title AS job_keyword_title, j.keyword_distance AS job_keyword_distance,"""
-        else:
-            prediction_sql = """NULL AS predicted_salary_min, NULL AS predicted_salary_max, NULL AS predicted_salary_period,
-                NULL AS predicted_revenue, NULL AS predicted_rps, NULL AS priority_tier,
-                NULL AS job_keyword_id, NULL AS job_keyword_title, NULL AS job_keyword_distance,"""
-        export_filter_sql = "" if skip_export_filter else """
-              AND NOT EXISTS (
-                SELECT 1
-                FROM export_ai e
-                WHERE e.job_id = j.id
-                  AND e.destination = :destination
-            )"""
-        region_sql, region_join_sql = self._build_region_sql(
-            use_region_from_city=use_region_from_city,
-            region_city_column=region_city_column,
-            use_region_join=use_region_join,
-        )
-        query = text(
-            f"""
-            SELECT
-                j.id,
-                j.site_id,
-                j.external_id,
-                j.position,
-                j.description,
-                j.company_id,
-                j.company_name,
-                s.name AS site_title,
-                j.url,
-                j.city_id,
-                c.title AS city_title,
-                {region_sql}
-                {country_code_sql}
-                {currency_sql}
-                {category_sql}
-                {category_id_sql}
-                {destination_sql}
-                {destination_job_id_sql}
-                {prediction_sql}
-                j.salary_min,
-                j.salary_max,
-                j.salary_period,
-                j.contract,
-                j.experience,
-                j.education,
-                j.published,
-                j.expires,
-                j.subcategory
-            FROM job j
-            LEFT JOIN city c ON c.id = j.city_id
-            {region_join_sql}
-            LEFT JOIN site s ON s.id = j.site_id
-            WHERE j.id > :last_job_id{export_filter_sql}
-            ORDER BY j.id
-            LIMIT :batch_size
-            """
-        )
-        with source_engine.connect() as conn:
-            rows = conn.execute(
-                query,
-                {
-                    "last_job_id": last_job_id,
-                    "destination": self.export_destination,
-                    "batch_size": batch_size,
-                },
-            ).mappings()
-            return [dict(row) for row in rows]
-
-    def _build_region_sql(
-        self,
-        use_region_from_city: bool,
-        region_city_column: str,
-        use_region_join: bool,
-    ) -> tuple[str, str]:
-        if use_region_from_city:
-            return f"NULL AS region_id, c.`{region_city_column}` AS region_title,", ""
-        if use_region_join:
-            return "c.region_id, r.title AS region_title,", "LEFT JOIN region r ON r.id = c.region_id"
-        return "NULL AS region_id, NULL AS region_title,", ""
-
     def _filter_rows_for_country_code_requirement(
-        self,
-        raw_rows: list[dict[str, object | None]],
-        require_country_code_from_city: bool,
-    ) -> tuple[list[dict[str, object | None]], int]:
+        self, rows: list[dict[str, Any]], require_country_code_from_city: bool
+    ) -> tuple[list[dict[str, Any]], int]:
+        """americas: a job whose city names no country is skipped, as before."""
         if not require_country_code_from_city:
-            return raw_rows, 0
-
-        filtered: list[dict[str, object | None]] = []
-        skipped = 0
-        for row in raw_rows:
-            if self._normalize_country_code(row.get("city_country_code")) is None:
-                skipped += 1
-                continue
-            filtered.append(row)
-        return filtered, skipped
+            return rows, 0
+        kept = [r for r in rows if self._normalize_country_code(r.get("country_code")) is not None]
+        return kept, len(rows) - len(kept)
 
     def _build_jobs_payload(
         self,
-        raw_rows: list[dict[str, object | None]],
+        rows: list[dict[str, Any]],
         source_db: str,
         default_country_code: str | None,
         default_currency: str | None,
-        use_country_code_from_city: bool,
-        use_currency_from_job: bool,
-        has_category_column: bool = False,
-        has_category_id_column: bool = False,
-        has_destination_column: bool = False,
-        has_destination_job_id_column: bool = False,
-        has_prediction_columns: bool = False,
+        currency_in_job: bool,
     ) -> list[dict[str, object | None]]:
+        """The export API's canonical fields as Jobl's `jobs` columns."""
         payload: list[dict[str, object | None]] = []
         now = datetime.now(timezone.utc)
-        for row in raw_rows:
-            city_country_code = self._normalize_country_code(row.get("city_country_code")) if use_country_code_from_city else None
-            country_code = city_country_code or default_country_code
-            job_currency = self._normalize_currency(row.get("job_salary_currency")) if use_currency_from_job else None
-            salary_currency = job_currency or default_currency
-
-            expires_at = row.get("expires")
-            is_active = True
-            if isinstance(expires_at, datetime):
-                if expires_at.tzinfo is None:
-                    expires_at = expires_at.replace(tzinfo=timezone.utc)
-                is_active = expires_at >= now
-
+        for row in rows:
+            country_code = self._normalize_country_code(row.get("country_code")) or default_country_code
+            job_currency = self._normalize_currency(row.get("salary_currency")) if currency_in_job else None
+            expires_at = _when(row.get("valid_through"))
             payload.append(
                 {
                     "source_db": source_db,
                     "source_job_id": row["id"],
                     "site_id": row["site_id"],
                     "external_id": row["external_id"],
-                    "title": row["position"],
-                    "description": row["description"],
+                    "title": row["title"],
+                    "description": row["description_html"],
                     "company_id": row["company_id"],
                     "company_name": row["company_name"],
-                    "site_title": row["site_title"],
-                    "url": row["url"],
-                    "city_id": row["city_id"],
-                    "city_title": row["city_title"],
-                    "region_id": row["region_id"],
-                    "region_title": row["region_title"],
+                    "site_title": row["site_name"],
+                    "url": row["apply_url"],
+                    "city_id": row.get("city_id"),
+                    "city_title": row.get("city_name"),
+                    "region_id": row.get("region_id"),
+                    "region_title": row.get("region_name"),
                     "country_code": country_code,
                     "language_code": detect_language_code(
-                        title=row.get("position"),
-                        description=row.get("description"),
+                        title=row.get("title"),
+                        description=row.get("description_html"),
                         country_code=country_code,
                         source_db=source_db,
                     ).language_code,
-                    "salary_min": row["salary_min"],
-                    "salary_max": row["salary_max"],
-                    "salary_period": row["salary_period"],
-                    "salary_currency": salary_currency,
-                    "contract": row["contract"],
-                    "experience": row["experience"],
-                    "education": row["education"],
-                    "published_at": row["published"],
+                    "salary_min": _num(row.get("salary_min")),
+                    "salary_max": _num(row.get("salary_max")),
+                    "salary_period": row.get("salary_period"),
+                    "salary_currency": job_currency or default_currency,
+                    "contract": row.get("employment_type"),  # the schema.org type (FULL_TIME …)
+                    "experience": row.get("experience"),
+                    "education": row.get("education"),
+                    "published_at": _when(row.get("posted_at")),
                     "expires_at": expires_at,
                     "is_remote": self._is_remote(row.get("subcategory")),
-                    "is_active": is_active,
-                    "category": str(row["job_category"]).strip() or None if row.get("job_category") else None,
-                    "category_id": int(row["job_category_id"]) if row.get("job_category_id") and int(row["job_category_id"]) > 0 else None,
-                    "destination": str(row["job_destination"]).strip() or None if row.get("job_destination") else None,
-                    "destination_job_id": int(row["job_destination_job_id"]) if row.get("job_destination_job_id") else None,
-                    "predicted_salary_min": float(row["predicted_salary_min"]) if row.get("predicted_salary_min") is not None else None,
-                    "predicted_salary_max": float(row["predicted_salary_max"]) if row.get("predicted_salary_max") is not None else None,
-                    "predicted_salary_period": str(row["predicted_salary_period"]).strip() or None if row.get("predicted_salary_period") else None,
-                    "predicted_revenue": float(row["predicted_revenue"]) if row.get("predicted_revenue") is not None else None,
-                    "predicted_rps": float(row["predicted_rps"]) if row.get("predicted_rps") is not None else None,
+                    "is_active": expires_at is None or expires_at >= now,
+                    "category": str(row["category"]).strip() or None if row.get("category") else None,
+                    "category_id": int(row["category_id"]) if row.get("category_id") else None,
+                    "destination": str(row["destination"]).strip() or None if row.get("destination") else None,
+                    "destination_job_id": int(row["destination_job_id"]) if row.get("destination_job_id") else None,
+                    "predicted_salary_min": _float(row.get("predicted_salary_min")),
+                    "predicted_salary_max": _float(row.get("predicted_salary_max")),
+                    "predicted_salary_period": str(row["predicted_salary_period"]).strip() or None
+                    if row.get("predicted_salary_period")
+                    else None,
+                    "predicted_revenue": _float(row.get("predicted_revenue")),
+                    "predicted_rps": _float(row.get("predicted_rps")),
                     "priority_tier": str(row["priority_tier"]).strip() or None if row.get("priority_tier") else None,
-                    "keyword_id": int(row["job_keyword_id"]) if row.get("job_keyword_id") else None,
-                    "keyword_title": str(row["job_keyword_title"]).strip() or None if row.get("job_keyword_title") else None,
-                    "keyword_distance": float(row["job_keyword_distance"]) if row.get("job_keyword_distance") is not None else None,
+                    "keyword_id": int(row["keyword_id"]) if row.get("keyword_id") else None,
+                    "keyword_title": str(row["keyword_title"]).strip() or None if row.get("keyword_title") else None,
+                    "keyword_distance": _float(row.get("keyword_distance")),
                 }
             )
         return payload
@@ -658,29 +373,6 @@ class SyncWorker:
         with target_engine.begin() as conn:
             conn.execute(query, payload)
 
-    def _mark_exported(self, source_engine, raw_rows: list[dict[str, object | None]]) -> None:
-        if not raw_rows:
-            return
-        query = text(
-            """
-            INSERT INTO export_ai (job_id, destination, site_id)
-            VALUES (:job_id, :destination, :site_id)
-            ON DUPLICATE KEY UPDATE
-                site_id = VALUES(site_id),
-                dt = CURRENT_TIMESTAMP
-            """
-        )
-        params = [
-            {
-                "job_id": row["id"],
-                "destination": self.export_destination,
-                "site_id": row["site_id"],
-            }
-            for row in raw_rows
-        ]
-        with source_engine.begin() as conn:
-            conn.execute(query, params)
-
     @staticmethod
     def _normalize_country_code(value: object | None) -> str | None:
         if value is None:
@@ -733,22 +425,6 @@ class SyncWorker:
             return None
         return text_value
 
-    def source_db_url_for(self, db_name: str) -> URL:
-        return URL.create(
-            drivername=self.source_db_driver,
-            username=self.source_db_user,
-            password=self.source_db_password,
-            host=self.source_db_host,
-            port=self.source_db_port,
-            database=db_name,
-        )
-
-    def _create_source_engine(self, db_name: str):
-        connect_args: dict[str, object] = {}
-        if self.source_db_ssl_disabled:
-            connect_args["ssl_disabled"] = True
-        return create_engine(self.source_db_url_for(db_name), pool_pre_ping=True, connect_args=connect_args)
-
     @staticmethod
     def _redact_url(url: str) -> str:
         if "@" not in url:
@@ -758,3 +434,21 @@ class SyncWorker:
             return f"***@{right}"
         scheme, _ = left.split("://", 1)
         return f"{scheme}://***@{right}"
+
+
+def _when(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        d = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def _num(value: Any) -> Decimal | None:
+    return None if value is None or value == "" else Decimal(str(value))
+
+
+def _float(value: Any) -> float | None:
+    return None if value is None or value == "" else float(value)

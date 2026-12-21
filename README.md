@@ -944,20 +944,23 @@ Exports all rows from `job_labelling` (all 26 categories) to `data/categorizer_t
 
 ## Sync Worker
 
-Pulls jobs from MySQL source databases into the PostgreSQL `jobs` table. Tracks progress in `sync_state` (one row per source DB + destination pair).
+Pulls jobs from the Parser's export API (`GET /export/v1/all/jobs?market=…&after_id=…`, its
+own token `PARSER_EXPORT_TOKEN`, the Parser's CA in `sync/parser-ca.pem`) into the PostgreSQL
+`jobs` table. Tracks progress in `sync_state` (one row per market + destination pair); each run
+starts 1,000 ids below its cursor, because the Parser's commits can land out of order, and the
+upsert is idempotent.
 
 ```bash
-# Sync all configured source databases
+# Sync every configured market
 jobl-sync
 
-# Sync specific databases only
+# Sync specific markets only
 jobl-sync --db americas --db australia
 
 # Sync specific countries only
 jobl-sync --country=us,ca
 
-# Re-sync from the beginning (resets cursor, skips export_ai filter)
-# Use this to backfill jobs.category after adding the category column
+# Re-sync from the beginning (the cursor from 0)
 jobl-sync --resync
 jobl-sync --resync --country=us,ca
 
@@ -967,11 +970,12 @@ jobl-sync-language-backfill --batch-size 5000 --limit 50000 --from-id 0
 jobl-sync-language-backfill --overwrite   # recompute even if already set
 ```
 
-Source databases are configured in the `source_countries` table (columns: `db_name`, `country_code`, `currency`, `config`).
+Markets are configured in the `source_countries` table (columns: `db_name`, the Parser's market
+code; `country_code`, `currency`, `config`). `contract` holds the Parser's schema.org employment
+type (`FULL_TIME`, `PART_TIME` …).
 
 `--resync` behaviour:
 - Resets `last_job_id` to 0 for all matched sources (jobs are re-fetched from the beginning)
-- Removes the `export_ai` deduplication filter so already-exported jobs are processed again
 - Uses `COALESCE(new_value, existing_value)` for `category`, so existing values are never overwritten with NULL
 
 ---
