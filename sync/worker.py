@@ -27,7 +27,8 @@ class SyncResult:
 
 
 class ExportApi:
-    """The Parser's /export/v1/all/jobs: every job of a market above a cursor, oldest first."""
+    """The Parser's /export/v1/all routes: its markets, and every job of a market above a cursor,
+    oldest first."""
 
     def __init__(self, base_url: str, token: str, ca_file: str) -> None:
         self.client = httpx.Client(
@@ -57,6 +58,12 @@ class ExportApi:
             time.sleep(5 * (attempt + 1))
         raise RuntimeError(f"export API unreachable for {market}: {last}")
 
+    def markets(self) -> list[dict[str, Any]]:
+        """Every Parser market: code, country_code, currency, enabled."""
+        r = self.client.get("/export/v1/all/markets")
+        r.raise_for_status()
+        return list(r.json()["markets"])
+
     def close(self) -> None:
         self.client.close()
 
@@ -85,6 +92,8 @@ class SyncWorker:
     ) -> SyncResult:
         logger.info("sync iteration started batch_size=%s source=%s", batch_size, self.export_url)
         logger.info("target_db=%s", self._redact_url(self.target_database_url))
+        api = ExportApi(self.export_url, self.export_token, self.ca_file)
+        self._add_new_markets(api)
         source_countries = self._load_source_countries()
         if only_dbs:
             source_countries = [c for c in source_countries if str(c["db_name"]) in only_dbs]
@@ -97,7 +106,6 @@ class SyncWorker:
 
         total_fetched = 0
         total_upserted = 0
-        api = ExportApi(self.export_url, self.export_token, self.ca_file)
         target_engine = create_engine(self.target_database_url, pool_pre_ping=True)
         try:
             for country in source_countries:
@@ -147,6 +155,42 @@ class SyncWorker:
             api.close()
             target_engine.dispose()
         return SyncResult(fetched=total_fetched, marked_exported=0, upserted=total_upserted)
+
+    def _add_new_markets(self, api: ExportApi) -> None:
+        """Adds the Parser's markets that source_countries lacks, with its country and currency and
+        no config: right for a market of one country. Only a market of many countries (americas)
+        needs one, set by hand. Rows are never changed or removed here."""
+        try:
+            markets = api.markets()
+        except Exception:
+            logger.exception("market list failed; syncing the known markets only")
+            return
+        engine = create_engine(self.target_database_url, pool_pre_ping=True)
+        try:
+            with engine.begin() as conn:
+                for m in markets:
+                    added = conn.execute(
+                        text(
+                            """
+                            INSERT INTO source_countries (db_name, country_code, currency, config)
+                            VALUES (:db_name, :country_code, :currency, NULL)
+                            ON CONFLICT (db_name) DO NOTHING
+                            """
+                        ),
+                        {
+                            "db_name": m["code"],
+                            "country_code": self._normalize_country_code(m.get("country_code")),
+                            "currency": self._normalize_currency(m.get("currency")),
+                        },
+                    ).rowcount
+                    if added:
+                        logger.warning(
+                            "new market added db=%s country_code=%s currency=%s config=NULL "
+                            "(set country_code_in_city and currency_in_job if it spans several countries)",
+                            m["code"], m.get("country_code"), m.get("currency"),
+                        )
+        finally:
+            engine.dispose()
 
     def _load_source_countries(self) -> list[dict[str, object | None]]:
         engine = create_engine(self.target_database_url, pool_pre_ping=True)
@@ -401,20 +445,6 @@ class SyncWorker:
             return False
         value = config.get("currency_in_job", 0)
         return value in (1, True, "1", "true", "True")
-
-    @staticmethod
-    def region_in_city_column(config: object | None) -> str | None:
-        if not isinstance(config, dict):
-            return None
-        value = config.get("region_in_city")
-        if not isinstance(value, str):
-            return None
-        value = value.strip()
-        if not value:
-            return None
-        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", value):
-            return None
-        return value
 
     @staticmethod
     def _normalize_currency(value: object | None) -> str | None:

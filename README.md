@@ -504,7 +504,7 @@ PostgreSQL. Schema managed by Alembic.
 | `categories` | 26 industry categories (id, title) |
 | `category_map` | Maps source category strings → local `category_id` |
 | `countries` | Country lookup (code, name, alternate_names, language_codes) |
-| `source_countries` | MySQL source DB → country/currency/config mapping |
+| `source_countries` | Parser market → country/currency/config mapping; new Parser markets are added by `jobl-sync` |
 | `sync_state` | Sync cursor: last synced job ID per (source_db, destination) pair |
 | `resumes` | Raw resume postings for model training (`source_website` + `external_id`, location, salary, `language_code`, `doc_type`); populated by `jobl-sync-resumes`. **Not anonymized** — descriptions may contain names, emails, phone numbers, addresses; PII scrubbing happens downstream in the ML pipeline's data-prep step, not at ingest |
 
@@ -973,6 +973,12 @@ jobl-sync-language-backfill --overwrite   # recompute even if already set
 Markets are configured in the `source_countries` table (columns: `db_name`, the Parser's market
 code; `country_code`, `currency`, `config`). `contract` holds the Parser's schema.org employment
 type (`FULL_TIME`, `PART_TIME` …).
+
+Each run first reads the Parser's market list (`/export/v1/all/markets`) and adds any market
+missing from `source_countries`, with its country code and currency and no `config`. The log
+says `new market added db=…`. No `config` is right for a market of one country; only one that
+spans several countries (americas) needs `country_code_in_city` and `currency_in_job`, set by hand. Existing rows are never changed or removed; if the market list can't be read, the
+run goes on with the known markets.
 
 `--resync` behaviour:
 - Resets `last_job_id` to 0 for all matched sources (jobs are re-fetched from the beginning)
