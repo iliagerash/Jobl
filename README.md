@@ -511,94 +511,27 @@ alembic revision --autogenerate -m "describe change"
 
 ## Categorizer Training
 
-### 1. Generate training data
+One model per language (`en`, `de`, `fr`, `es`, `gr`), trained on the ads in `category_labels` that Claude Haiku labelled. How the ads are chosen and labelled: `scripts/label_sample.py`, `label_ads.py` and `label_import.py`. Results: `DEV_PLAN.md`, D10.
 
-Exports all rows from the `job_labelling` table (all categories) to a training CSV.
-
-```bash
-python scripts/generate_training_data.py --output data/
-```
-
-Output:
-- `data/categorizer_training.csv` — columns: `title`, `original_category`, `description_plaintext`, `category_id`
-
-```
-Wrote 4800 rows to data/categorizer_training.csv
-```
-
-`DATABASE_URL` is read from `.env` automatically.
-
-### 2. Train the model
+### 1. Train
 
 ```bash
-python scripts/train_categorizer.py \
-  --data data/categorizer_training.csv \
-  --output models/categorizer.pkl
+for l in en de fr es gr; do nice .venv/bin/python scripts/train_categorizer.py --lang $l; done
 ```
 
-Pipeline: `TfidfVectorizer(max_features=20_000, ngram_range=(1,2), min_df=5, sublinear_tf=True)` → native `lgb.train()` with multiclass objective and early stopping.
+Writes `models/categorizer/<lang>.pkl` (about 17 MB) in 1 to 2 minutes per language. It's a linear model (`LinearSVC`) on words and on parts of words of 3 to 5 letters, from the title and the start of the text. 2,500 random ads are held back to turn the scores into a confidence: 0.8 means that about 8 of 10 such ads were right.
 
-The title is repeated 3× in the input text (`"{title} {title} {title} {description}"`) to amplify its signal relative to the full description, matching inference-time behaviour. The full description is used — no truncation.
+The files hold scikit-learn objects, so they need the version in `pyproject.toml` that trained them. After changing that version, train again.
 
-Artifact format:
-```python
-{
-    "tfidf": TfidfVectorizer,                     # fitted
-    "booster": lgb.Booster,                       # trained native booster
-    "id_to_category": {int: {"id": int, "title": str}},
-    "num_classes": int,
-}
-```
-
-Training prints validation loss every 10 rounds, stops automatically when it stops improving, then prints a per-class classification report:
-
-```
-[10]    val's multi_logloss: 0.761
-[20]    val's multi_logloss: 0.610
-Early stopping, best iteration is:
-[23]    val's multi_logloss: 0.608
-
-Evaluating on validation set ...
-                                    precision    recall  f1-score   support
-
-  Manufacturing & Industrial Prod.      0.923     0.900     0.911        40
-                        Automotive      0.971     0.971     0.971        35
-  ...
-                         macro avg      0.924     0.918     0.921       480
-                      weighted avg      0.927     0.921     0.924       480
-```
-
-### 2a. Tune hyperparameters (optional)
-
-Run before training to find better LightGBM params via Optuna. Requires the `scripts` dependency scope.
+### 2. Score
 
 ```bash
-pip install -e ".[scripts]"
-
-python scripts/tune_categorizer.py \
-  --data data/categorizer_training.csv \
-  --n-trials 50
+.venv/bin/python scripts/score_categorizer.py --limit 0.5
 ```
 
-Uses the same text vectorization and train/val split as `train_categorizer.py`. Each trial varies `num_leaves`, `learning_rate`, `min_data_in_leaf`, `lambda_l1`, `lambda_l2`, `feature_fraction`, `bagging_fraction`, and `bagging_freq`.
+Compares the new models with `models/categorizer.pkl` and with the sources' own categories, on the test ads where Opus and Sonnet agree. Never tune on these ads.
 
-Output:
-```
-Running 50 trials ...
-
-Best validation accuracy: 0.9312
-Best params (paste into train_categorizer.py):
-    params = {
-        "objective": "multiclass",
-        "num_class": 22,
-        "metric": "multi_logloss",
-        "num_leaves": 127,
-        "learning_rate": 0.047312,
-        ...
-    }
-```
-
-Paste the printed `params` dict into `train_categorizer.py`, then retrain.
+The API doesn't use these models yet (D14). Until then it uses `categorizer.pkl`, a LightGBM model trained by an older version of `train_categorizer.py` (commit `2392689`).
 
 ### 3. Activate the model
 
@@ -743,7 +676,7 @@ Once satisfied, click **⏳ Pending** to reset `verified → false` for that job
 python scripts/generate_training_data.py --output data/
 ```
 
-Exports all rows from `job_labelling` (all categories) to `data/categorizer_training.csv`. Train the model with `train_categorizer.py` as usual.
+Exports all rows from `job_labelling` (all categories) to `data/categorizer_training.csv`. These rows trained `models/categorizer.pkl`; the new models use `category_labels` instead.
 
 ---
 

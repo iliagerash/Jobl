@@ -212,7 +212,7 @@ Read the list of changes from D17, then release in this order:
 2. **Trabajo, UJob and JobDE:** commit, then `pnpm deploy:all --migrate`, then refill the search index (command added in D17). Deploy any other board repo that D16 changed.
 3. **Parser:** commit, push, then as in R1.
 
-**Way back:** remove the three lines from `.env` and restart Jobl. If D10 finds that today's models answer differently on the new scikit-learn, D17 adds the command that puts the old version back.
+**Way back:** remove the three lines from `.env` and restart Jobl. Today's models give the same answers on the new scikit-learn (checked in D10), so it can stay.
 
 ## R8. Switch Jobl on for the three boards (draft, waits for R7)
 

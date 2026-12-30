@@ -334,6 +334,26 @@ Checked on 1,000 other ads (200 per language), medium effort was right on 92%: E
 - Score per language, country and category against §3, next to today's model and each source's own category. Test whether French needs separate models for Canada and France.
 - Results go into this plan.
 
+**Result, 30 December 2026.** Share of right categories on the test ads where Opus and Sonnet agree:
+
+| | New model | Today's model | Source's category, where there is one | New model, same ads |
+| --- | ---: | ---: | ---: | ---: |
+| English | 87.8% | 64.1% | 52.2% | 87.3% |
+| German | 89.9% | 26.7% | 40.2% | 91.3% |
+| French | 91.3% | 36.0% | 41.4% | 92.0% |
+| Spanish | 90.5% | 28.7% | 52.2% | 89.7% |
+| Greek | 86.3% | 27.2% | 36.4% | 83.2% |
+
+The API uses today's model only for English and French.
+
+- **Targets of §3:** English and French beat today's model in every country, and German, Spanish and Greek beat the sources. The confidence misses its 5-point limit in 3 of the 15 bands with at least 50 ads: English 0.7-0.8 (said 74%, right 84%) and 0.8-0.9 (85%, 91%), French 0.8-0.9 (86%, 92%). All three are too cautious, none too sure.
+- **Method:** the linear model beat LightGBM in all languages (held-back ads: English 84.9% and 83.5%, German 85.6% and 80.4%, French 86.0% and 84.0%, Spanish 87.2% and 83.6%, Greek 89.4% and 86.6%). A mix of both was no better overall. A quarter of the vocabulary was enough: 17 MB per model.
+- **Limit for "Other":** confidence 0.5. Between 3% and 7% of the ads are below it.
+- **Source categories:** as fallback below the limit they add 1.2 points in English, 0.0 in German, 0.4 in French, 1.2 in Spanish and 0.0 in Greek. That's under 2 points everywhere, so they are dropped (§3).
+- **French stays one model:** separate ones were worse for both Canada (83.9% against 84.9%) and France (85.5% against 86.8%).
+- **scikit-learn 1.10.0** is pinned. Today's models gave the same category and pay for 1,000 ads on 1.9.0 and 1.10.0, so the way back in R7 needs no old version.
+- **Weakest spots:** construction and energy jobs taken for manufacturing, above all in Greek.
+
 #### D11. Job-title list
 
 1. Start from today's 1,391 jobs and the 222 drafted for SalaryIndex. Add common titles missing from real ads, language by language. Merge duplicates within a category; the same title in several categories is intentional.

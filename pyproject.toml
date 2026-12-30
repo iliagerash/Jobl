@@ -16,7 +16,7 @@ dependencies = [
   "lxml>=5.0.0",
   "python-dateutil>=2.9.0",
   "lightgbm>=4.3.0",
-  "scikit-learn>=1.5.0",
+  "scikit-learn==1.10.0",  # the saved models must run on the version that trained them
   "httpx>=0.28.0",
   "pandas>=2.2.0",
   "onnxruntime>=1.18.0",
