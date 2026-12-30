@@ -572,6 +572,7 @@ In progress (`DEV_PLAN.md`, D6–D10): one categoriser each for English, German,
 | Script | What it does |
 |---|---|
 | `scripts/label_import.py` | Stores earlier test ads, exports test ads for labelling, and stores the labels from Opus and Sonnet |
+| `scripts/load_job_titles.py` | Checks the job-title list in `labelling/` (`--check`) and loads it into `job_titles` with vectors |
 | `scripts/label_sample.py test\|train` | Chooses the ads from `jobs`; `--dry-run` only counts |
 | `scripts/label_ads.py test\|train` | Labels ads with Claude Haiku; `--estimate` prints the price, `--batch` halves it. Needs `ANTHROPIC_API_KEY` in `.env` |
 

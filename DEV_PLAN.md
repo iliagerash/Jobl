@@ -361,6 +361,22 @@ The API uses today's model only for English and French.
 3. Check meanings against the official lists for Canada, Germany and the EU.
 4. **The owner looks through the list** (R6) before anything uses it.
 
+**Result, 30 December 2026.** The list is `labelling/job-titles.csv`: 1,270 jobs in five languages. Nothing uses it yet, and the table `job_titles` is still empty.
+
+| | Titles |
+| --- | ---: |
+| Kept from today's 1,391 | 933 |
+| Merged into another title of the same category | 146 |
+| Dropped: wrong category (Physician in Retail) or not a job (Part-Time Staff) | 312 |
+| New | 337 |
+
+- **How:** job titles that at least 4 of the 139,236 labelled ads share in one category (3,599 wordings) were compared with today's list by Opus and Sonnet separately; Opus settled the differences. Merged and dropped ids are not used again. New ids start at 1392.
+- **Coverage:** share of the ads behind those wordings that have a right title in their category, with today's titles and with the new list: English 66% and 87%, German 57% and 95%, French 62% and 90%, Spanish 73% and 97%, Greek 73% and 96%. The new list was made from these wordings, so D12 measures it on other ads. Most of the rest are not job titles or are too vague.
+- **Languages:** Opus and Sonnet wrote every title separately and chose the same one in 68-79% of cases. Real ads settled 398 of the others (3.65 million ads counted). Opus decided the rest, mostly titles that ads hardly use. About half of today's French and Greek titles changed. Canada and France differ in 919 jobs.
+- **Official lists:** Canada's NOC 2021, the German employment agency's list and the EU's ESCO (3,541 of 3,561 entries; the others couldn't be downloaded). In 257 cases an official list put a translation under another occupation; each was looked at again. In 30 jobs a language has no such job and gets the nearest name, marked in the note.
+- **SalaryIndex:** 10 of its drafted jobs had no match and were added.
+- **Files:** `labelling/job-title-wordings.csv` holds the wordings from ads with the job each belongs to; they become other names. `scripts/load_job_titles.py` checks both files and fills the table (about 18 minutes for the vectors). It was tested on a temporary table.
+
 #### D12. Title matching
 
 - Compare on 200 ads per language: today's method, matching on the ad's title only, and both together, with several distance limits. Two models judge the matches.

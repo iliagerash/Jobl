@@ -1,0 +1,3600 @@
+title_id,language_code,category_id,wording,ads
+1399,de,1,elektroniker,26
+669,de,1,servicetechniker,22
+1414,de,1,mechatroniker,21
+1404,de,1,elektroniker fur betriebstechnik,16
+460,de,1,produktionsmitarbeiter,16
+1406,de,1,industriemechaniker,15
+474,de,1,zerspanungsmechaniker,13
+1399,de,1,elektriker,11
+184,de,1,maschinenbediener,10
+1418,de,1,sps-programmierer,9
+1414,de,1,mechatroniker produktion / automatisierung,8
+1396,de,1,chemikant,8
+381,de,1,schlosser,7
+1407,de,1,industrielackierer,7
+1404,de,1,betriebselektriker,6
+964,de,1,servicetechniker im außendienst,6
+41,de,1,projektleiter elektrotechnik,6
+424,de,1,elektroingenieur,6
+347,de,1,schweißer,6
+833,de,1,elektrokonstrukteur,5
+669,de,1,servicetechniker elektrotechnik,5
+713,de,1,elektrotechniker,5
+,de,1,werkstudent,5
+1392,de,1,automatisierungstechniker,5
+40,de,1,ingenieur,5
+535,de,1,instandhalter,5
+391,de,1,konstrukteur,5
+41,de,1,project manager,5
+1404,de,1,elektroniker betriebstechnik,5
+,de,1,ausbildung,5
+87,de,1,projektingenieur,4
+1422,de,1,techniker,4
+379,de,1,produktionsplaner,4
+1414,de,1,ausbildung mechatroniker,4
+810,de,1,mechatroniker fur kaltetechnik,4
+555,de,1,schichtleiter,4
+1414,de,1,elektroniker / mechatroniker,4
+,de,1,technischer redakteur,4
+1243,de,1,automatisierungsingenieur,4
+460,de,1,produktionshelfer,4
+1406,de,1,industriemechaniker instandhaltung / betriebstechnik,4
+40,en,1,engineer,51
+287,en,1,mechanical engineer,44
+424,en,1,electrical engineer,40
+535,en,1,maintenance technician,30
+41,en,1,project manager,26
+87,en,1,project engineer,25
+927,en,1,manager,23
+493,en,1,manufacturing engineer,20
+238,en,1,process engineer,20
+528,en,1,quality engineer,19
+1422,en,1,technician,18
+893,en,1,mechanical design engineer,16
+295,en,1,production manager,16
+964,en,1,field service technician,15
+1399,en,1,electrician,15
+1410,en,1,maintenance planner,14
+391,en,1,design engineer,14
+460,en,1,production operator,14
+555,en,1,production supervisor,13
+132,en,1,service engineer,13
+385,en,1,maintenance manager,12
+,en,1,supervisor,12
+132,en,1,field service engineer,12
+411,en,1,maintenance engineer,12
+1406,en,1,millwright,12
+1243,en,1,automation engineer,12
+457,en,1,intern,11
+669,en,1,service technician,11
+384,en,1,assembler,10
+184,en,1,machine operator,10
+379,en,1,production planner,10
+,en,1,executive,10
+1419,en,1,product manager,9
+786,en,1,assistant manager,9
+330,en,1,quality inspector,8
+80,en,1,engineering manager,8
+347,en,1,welder,7
+1420,en,1,program manager,7
+1398,en,1,electrical design engineer,7
+1411,en,1,maintenance supervisor,7
+,en,1,director,7
+381,en,1,maintenance fitter,7
+493,en,1,production engineer,7
+,en,1,specialist,6
+241,en,1,inspector,6
+371,en,1,principal engineer,6
+330,en,1,quality control inspector,6
+743,en,1,operations manager,6
+1409,en,1,machinist,6
+,en,1,general manager,6
+,en,1,designer,5
+713,en,1,electrical technician,5
+40,en,1,lead engineer,5
+424,en,1,principal electrical engineer,5
+,en,1,plant manager,5
+440,en,1,test engineer,5
+460,en,1,production associate,5
+65,en,1,mechanical designer,5
+474,en,1,cnc machinist,5
+1404,en,1,maintenance electrician,5
+,en,1,mechatronics engineer,5
+460,en,1,production operative,5
+381,en,1,fitter,4
+1405,en,1,industrial engineer,4
+202,en,1,engineering technician,4
+460,en,1,operator,4
+379,en,1,production scheduler,4
+216,en,1,quality assurance specialist,4
+608,en,1,controls engineer,4
+,en,1,associate,4
+1404,en,1,industrial electrician,4
+25,en,1,mechanic,4
+1346,en,1,test technician,4
+1421,en,1,supplier quality engineer,4
+1300,en,1,assembly technician,4
+1406,en,1,maintenance mechanic,4
+,en,1,project coordinator,4
+960,en,1,apprentice,4
+195,en,1,assistant engineer,4
+,en,1,reliability engineer,4
+535,es,1,tecnico de mantenimiento,31
+460,es,1,operario de produccion,20
+1400,es,1,tecnico electromecanico,19
+424,es,1,ingeniero electrico,14
+1403,es,1,disenador industrial,14
+1400,es,1,electromecanico,13
+460,es,1,operador de produccion,12
+1422,es,1,tecnico,11
+1413,es,1,tecnico mecanico,10
+25,es,1,mecanico,10
+347,es,1,soldador,9
+1404,es,1,electricista industrial,9
+287,es,1,ingeniero mecanico,8
+555,es,1,supervisor de produccion,8
+1406,es,1,mecanico industrial,8
+1412,es,1,auxiliar de mantenimiento,7
+460,es,1,auxiliar de produccion,7
+1411,es,1,supervisor de mantenimiento,7
+330,es,1,inspector de calidad,6
+1410,es,1,planificador de mantenimiento,6
+931,es,1,dibujante tecnico,6
+1190,es,1,tecnico electronico,6
+713,es,1,tecnico electricista,6
+1422,es,1,technician,6
+238,es,1,ingeniero de procesos,5
+528,es,1,quality engineer,4
+810,es,1,tecnico en refrigeracion,4
+1412,es,1,operario de mantenimiento,4
+65,es,1,disenador mecanico,4
+460,es,1,operador,4
+295,es,1,jefe de produccion,4
+1405,es,1,ingeniero industrial,4
+238,es,1,ingeniero procesos,4
+1402,es,1,ayudante general,4
+1400,fr,1,electromecanicien,39
+535,fr,1,technicien de maintenance,33
+287,fr,1,ingenieur mecanique,21
+535,fr,1,technicien de maintenance industrielle,15
+40,fr,1,ingenieur,15
+1406,fr,1,mecanicien industriel,15
+1422,fr,1,technicien,14
+424,fr,1,ingenieur electrique,14
+713,fr,1,electrotechnicien,14
+1409,fr,1,machiniste,13
+347,fr,1,soudeur,12
+,fr,1,specialiste,12
+40,fr,1,ingenieure ou ingenieur,12
+460,fr,1,journalier de production,11
+41,fr,1,charge de projets,10
+1411,fr,1,superviseur maintenance,10
+555,fr,1,superviseur de production,10
+1404,fr,1,electricien industriel,10
+384,fr,1,assembleur,9
+457,fr,1,stagiaire,8
+41,fr,1,charge de projet,8
+65,fr,1,concepteur mecanique,7
+25,fr,1,mecanicien,7
+1399,fr,1,electricien,7
+1393,fr,1,ebeniste,7
+1402,fr,1,journalier,7
+,fr,1,directeur,6
+931,fr,1,dessinateur,6
+41,fr,1,chef de projet,6
+1416,fr,1,agent methodes,6
+833,fr,1,concepteur electrique,6
+460,fr,1,operateur de production,6
+964,fr,1,technicien de maintenance itinerant,6
+535,fr,1,technicien de maintenance industrielle expert,6
+41,fr,1,chef de projet industriel,6
+385,fr,1,responsable maintenance,6
+493,fr,1,ingenieur industrialisation,6
+1368,fr,1,ingenieur methodes,6
+743,fr,1,directeur des operations,5
+555,fr,1,contremaitre,5
+669,fr,1,technicien de service,5
+287,fr,1,ingenieur mecanique / mechanical engineer,5
+474,fr,1,machiniste cnc,5
+927,fr,1,gestionnaire,5
+,fr,1,superviseur,5
+,fr,1,chaudronnier,5
+1416,fr,1,technicien methodes,5
+1368,fr,1,ingenieur methodes industrialisation,5
+893,fr,1,ingenieur conception mecanique,5
+493,fr,1,ingenieur manufacturier,4
+44,fr,1,technicien de production,4
+493,fr,1,ingenieur de production,4
+1402,fr,1,aide-general,4
+379,fr,1,planificateur de production,4
+1407,fr,1,peintre,4
+528,fr,1,ingenieur qualite,4
+842,fr,1,technicien qualite,4
+457,fr,1,universitaire,4
+,fr,1,fonderie horne,4
+295,fr,1,responsable de production,4
+,fr,1,elysis,4
+49,fr,1,responsable qualite,4
+528,fr,1,ingenieur qualite projet,4
+1421,fr,1,ingenieur qualite fournisseur,4
+295,fr,1,directeur de production,4
+,fr,1,estimateur,4
+347,fr,1,soudeur-assembleur/soudeuse-assembleuse,4
+460,gr,1,εργατης παραγωγης,138
+1399,gr,1,ηλεκτρολογος,111
+287,gr,1,μηχανολογος μηχανικος,56
+1404,gr,1,ηλεκτρολογος βαρδιας,46
+1422,gr,1,τεχνικος,30
+40,gr,1,μηχανικος,30
+184,gr,1,χειριστης μηχανων παραγωγης,26
+424,gr,1,ηλεκτρολογος μηχανικος,25
+1404,gr,1,ηλεκτρολογος συντηρησης,19
+493,gr,1,μηχανικος παραγωγης,18
+1397,gr,1,χημικος,17
+1402,gr,1,ανειδικευτος εργατης,15
+460,gr,1,εργατες παραγωγης,14
+1399,gr,1,ηλεκτρολογος εγκαταστασεων,14
+424,gr,1,ηλεκτρολογος η μηχανολογος μηχανικος,14
+460,gr,1,ανειδικευτος εργατης παραγωγης,14
+1403,gr,1,βιομηχανικος σχεδιαστης,14
+1401,gr,1,τεχνικος ανελκυστηρων,12
+1408,gr,1,τεχνικος ανυψωτικων μηχανηματων,12
+1395,gr,1,χημικος μηχανικος,12
+411,gr,1,μηχανικος συντηρησης,11
+535,gr,1,τεχνικος συντηρησης,11
+1402,gr,1,ανειδικευτοι εργατες,11
+424,gr,1,ηλεκτρολογος / μηχανολογος μηχανικος,10
+1404,gr,1,ηλεκτρολογος συντηρητης,10
+931,gr,1,σχεδιαστης,10
+535,gr,1,συντηρητης,10
+295,gr,1,υπευθυνος παραγωγης,8
+460,gr,1,βοηθος παραγωγης,8
+1399,gr,1,τεχνιτης ηλεκτρολογος,8
+347,gr,1,ηλεκτροσυγκολλητης,8
+184,gr,1,χειριστης μηχανηματων παραγωγης,8
+555,gr,1,εργοδηγος παραγωγης,8
+525,gr,1,εργατοτεχνιτης,7
+1406,gr,1,μηχανικος συντηρητης,7
+1394,gr,1,ξυλουργος,7
+1397,gr,1,χημικος η χημικος μηχανικος,7
+669,gr,1,τεχνικος μηχανων καφε,7
+122,gr,1,τεχνικος ασφαλειας,7
+184,gr,1,χειριστης μηχανων,7
+184,gr,1,χειριστης παραγωγης,7
+474,gr,1,χειριστης μηχανηματων cnc,6
+525,gr,1,τεχνιτης,6
+1404,gr,1,ηλεκτρολογος βιομηχανιας,6
+,gr,1,τεχνικος εγκαταστασεων,6
+1393,gr,1,τεχνιτης επιπλοποιος,6
+460,gr,1,προσωπικο παραγωγης,6
+1392,gr,1,τεχνικος αυτοματισμου,6
+1402,gr,1,εργατης,6
+184,gr,1,χειριστης μηχανων συσκευασιας,6
+1399,gr,1,ηλεκτρολογος / ηλεκτρονικος,6
+44,gr,1,τεχνικος παραγωγης,6
+1190,gr,1,ηλεκτρονικος,6
+295,gr,1,διευθυντης παραγωγης,6
+1404,gr,1,ηλεκτρολογος παραγωγης,6
+1399,gr,1,τεχνικος ηλεκτρολογος,6
+287,gr,1,μηχανολογος/ηλεκτρολογος μηχανικος,5
+474,gr,1,χειριστης μηχανων cnc,5
+184,gr,1,χειριστης μηχανηματων,5
+184,gr,1,χειριστης,5
+1243,gr,1,automation engineer,5
+1399,gr,1,ηλεκτρολογοι,5
+460,gr,1,υπαλληλος παραγωγης,5
+1392,gr,1,ηλεκτρολογος αυτοματιστης,5
+525,gr,1,εργατοτεχνιτες,5
+1243,gr,1,μηχανικος αυτοματισμου,5
+1399,gr,1,ηλεκτρολογος / βοηθος ηλεκτρολογου,5
+,gr,1,βοηθος εργαστηριου,5
+1409,gr,1,τορναδορος,5
+964,gr,1,περιοδευων τεχνικος μηχανων καφε,5
+381,gr,1,μονταδορος,5
+535,gr,1,τεχνικος βαρδιας συστηματων διοδιων,5
+1404,gr,1,ηλεκτρολογος βιομηχανικων εγκαταστασεων,5
+330,gr,1,υπαλληλος ποιοτικου ελεγχου,5
+964,gr,1,τεχνικος drs,5
+385,gr,1,υπευθυνος συντηρησης,4
+460,gr,1,τεχνιτης παραγωγης,4
+1399,gr,1,ο ηλεκτρολογος θεσσαλονικη,4
+385,gr,1,maintenance manager,4
+,gr,1,χειριστης μηχανηματων εργου,4
+528,gr,1,μηχανικος ποιοτικου ελεγχου,4
+810,gr,1,ψυκτικος,4
+184,gr,1,χειριστες μηχανων παραγωγης,4
+535,gr,1,τεχνικος συντηρησης μηχανηματων,4
+1404,gr,1,ηλεκτρολογος εργοστασιου,4
+1399,gr,1,ηλεκτρολογος τεχνιτης,4
+669,gr,1,τεχνικος service,4
+1399,gr,1,ηλεκτρολογος τεχνικος,4
+22,gr,1,μηχανικος τεχνικης υποστηριξης,4
+1060,gr,1,προγραμματιστης,4
+1394,gr,1,τεχνιτης ξυλουργος,4
+460,gr,1,εργαζομενος παραγωγης,4
+1397,gr,1,χημικος παραγωγης,4
+1255,gr,1,o/h μηχανικος βιομηχανικων εγκαταστασεων θεσσαλονικη,4
+1422,gr,1,τεχνικος / βοηθος τεχνικου,4
+1393,gr,1,βοηθος επιπλοποιου,4
+287,gr,1,μηχανολογος,4
+1406,gr,1,μηχανοτεχνιτης,4
+1402,gr,1,εργατες,4
+931,gr,1,σχεδιαστης cad,4
+689,de,2,kfz-mechatroniker,24
+1429,de,2,serviceberater,8
+689,de,2,kfz-techniker,6
+,de,2,serviceassistent,5
+1425,de,2,fahrzeuglackierer,5
+1378,de,2,werkstattleiter,4
+689,en,2,vehicle technician,19
+1429,en,2,service advisor,17
+659,en,2,detailer,14
+301,en,2,sales consultant,13
+689,en,2,mechanic,12
+,en,2,manager,11
+689,en,2,mobile vehicle technician,10
+1428,en,2,lot attendant,10
+689,en,2,technician,10
+301,en,2,sales executive,9
+689,en,2,automotive technician,8
+1378,en,2,service manager,6
+1136,en,2,parts advisor,6
+659,en,2,automotive detailer,6
+301,en,2,sales associate,6
+,en,2,tire technician,5
+659,en,2,car valeter,5
+,en,2,assistant manager,5
+1427,en,2,heavy equipment mechanic,4
+689,en,2,roadside technician,4
+1424,en,2,auto electrician,4
+1428,en,2,service porter,4
+659,en,2,detail technician,4
+689,es,2,mecanico,16
+689,es,2,tecnico mecanico,16
+689,es,2,mecanico automotriz,15
+301,es,2,asesor comercial,13
+1429,es,2,asesor de servicio,11
+301,es,2,asesor de ventas,8
+,es,2,banco de talentos,5
+689,es,2,electromecanico,5
+1429,es,2,asesor de servicios,5
+1427,es,2,mecanico diesel,5
+301,es,2,asesor de ventas automotriz,4
+689,es,2,tecnico mecanico automotriz,4
+689,fr,2,mecanicien automobile,31
+301,fr,2,representant des ventes,10
+689,fr,2,mecanicien,8
+1429,fr,2,conseiller technique,7
+689,fr,2,technicien automobile,7
+1427,fr,2,mecanicien poids lourds,7
+1427,fr,2,mecanicien de vehicules lourds,6
+1425,fr,2,peintre automobile,6
+1423,fr,2,carrossier peintre,6
+1311,fr,2,directeur adjoint aux ventes,5
+689,fr,2,mecanicien automobile confirme,5
+1423,fr,2,carrossier,5
+1136,fr,2,commis aux pieces,4
+1430,fr,2,controleur technique automobile,4
+659,fr,2,preparateur automobile,4
+301,fr,2,conseiller commercial automobile,4
+689,gr,2,μηχανικος αυτοκινητων,28
+301,gr,2,συμβουλος πωλησεων αυτοκινητων,27
+1429,gr,2,τεχνικος συμβουλος,20
+1424,gr,2,ηλεκτρολογος αυτοκινητων,17
+689,gr,2,μηχανικος οχηματων,13
+1136,gr,2,συμβουλος πωλησεων ανταλλακτικων,10
+1424,gr,2,ηλεκτρολογος οχηματων,10
+1426,gr,2,πλυντης αυτοκινητων,8
+1424,gr,2,ηλεκτρολογος,7
+1429,gr,2,τεχνικος συμβουλος συνεργειου,7
+1429,gr,2,τεχνικος συμβουλος αυτοκινητων,6
+1426,gr,2,πλυντης,5
+1430,gr,2,ελεγκτης κτεο,5
+689,gr,2,διαγνωστης,4
+689,gr,2,μηχανικος,4
+689,gr,2,μηχανικος μοτοσυκλετων,4
+1430,gr,2,πιστοποιημενος ελεγκτης κτεο,4
+301,gr,2,συμβουλος πωλησεων,4
+1431,de,3,ausbildung zur fachkraft fur lebensmitteltechnik,5
+691,en,3,baker,20
+147,en,3,manager,10
+1435,en,3,operator,5
+1436,en,3,quality assurance technician,5
+910,en,3,food technologist,5
+991,en,3,meat cutter,5
+1431,en,3,machine operator,5
+1434,en,3,production supervisor,5
+1435,en,3,production worker,5
+,en,3,quality assurance manager,4
+1435,en,3,production operative,4
+1435,en,3,production operator,4
+1434,en,3,supervisor,4
+691,es,3,panadero,8
+1435,es,3,operario de produccion,7
+1436,es,3,tecnico de calidad,6
+1436,es,3,analista de calidad,6
+991,es,3,carnicero,5
+1433,es,3,pastelero,5
+691,fr,3,boulanger,24
+991,fr,3,boucher,14
+1433,fr,3,patissier,11
+1435,fr,3,operateur de production,10
+1434,fr,3,superviseur de production,7
+1435,fr,3,journalier de production,4
+,fr,3,superviseur,4
+910,gr,3,τεχνολογος τροφιμων,63
+1435,gr,3,εργατης παραγωγης,53
+691,gr,3,αρτοποιος,47
+991,gr,3,κρεοπωλης,39
+1432,gr,3,βοηθος ζαχαροπλαστη,12
+1435,gr,3,εργατες παραγωγης,11
+1433,gr,3,ζαχαροπλαστης,10
+1431,gr,3,χειριστης παραγωγης,7
+1431,gr,3,χειριστης μηχανων παραγωγης,6
+,gr,3,διευθυντης παραγωγης,5
+1435,gr,3,προσωπικο παραγωγης,5
+1435,gr,3,υπαλληλος παραγωγης,5
+691,gr,3,αρτεργατης,4
+1435,gr,3,εργατες / εργατριες παραγωγης,4
+,gr,3,υπαλληλος κρεοπωλειου,4
+991,gr,3,κρεοκοπτης,4
+691,gr,3,αρτοποιος / αρτεργατης,4
+204,de,4,it-systemadministrator,29
+483,de,4,system engineer,27
+253,de,4,devops engineer,25
+95,de,4,data engineer,21
+204,de,4,it administrator,20
+144,de,4,softwareentwickler,19
+1439,de,4,wirtschaftsinformatiker,17
+204,de,4,systemadministrator,15
+18,de,4,software engineer,15
+336,de,4,fachinformatiker,14
+742,de,4,product owner,13
+1015,de,4,werkstudent,12
+368,de,4,ai engineer,11
+60,de,4,product manager,11
+483,de,4,systems engineer,10
+684,de,4,cloud engineer,10
+264,de,4,fullstack developer,10
+204,de,4,it-administrator,9
+336,de,4,informatiker,9
+483,de,4,it system engineer,9
+204,de,4,it systemadministrator,9
+838,de,4,it-projektmanager,9
+84,de,4,solution architect,9
+,de,4,consultant,9
+,de,4,product engineer,7
+10,de,4,projektmanager,7
+859,de,4,platform engineer,7
+1453,de,4,netzwerkadministrator,7
+1015,de,4,werkstudent it,6
+264,de,4,fullstack-entwickler,6
+838,de,4,it projektmanager,6
+1144,de,4,ausbildung zum fachinformatiker fur systemintegration,6
+,de,4,duales studium 2027,5
+73,de,4,data scientist,5
+1450,de,4,it consultant,5
+478,de,4,test automation engineer,5
+217,de,4,sap consultant,5
+509,de,4,backend entwickler,5
+144,de,4,software developer,5
+50,de,4,it architect,5
+509,de,4,backend engineer,5
+,de,4,it application manager,5
+595,de,4,software test engineer,5
+802,de,4,it-supporter,5
+50,de,4,lead it architect,5
+253,de,4,devsecops engineer,5
+1156,de,4,scrum master,5
+1447,de,4,forward deployed engineer,5
+2,de,4,business analyst,4
+264,de,4,full stack developer,4
+264,de,4,full-stack-entwickler,4
+1144,de,4,ausbildung fachinformatiker fur systemintegration,4
+1444,de,4,erp consultant,4
+966,de,4,it security consultant,4
+157,de,4,frontend developer,4
+1446,de,4,it-servicetechniker,4
+684,de,4,cloud platform engineer,4
+323,de,4,java developer,4
+264,de,4,fullstack entwickler,4
+264,de,4,fullstack engineer,4
+838,de,4,it project manager,4
+50,de,4,it architekt,4
+144,de,4,sap developer,4
+1451,de,4,fachinformatiker fur systemintegration,4
+226,de,4,customer success manager,4
+204,de,4,linux administrator,4
+1449,de,4,information security officer,4
+,de,4,it business engineer,4
+204,de,4,system administrator,4
+1014,de,4,softwareentwickler c++,4
+18,en,4,software engineer,169
+,en,4,manager,53
+95,en,4,data engineer,52
+60,en,4,product manager,51
+2,en,4,business analyst,40
+73,en,4,data scientist,39
+10,en,4,project manager,39
+,en,4,engineer,38
+,en,4,director,35
+253,en,4,devops engineer,31
+,en,4,cybercx,24
+368,en,4,ai engineer,23
+264,en,4,full stack developer,22
+,en,4,consultant,22
+230,en,4,engineering manager,22
+,en,4,specialist,21
+84,en,4,solution architect,21
+143,en,4,data analyst,19
+338,en,4,technical lead,19
+859,en,4,platform engineer,18
+,en,4,analyst,18
+509,en,4,backend engineer,18
+18,en,4,software development engineer,18
+817,en,4,network engineer,17
+269,en,4,security engineer,17
+18,en,4,staff software engineer,17
+742,en,4,product owner,16
+144,en,4,software developer,16
+914,en,4,site reliability engineer,14
+264,en,4,full stack engineer,14
+657,en,4,lead software engineer,13
+84,en,4,solutions architect,12
+144,en,4,developer,12
+386,en,4,product designer,12
+825,en,4,infrastructure engineer,11
+1441,en,4,data architect,10
+1443,en,4,enterprise architect,10
+684,en,4,cloud engineer,9
+1058,en,4,service desk analyst,9
+625,en,4,program manager,9
+605,en,4,qa engineer,9
+1447,en,4,forward deployed engineer,9
+204,en,4,systems administrator,9
+264,en,4,fullstack developer,9
+,en,4,staff engineer,9
+838,en,4,it project manager,8
+,en,4,lead engineer,8
+1456,en,4,systems analyst,7
+,en,4,principal engineer,7
+17,en,4,machine learning engineer,7
+736,en,4,support engineer,7
+1438,en,4,analytics engineer,7
+1351,en,4,technical account manager,7
+341,en,4,delivery manager,7
+1156,en,4,scrum master,7
+18,en,4,principal software engineer,7
+17,en,4,ai/ml engineer,7
+1455,en,4,solutions engineer,7
+,en,4,business development manager,7
+,en,4,architect,7
+157,en,4,frontend engineer,7
+,en,4,principal,7
+344,en,4,technical consultant,7
+838,en,4,technical project manager,6
+334,en,4,web developer,6
+802,en,4,it support engineer,6
+1130,en,4,it executive,6
+530,en,4,test analyst,6
+825,en,4,it infrastructure engineer,6
+230,en,4,software engineering manager,6
+819,en,4,it technician,6
+95,en,4,lead data engineer,6
+1052,en,4,cyber security analyst,6
+1452,en,4,mobile developer,6
+,en,4,cyber,6
+1052,en,4,security analyst,6
+395,en,4,technical architect,6
+,en,4,team lead,6
+,en,4,intern,5
+,en,4,project coordinator,5
+338,en,4,tech lead,5
+146,en,4,ui/ux designer,5
+1437,en,4,net developer,5
+1052,en,4,information security analyst,5
+1437,en,4,c# developer,5
+802,en,4,it support specialist,5
+18,en,4,software engineering,5
+1454,en,4,software architect,5
+982,en,4,business intelligence analyst,5
+1452,en,4,react native developer,5
+595,en,4,test engineer,5
+,en,4,assistant manager,5
+,en,4,executive,5
+73,en,4,applied scientist,5
+323,en,4,java developer,5
+715,en,4,python developer,5
+157,en,4,front end developer,5
+1449,en,4,it security officer,4
+,en,4,fbs agile dev team member,4
+1442,en,4,embedded software engineer,4
+60,en,4,product lead,4
+603,en,4,it manager,4
+226,en,4,customer success manager,4
+483,en,4,system engineer,4
+,en,4,telecommunications engineer,4
+204,en,4,system administrator,4
+2,en,4,technical business analyst,4
+791,en,4,head of product,4
+,en,4,ai architect,4
+509,en,4,backend software engineer,4
+1015,en,4,it intern,4
+802,en,4,it support analyst,4
+325,en,4,business systems analyst,4
+264,en,4,full stack software engineer,4
+875,en,4,data center technician,4
+667,en,4,penetration tester,4
+,en,4,lead,4
+269,en,4,cybersecurity engineer,4
+,en,4,it engineer,4
+742,en,4,technical product owner,4
+571,en,4,power bi developer,4
+657,en,4,lead developer,4
+802,en,4,it support executive,4
+736,en,4,technical support engineer,4
+95,en,4,principal data engineer,4
+1456,en,4,system analyst,4
+595,en,4,software test engineer,4
+802,en,4,it support officer,4
+478,en,4,qa automation engineer,4
+1015,en,4,working student,4
+1052,en,4,soc analyst,4
+1454,en,4,application architect,4
+,en,4,associate manager,4
+567,es,4,tecnico de soporte,11
+95,es,4,data engineer,10
+73,es,4,data scientist,10
+264,es,4,desarrollador full stack,9
+,es,4,tecnico,8
+143,es,4,analista de datos,8
+567,es,4,soporte tecnico,8
+567,es,4,asistente de soporte tecnico,6
+264,es,4,full stack developer,6
+10,es,4,project manager,6
+1448,es,4,analista funcional,6
+819,es,4,tecnico informatico,6
+1437,es,4,desarrollador .net,5
+802,es,4,auxiliar de sistemas,5
+144,es,4,desarrollador,5
+18,es,4,software engineer,5
+60,es,4,product manager,5
+144,es,4,programador,4
+144,es,4,analista programador,4
+386,es,4,product designer,4
+368,es,4,ai engineer,4
+144,es,4,desarrollador de software,4
+95,es,4,ingeniero de datos,4
+253,es,4,devops,4
+95,fr,4,data engineer,16
+,fr,4,analyste,14
+,fr,4,specialiste,14
+838,fr,4,chef de projet it,14
+323,fr,4,developpeur java,13
+143,fr,4,data analyst,13
+819,fr,4,technicien informatique,13
+10,fr,4,chef de projet,11
+742,fr,4,product owner,11
+144,fr,4,developpeur logiciel / software developer,10
+144,fr,4,developpeur,10
+253,fr,4,ingenieur devops,10
+73,fr,4,data scientist,9
+264,fr,4,developpeur full stack,9
+,fr,4,directeur,9
+2,fr,4,business analyst,8
+,fr,4,gestionnaire principal,7
+18,fr,4,ingenieur logiciel,7
+,fr,4,conseiller principal,7
+204,fr,4,administrateur systemes et reseaux,7
+838,fr,4,chef de projet si,7
+,fr,4,gestionnaire,6
+1448,fr,4,analyste fonctionnel,6
+838,fr,4,chef de projet infrastructure,6
+204,fr,4,administrateur systemes,5
+,fr,4,conseiller principal ou conseillere principale,5
+392,fr,4,analyste informatique,5
+10,fr,4,charge de projet,5
+144,fr,4,developpeur logiciel,5
+2,fr,4,analyste d'affaires,5
+253,fr,4,devops,5
+,fr,4,stagiaire,4
+1450,fr,4,consultant en transformation digitale,4
+84,fr,4,architecte de solutions,4
+336,fr,4,specialiste ti,4
+,fr,4,consultant,4
+10,fr,4,project manager,4
+84,fr,4,architecte de solution,4
+657,fr,4,developpeur logiciel principal,4
+144,fr,4,developpeur ou developpeuse,4
+10,fr,4,charge de projets,4
+1337,fr,4,analyste developpeur cobol,4
+1156,fr,4,scrum master,4
+264,fr,4,developpeur fullstack,4
+1437,fr,4,developpeur c# .net,4
+338,fr,4,tech lead java,4
+84,fr,4,architecte solutions,4
+1443,fr,4,architecte d'entreprise,4
+1442,fr,4,ingenieur logiciel embarque,4
+1441,fr,4,architecte data,4
+1445,gr,4,τεχνικος οπτικων ινων,40
+,gr,4,career opportunities,26
+1440,gr,4,τεχνικος service point,26
+819,gr,4,τεχνικος η/υ,12
+1457,gr,4,τεχνικος τηλεπικοινωνιων,10
+1440,gr,4,τεχνικος ηλεκτρονικων υπολογιστων & κινητων,9
+819,gr,4,τεχνικος η/υ και δικτυων,9
+1444,gr,4,erp consultant,7
+204,gr,4,it administrator,7
+819,gr,4,τεχνικος η/υ & δικτυων,6
+144,gr,4,προγραμματιστης,6
+819,gr,4,τεχνικος υπολογιστων,6
+1440,gr,4,τεχνικος κινητων,6
+1446,gr,4,τεχνικος πεδιου,5
+1457,gr,4,τεχνικος δικτυων,5
+802,gr,4,it support specialist,5
+802,gr,4,it support,4
+819,gr,4,τεχνικος ηλεκτρονικων υπολογιστων,4
+567,gr,4,τεχνικος υποστηριξης,4
+817,gr,4,μηχανικος δικτυων,4
+204,gr,4,it support & systems administrator,4
+1445,gr,4,τεχνικος δικτυων οπτικων ινων,4
+113,de,5,bauingenieur,28
+522,de,5,bauleiter,16
+544,de,5,elektriker,16
+1474,de,5,anlagenmechaniker shk,13
+16,de,5,projektleiter,12
+544,de,5,elektroniker fur energie- und gebaudetechnik,9
+797,de,5,maler,8
+88,de,5,bauhandwerker,7
+1474,de,5,anlagenmechaniker shk / heizungsbauer,7
+1474,de,5,servicetechniker warmepumpe / anlagenmechaniker shk,6
+1474,de,5,anlagenmechaniker,6
+1474,de,5,ausbildung zum anlagenmechaniker fur sanitar,6
+1462,de,5,projektleiter tga,6
+198,de,5,servicetechniker,6
+83,de,5,polier,6
+1459,de,5,maurer,6
+861,de,5,bauuberwacher fttx,6
+544,de,5,ausbildung zum elektroniker fur energie- und gebaudetechnik,5
+544,de,5,elektriker / elektroniker,5
+16,de,5,projektmanager,5
+1469,de,5,bauleiter elektrotechnik,5
+1461,de,5,fachplaner tga,5
+1474,de,5,servicetechniker shk,5
+45,de,5,kalkulator,5
+797,de,5,malerhelfer,5
+1460,de,5,ausbildung zum technischen systemplaner,4
+1474,de,5,anlagenmechaniker fur sanitar,4
+1462,de,5,projektleiter hkls,4
+,de,5,dachdecker,4
+1463,de,5,bautechniker,4
+544,de,5,elektromeister,4
+16,de,5,projektleiter hochbau,4
+16,en,5,project manager,100
+14,en,5,quantity surveyor,67
+1475,en,5,project engineer,55
+45,en,5,estimator,46
+113,en,5,civil engineer,31
+426,en,5,project coordinator,24
+522,en,5,site manager,24
+,en,5,engineer,23
+1480,en,5,structural engineer,22
+,en,5,manager,20
+677,en,5,construction manager,18
+1479,en,5,site engineer,18
+544,en,5,electrician,16
+1467,en,5,administrator,15
+16,en,5,assistant project manager,15
+554,en,5,carpenter,14
+943,en,5,site supervisor,12
+1468,en,5,contracts manager,11
+142,en,5,labourer,10
+16,en,5,construction project manager,10
+1466,en,5,planner,9
+1470,en,5,geotechnical engineer,9
+72,en,5,supervisor,9
+,en,5,executive,9
+587,en,5,design manager,8
+1477,en,5,resident technical officer,8
+45,en,5,electrical estimator,7
+1466,en,5,planning engineer,7
+419,en,5,superintendent,7
+797,en,5,painter,7
+,en,5,director,7
+1472,en,5,hvac technician,7
+1458,en,5,bim modeller,7
+,en,5,electrical engineer,6
+426,en,5,project administrator,6
+142,en,5,laborer,6
+1467,en,5,contracts administrator,6
+1466,en,5,planning manager,6
+,en,5,assistant manager,6
+,en,5,intern,6
+115,en,5,drafter,5
+,en,5,technical manager,5
+523,en,5,consultant,5
+,en,5,technician,5
+,en,5,quality manager,5
+,en,5,utility locator,5
+255,en,5,health and safety manager,5
+1461,en,5,m&e coordinator,5
+,en,5,architectural coordinator,5
+,en,5,associate director,4
+1009,en,5,project director,4
+554,en,5,joiner,4
+498,en,5,plumber,4
+113,en,5,intermediate civil engineer,4
+1465,en,5,director of construction,4
+943,en,5,construction supervisor,4
+1480,en,5,bridge engineer,4
+1480,en,5,structural designer,4
+45,en,5,construction estimator,4
+544,en,5,maintenance electrician,4
+,en,5,design engineer,4
+,en,5,operations manager,4
+1476,en,5,resident engineer,4
+,en,5,project executive,4
+490,en,5,bim coordinator,4
+,en,5,document controller,4
+115,en,5,cad technician,4
+1461,en,5,m&e engineer,4
+522,es,5,jefe de obra,27
+113,es,5,ingeniero civil,24
+1479,es,5,residente de obra,14
+1473,es,5,topografo,10
+943,es,5,supervisor de obra,9
+16,es,5,project manager,9
+627,es,5,administrativo de obra,7
+1471,es,5,operador de retroexcavadora,6
+115,es,5,dibujante,6
+83,es,5,encargado de obra,6
+,es,5,jefe de produccion,6
+544,es,5,tecnico electrico,5
+83,es,5,maestro de obra,5
+255,es,5,tecnico en seguridad e higiene,5
+45,es,5,analista de costos,5
+45,es,5,tecnico de estudios,5
+88,es,5,oficial de construccion,4
+522,es,5,jefe de obra civil,4
+142,es,5,ayudante de obra,4
+1475,es,5,ingeniero de proyectos,4
+544,es,5,electricista,4
+,es,5,tecnico,4
+544,es,5,tecnico electricista,4
+1479,es,5,residente,4
+,es,5,supervisor de proyectos,4
+255,es,5,asistencia tecnica en obra,4
+1476,es,5,director de obra,4
+498,es,5,plomero,4
+16,fr,5,charge de projets,28
+16,fr,5,charge de projet,21
+522,fr,5,conducteur de travaux,21
+45,fr,5,estimateur,20
+419,fr,5,surintendant,14
+,fr,5,ingenieure ou ingenieur,13
+,fr,5,technicien,10
+943,fr,5,chef de chantier,10
+426,fr,5,coordonnateur de projets,8
+,fr,5,ingenieur,8
+498,fr,5,plombier,8
+,fr,5,coordonnateur,8
+,fr,5,technicienne ou technicien,8
+544,fr,5,electricien,8
+113,fr,5,ingenieur civil,7
+1472,fr,5,technicien de maintenance cvc,7
+1009,fr,5,directeur de projets,6
+1460,fr,5,technicien en mecanique du batiment,6
+554,fr,5,menuisier,6
+1464,fr,5,charge d'affaires,6
+16,fr,5,chef de projet,6
+1472,fr,5,frigoriste,5
+16,fr,5,gestionnaire de projet,5
+554,fr,5,charpentier,5
+83,fr,5,contremaitre,5
+1466,fr,5,planificateur,5
+142,fr,5,manœuvre specialise,5
+,fr,5,canalisateur,5
+,fr,5,technicien bureau d'etudes,5
+1464,fr,5,responsable d'affaires,5
+,fr,5,technicien de la voie ferree,5
+1463,fr,5,technicien en genie civil,4
+1469,fr,5,chef de chantier electricite,4
+16,fr,5,chargee ou charge de projet,4
+142,fr,5,manoeuvre specialise,4
+861,fr,5,surveillant de chantier,4
+,fr,5,directeur,4
+,fr,5,emploi etudiant,4
+1074,fr,5,chef d equipe,4
+1074,fr,5,chef d'equipe,4
+1465,fr,5,directeur de travaux,4
+522,fr,5,conducteur de travaux principal,4
+1479,fr,5,ingenieur travaux,4
+115,fr,5,dessinateur projeteur,4
+16,fr,5,chef de projet travaux,4
+1465,fr,5,directeur travaux,4
+45,fr,5,charge d'etudes de prix,4
+522,fr,5,responsable travaux,4
+544,gr,5,ηλεκτρολογος,94
+498,gr,5,υδραυλικος,76
+113,gr,5,πολιτικος μηχανικος,44
+1473,gr,5,τοπογραφος μηχανικος,40
+1479,gr,5,μηχανικος εργοταξιου,33
+544,gr,5,ηλεκτρολογος εγκαταστασεων,29
+1471,gr,5,χειριστης μηχανηματων εργου,24
+,gr,5,μηχανικος,22
+544,gr,5,τεχνιτης ηλεκτρολογος,20
+83,gr,5,εργοδηγος,19
+544,gr,5,ηλεκτρολογος εγκαταστατης,19
+498,gr,5,τεχνιτης υδραυλικος,15
+255,gr,5,τεχνικος ασφαλειας,10
+1475,gr,5,μηχανικος εργου,9
+1472,gr,5,ψυκτικος,9
+1479,gr,5,site engineer,8
+1479,gr,5,μηχανικος πεδιου,8
+1475,gr,5,μηχανικος εργων,7
+1479,gr,5,πολιτικος μηχανικος εργοταξιου,7
+544,gr,5,ηλεκτρολογος συντηρητης,7
+544,gr,5,ηλεκτρολογος / βοηθος ηλεκτρολογου,6
+1479,gr,5,αρχιτεκτονας μηχανικος εργοταξιου,6
+498,gr,5,συντηρητης υδραυλικος,6
+498,gr,5,υδραυλικος / βοηθος υδραυλικου,6
+1476,gr,5,επιβλεπων μηχανικος,6
+113,gr,5,πολιτικος / τοπογραφος μηχανικος,6
+,gr,5,τεχνικος,6
+544,gr,5,ηλεκτρολογος τεχνιτης,5
+1471,gr,5,οδηγος,5
+255,gr,5,μηχανικος ασφαλειας & υγειας,5
+1481,gr,5,μηχανικος τεχνικου γραφειου,5
+255,gr,5,συντονιστης ασφαλειας τεχνικων εργων,5
+498,gr,5,βοηθος υδραυλικου,5
+,gr,5,τεχνιτης,5
+16,gr,5,project manager,4
+1476,gr,5,μηχανικος επιβλεψης εργοταξιων,4
+554,gr,5,ξυλουργος,4
+1479,gr,5,μηχανικος κατασκευης,4
+113,gr,5,μηχανικος υδραυλικων εργων,4
+113,gr,5,πολιτικος η αρχιτεκτονας μηχανικος,4
+,gr,5,τεχνικος αρδευσης,4
+1469,gr,5,μηχανικος πεδιου / εργοδηγος ηλεκτρολογικων εγκαταστασεων,4
+142,gr,5,εργατοτεχνιτης,4
+1481,gr,5,μηχανικος γραφειου,4
+1479,gr,5,μηχανολογος μηχανικος εργοταξιου,4
+498,gr,5,υδραυλικος & βοηθος υδραυλικου,4
+92,de,6,consultant,6
+,en,6,director,10
+92,en,6,consultant,9
+,en,6,manager,8
+860,en,6,associate director,5
+409,en,6,business analyst,4
+92,fr,6,consultant,7
+92,gr,6,συμβουλος αναπτυξης συστηματων διαχειρισης iso,4
+291,de,7,recruiter,26
+166,de,7,hr business partner,21
+1484,de,7,personalreferent,16
+898,de,7,personalsachbearbeiter,14
+698,de,7,hr manager,12
+257,de,7,hr generalist,12
+721,de,7,recruitment consultant,9
+442,de,7,talent acquisition specialist,7
+257,de,7,hr-generalist,7
+,de,7,account manager,7
+394,de,7,werkstudent,6
+1487,de,7,talent acquisition manager,5
+,de,7,consultant,5
+,de,7,sales consultant,5
+1484,de,7,hr referent,4
+698,de,7,people & culture manager,4
+394,de,7,werkstudent human resources,4
+721,de,7,personalberater,4
+291,en,7,recruiter,32
+721,en,7,recruitment consultant,29
+698,en,7,hr manager,27
+48,en,7,hr executive,27
+166,en,7,hr business partner,25
+,en,7,manager,22
+442,en,7,talent acquisition specialist,21
+350,en,7,hr advisor,18
+257,en,7,hr generalist,18
+1482,en,7,hr assistant,17
+442,en,7,talent acquisition partner,16
+166,en,7,human resources business partner,14
+698,en,7,human resources manager,13
+,en,7,director,13
+1483,en,7,hr coordinator,12
+898,en,7,hr administrator,10
+48,en,7,human resources executive,10
+1488,en,7,technical recruiter,8
+48,en,7,human resource executive,8
+1484,en,7,hr officer,7
+442,en,7,talent acquisition advisor,7
+442,en,7,recruitment specialist,7
+1485,en,7,hr operations specialist,7
+350,en,7,human resources advisor,7
+,en,7,executive,7
+,en,7,specialist,6
+,en,7,assistant manager,6
+898,en,7,hr admin executive,6
+818,en,7,employee relations specialist,5
+1483,en,7,human resources coordinator,5
+257,en,7,human resources generalist,5
+350,en,7,people advisor,5
+394,en,7,hr intern,5
+166,en,7,human resource business partner,5
+698,en,7,assistant hr manager,5
+166,en,7,people partner,4
+,en,7,analyst,4
+1487,en,7,talent acquisition manager,4
+,en,7,advisor,4
+721,en,7,trainee recruitment consultant,4
+1485,en,7,people operations specialist,4
+,en,7,consultant,4
+698,en,7,people & culture manager,4
+1482,en,7,hr & admin assistant,4
+698,en,7,human resource manager,4
+,en,7,executive assistant,4
+291,en,7,recruitment executive,4
+,en,7,assistant,4
+1482,es,7,asistente de recursos humanos,25
+1123,es,7,analista de recursos humanos,24
+257,es,7,generalista de recursos humanos,15
+291,es,7,reclutador,13
+442,es,7,analista de reclutamiento y seleccion,13
+698,es,7,gerente de recursos humanos,9
+1483,es,7,coordinador de recursos humanos,8
+1486,es,7,asistente de reclutamiento y seleccion,7
+698,es,7,jefe de recursos humanos,7
+1482,es,7,auxiliar de gestion humana,6
+1482,es,7,auxiliar de recursos humanos,6
+1486,es,7,auxiliar de reclutamiento y seleccion de personal,5
+442,es,7,analista de reclutamiento,5
+1123,es,7,analista de rrhh,5
+898,es,7,administrativo de recursos humanos,5
+1482,es,7,asistente de talento humano,4
+442,es,7,analista de reclutamiento y seleccion de personal,4
+442,es,7,analista de seleccion,4
+1486,es,7,auxiliar de reclutamiento,4
+1482,es,7,asistente de rrhh,4
+291,fr,7,charge de recrutement,17
+698,fr,7,responsable ressources humaines,14
+698,fr,7,responsable des ressources humaines,12
+442,fr,7,conseiller en acquisition de talents,11
+698,fr,7,responsable rh,11
+894,fr,7,directeur des ressources humaines,9
+350,fr,7,conseiller ressources humaines,9
+,fr,7,consultant,9
+,fr,7,conseiller,8
+,fr,7,specialiste,8
+166,fr,7,partenaire d'affaires ressources humaines,7
+291,fr,7,recruteur,6
+442,fr,7,talent acquisition specialist,6
+1482,fr,7,assistant rh,6
+442,fr,7,specialiste en acquisition de talents,5
+394,fr,7,stagiaire ressources humaines,5
+166,fr,7,partenaire d'affaires,4
+,fr,7,conseiller principal,4
+350,fr,7,conseiller en ressources humaines,4
+,fr,7,technicienne ou technicien en administration,4
+,fr,7,ressources humaines,4
+1484,fr,7,charge de ressources humaines,4
+257,gr,7,hr generalist,7
+698,gr,7,hr manager,6
+220,de,8,lagermitarbeiter,20
+1499,de,8,postbote fur pakete und briefe,15
+1517,de,8,fachkraft fur lagerlogistik,15
+1489,de,8,einkaufer,14
+436,de,8,paketzusteller,13
+1503,de,8,kommissionierer,13
+1493,de,8,staplerfahrer,12
+,de,8,airbus,10
+220,de,8,lagerhelfer,10
+1278,de,8,praktikum einkauf,9
+700,de,8,disponent,9
+1513,de,8,strategischer einkaufer,8
+1493,de,8,gabelstaplerfahrer,8
+28,de,8,berufskraftfahrer,7
+1153,de,8,lagerist,7
+1489,de,8,operativer einkaufer,6
+1517,de,8,ausbildung fachkraft fur lagerlogistik,6
+1517,de,8,ausbildung zur fachkraft fur lagerlogistik,6
+28,de,8,lkw fahrer,6
+375,de,8,supply chain manager,5
+,de,8,studentenjob,5
+3,de,8,fahrer in der personenbeforderung,5
+1308,de,8,teamleiter logistik,5
+1489,de,8,category buyer,4
+1499,de,8,postbote fur briefe und pakete,4
+28,de,8,kraftfahrer,4
+,de,8,werkstudent,4
+1489,de,8,technischer einkaufer,4
+1499,de,8,postbote,4
+857,de,8,sachbearbeiter logistik,4
+873,de,8,speditionskaufmann,4
+1499,de,8,postbote fur briefe,4
+343,de,8,operations manager,4
+1490,de,8,category specialist,4
+220,de,8,mitarbeiter im logistikzentrum,4
+1509,de,8,sachbearbeiter einkauf,4
+,de,8,ausbildung,4
+220,de,8,lagerarbeiter,4
+3,en,8,driver,44
+,en,8,manager,34
+220,en,8,warehouse assistant,29
+1489,en,8,buyer,26
+1,en,8,delivery driver,25
+220,en,8,warehouse associate,20
+,en,8,executive,18
+28,en,8,truck driver,13
+1509,en,8,procurement specialist,13
+1153,en,8,store person,12
+220,en,8,warehouse operative,11
+975,en,8,operations executive,11
+343,en,8,operations manager,11
+700,en,8,dispatcher,11
+220,en,8,warehouse worker,10
+1508,en,8,procurement manager,10
+1492,en,8,cabin crew,10
+1493,en,8,forklift operator,10
+1490,en,8,category manager,10
+1153,en,8,storeperson,10
+,en,8,director,9
+,en,8,specialist,9
+,en,8,supervisor,9
+1500,en,8,material handler,9
+462,en,8,logistics coordinator,9
+804,en,8,operations supervisor,9
+524,en,8,logistics manager,8
+,en,8,territory service representative,8
+,en,8,operations staff,8
+1508,en,8,purchasing manager,7
+1518,en,8,warehouse manager,7
+1514,en,8,supply chain coordinator,7
+,en,8,assistant manager,7
+1511,en,8,ramp agent,6
+,en,8,analyst,6
+1153,en,8,storekeeper,6
+28,en,8,class 1 truck driver,6
+1489,en,8,purchaser,6
+663,en,8,bus driver,6
+220,en,8,warehouse operator,6
+375,en,8,supply chain manager,5
+28,en,8,class 2 driver,5
+1504,en,8,package handler,5
+1512,en,8,school bus driver,5
+,en,8,project manager,5
+,en,8,general manager,5
+1501,en,8,material planner,5
+1492,en,8,flight attendant,5
+1497,en,8,logistics assistant,5
+1509,en,8,procurement executive,5
+,en,8,business development manager,5
+1111,en,8,transport planner,4
+831,en,8,warehouse supervisor,4
+1,en,8,customer delivery driver,4
+1511,en,8,airside ramp agent,4
+,en,8,handler,4
+436,en,8,courier,4
+,en,8,captain,4
+240,en,8,supply chain specialist,4
+28,en,8,class 1 driver,4
+,en,8,flight dispatcher,4
+,en,8,airside experience specialist,4
+995,en,8,logistics specialist,4
+1489,en,8,category buyer,4
+1498,en,8,long haul truck driver,4
+,en,8,team leader,4
+,en,8,team lead,4
+545,en,8,inventory controller,4
+1509,en,8,procurement officer,4
+,en,8,cargo agent,4
+1510,en,8,purchasing assistant,4
+857,en,8,logistics executive,4
+,en,8,engineer,4
+545,en,8,stock controller,4
+,en,8,intern,4
+,en,8,technical superintendent,4
+1502,en,8,operations assistant,4
+220,es,8,auxiliar de bodega,60
+220,es,8,auxiliar de almacen,28
+3,es,8,chofer,23
+3,es,8,conductor,20
+1153,es,8,almacenista,20
+1,es,8,chofer de reparto,18
+1509,es,8,analista de compras,18
+1153,es,8,bodeguero,18
+1489,es,8,comprador,14
+436,es,8,mensajero,14
+1510,es,8,auxiliar de compras,12
+831,es,8,encargado de bodega,11
+1493,es,8,montacarguista,10
+545,es,8,analista de inventarios,10
+3,es,8,piloto,9
+1497,es,8,auxiliar de logistica,9
+220,es,8,mozo de almacen,9
+1507,es,8,agentes de pasaje,9
+1497,es,8,auxiliar logistico,8
+1,es,8,chofer repartidor,8
+1,es,8,piloto de reparto,8
+1510,es,8,asistente de compras,8
+220,es,8,operario de deposito,8
+1,es,8,repartidor,8
+831,es,8,supervisor de almacen,7
+1153,es,8,servicio de apoyo logistico bodeguero,7
+220,es,8,auxiliar de deposito,7
+1511,es,8,agentes de rampa,7
+220,es,8,asistente de almacen,6
+220,es,8,ayudante de almacen,6
+1489,es,8,buyer,6
+1496,es,8,analista de importaciones,6
+462,es,8,coordinador de logistica,6
+524,es,8,jefe de logistica,6
+220,es,8,operario de almacen,5
+1495,es,8,asistente de importaciones,5
+220,es,8,operario de bodega,5
+1,es,8,entregador/repartidor de pedidos,5
+1493,es,8,operador de montacargas,5
+3,es,8,motorista,5
+1508,es,8,jefe de compras,5
+1500,es,8,estibador,5
+,es,8,team leaders,5
+1495,es,8,asistente de comercio exterior,5
+831,es,8,supervisor de bodega,5
+1497,es,8,asistente logistico,4
+1503,es,8,picker,4
+,es,8,asistente administrativo,4
+1503,es,8,pickers,4
+220,es,8,operario de logistica,4
+1,es,8,chofer de distribucion,4
+1496,es,8,analista de comercio exterior,4
+,es,8,chofer de grua,4
+995,es,8,analista de logistica,4
+,es,8,ayudante de reparto,4
+975,es,8,coordinador de operaciones,4
+,es,8,chofer vendedor,4
+220,es,8,asistente de bodega,4
+1509,es,8,tecnico de compras,4
+1,es,8,operario de reparto,4
+436,es,8,mensajero motorizado,4
+,es,8,auxiliar operativo,4
+1502,es,8,auxiliar de operaciones,4
+1489,fr,8,acheteur,37
+1153,fr,8,magasinier,30
+220,fr,8,commis d'entrepot,25
+1493,fr,8,cariste,24
+28,fr,8,chauffeur classe 1,20
+1500,fr,8,manutentionnaire,17
+700,fr,8,repartiteur,15
+1503,fr,8,preparateur de commandes,14
+1,fr,8,livreur,12
+,fr,8,specialiste,11
+1,fr,8,chauffeur-livreur,11
+28,fr,8,chauffeur classe 3,11
+3,fr,8,chauffeur,11
+,fr,8,superviseur,10
+,fr,8,coordonnateur,9
+220,fr,8,warehouse associate,9
+220,fr,8,warehouse worker,8
+831,fr,8,superviseur d'entrepot,7
+804,fr,8,superviseur des operations,7
+1504,fr,8,trieur de colis,7
+1499,fr,8,facteur,7
+1504,fr,8,package handler,7
+524,fr,8,responsable logistique,7
+1494,fr,8,affreteur,7
+1498,fr,8,conducteur/conductrice de camion sur long parcours,6
+,fr,8,gestionnaire,6
+857,fr,8,agent logistique,6
+,fr,8,chef d'equipe,6
+462,fr,8,coordonnateur logistique,6
+1501,fr,8,approvisionneur,6
+1,fr,8,chauffeur livreur,6
+28,fr,8,conducteur routier,6
+1,fr,8,chauffeur / livreur polyvalent,6
+1,fr,8,chauffeur-livreur/chauffeuse-livreuse,5
+617,fr,8,planificateur,5
+,fr,8,prepose,5
+,fr,8,chaine d'approvisionnement,5
+28,fr,8,chauffeur/livreur classe 1,5
+220,fr,8,prepose a l'entrepot,5
+1504,fr,8,triage de colis,5
+1489,fr,8,acheteur indirect,5
+28,fr,8,chauffeur livreur pl,5
+,fr,8,ingenieur supply chain,5
+1111,fr,8,exploitant transport,5
+,fr,8,aiguilleur du rail,5
+,fr,8,chef,4
+28,fr,8,livreur classe 1,4
+3,fr,8,driver,4
+1490,fr,8,gestionnaire de categorie,4
+1489,fr,8,acheteur/acheteuse,4
+975,fr,8,coordonnateur des operations,4
+1301,fr,8,technicien logistique,4
+1041,fr,8,commis a l'expedition,4
+220,fr,8,operateur logistique,4
+343,fr,8,responsable d'exploitation,4
+1506,fr,8,magasinier automobile,4
+1489,fr,8,acheteur industriel,4
+1153,fr,8,magasinier cariste,4
+1,fr,8,livreur.se,4
+1153,fr,8,magasiniere ou magasinier,4
+3,gr,8,οδηγος,331
+220,gr,8,υπαλληλος αποθηκης,241
+1153,gr,8,αποθηκαριος,238
+28,gr,8,οδηγος γ' κατηγοριας,135
+1518,gr,8,υπευθυνος αποθηκης,121
+220,gr,8,εργατης αποθηκης,102
+28,gr,8,οδηγος φορτηγου,77
+3,gr,8,οδηγος β' κατηγοριας,65
+28,gr,8,οδηγος γ κατηγοριας,50
+1,gr,8,οδηγος διανομης,50
+28,gr,8,οδηγος ε' κατηγοριας,48
+220,gr,8,βοηθος αποθηκης,36
+1267,gr,8,διανομεας,35
+1493,gr,8,χειριστης κλαρκ,29
+1503,gr,8,picker,26
+28,gr,8,οδηγος με διπλωμα γ' κατηγοριας,25
+663,gr,8,οδηγος λεωφορειου,24
+28,gr,8,οδηγος φορτηγου γ' κατηγοριας,20
+3,gr,8,οδηγος β κατηγοριας,20
+28,gr,8,οδηγος φορτηγου γ κατηγοριας,19
+1512,gr,8,οδηγος σχολικου λεωφορειου,17
+1,gr,8,οδηγος διανομων,15
+1516,gr,8,οδηγος van,13
+3,gr,8,οδηγος με διπλωμα β' κατηγοριας,12
+1491,gr,8,οδηγος τουριστικου λεωφορειου,12
+700,gr,8,υπαλληλος γραφειου κινησης,11
+,gr,8,υπαλληλος γραφειου,11
+28,gr,8,οδηγος με διπλωμα γ κατηγοριας,11
+1493,gr,8,χειριστης ανυψωτικου μηχανηματος,10
+1153,gr,8,αποθηκαριοι,10
+28,gr,8,οδηγος φορτηγου διανομης,9
+220,gr,8,εργατες αποθηκης,8
+220,gr,8,βοηθος αποθηκαριου,8
+28,gr,8,οδηγος φορτηγου οχηματος,8
+1506,gr,8,υπαλληλος αποθηκης ανταλλακτικων,8
+1267,gr,8,delivery,8
+220,gr,8,συνεργατης κεντρο διανομης / logistics center,8
+3,gr,8,οδηγος / αποθηκαριος,7
+3,gr,8,οδηγος / υπαλληλος αποθηκης,7
+663,gr,8,οδηγος δ' κατηγοριας,7
+220,gr,8,υπαλληλοι αποθηκης,7
+1515,gr,8,οδηγος βυτιοφορου υγρων καυσιμων,7
+28,gr,8,οδηγος με διπλωμα ε' κατηγοριας,7
+1515,gr,8,οδηγος βυτιοφορου,7
+3,gr,8,επαγγελματιας οδηγος,6
+3,gr,8,οδηγοι,6
+718,gr,8,εργατης,6
+28,gr,8,οδηγος ε κατηγοριας,6
+436,gr,8,courier,6
+3,gr,8,οδηγος β' η γ' κατηγοριας,5
+1493,gr,8,βοηθος χειριστη κλαρκ,5
+1508,gr,8,υπευθυνος προμηθειων,5
+28,gr,8,οδηγος φορτηγου ε κατηγοριας,5
+3,gr,8,οδηγος β' και γ' κατηγοριας,5
+1153,gr,8,αποθηκαριος / υπαλληλος αποθηκης,5
+28,gr,8,οδηγος διανομης γ' κατηγοριας,5
+3,gr,8,οδηγος β,5
+3,gr,8,οδηγος με διπλωμα β κατηγοριας,5
+1503,gr,8,υπαλληλος αποθηκης/picker,5
+3,gr,8,οδηγος b' κατηγοριας,5
+1509,gr,8,υπαλληλος τμηματος προμηθειων,5
+28,gr,8,οδηγος βαρεων οχηματων,5
+28,gr,8,οδηγος φορτηγου ε' κατηγοριας,5
+220,gr,8,warehouse assistant,4
+1267,gr,8,διανομεις,4
+1489,gr,8,buyer,4
+3,gr,8,οδηγος χρηματαποστολης μονομελους οχηματος,4
+28,gr,8,οδηγος επικαθημενου φορτηγου,4
+1,gr,8,οδηγος διανομης τροφιμων,4
+1493,gr,8,χειριστης περονοφορου,4
+28,gr,8,οδηγος διανομων γ' κατηγοριας,4
+700,gr,8,υπευθυνος δρομολογησης,4
+28,gr,8,οδηγος φορτηγου αυτοκινητου,4
+3,gr,8,driver,4
+1,gr,8,οδηγος διανομης εμπορευματων,4
+1489,gr,8,αγοραστης,4
+28,gr,8,οδηγος γ' & ε' κατηγοριας,4
+857,gr,8,υπαλληλος logistics,4
+4,de,9,pflegefachkraft,66
+653,de,9,physiotherapeut,35
+527,de,9,ergotherapeut,23
+1525,de,9,padagogische fachkraft,15
+1525,de,9,padagogische fachkraft nachtdienst,12
+1524,de,9,pflegedienstleitung,10
+453,de,9,wohnbereichsleitung,10
+61,de,9,medizinische fachangestellte,10
+1535,de,9,assistenzarzt gynakologie und geburtshilfe,9
+1528,de,9,examinierter fachkrankenpfleger ab 6200 brutto,9
+1528,de,9,pflegefachkraft fur 1,9
+119,de,9,oberarztin / oberarzt,8
+5,de,9,sozialassistent,8
+1098,de,9,pflegehilfskraft,7
+1098,de,9,pflegehelfer,7
+1525,de,9,heilerziehungspfleger,7
+1098,de,9,pflegefachassistent,6
+1098,de,9,altenpflegehelfer,6
+600,de,9,zahnmedizinische fachangestellte,6
+4,de,9,gesundheits- und krankenpfleger,6
+1520,de,9,medizintechniker,5
+1535,de,9,arztin / arzt in weiterbildung,5
+531,de,9,verwaltungskraft,5
+272,de,9,psychologe fur unsere paartherapeutische praxis gesucht,5
+4,de,9,altenpfleger,5
+1531,de,9,facharzt arbeitsmedizin,5
+1525,de,9,padagogische fachkraft in neukolln,4
+103,de,9,mtr,4
+1098,de,9,pflegefachassistenz,4
+653,de,9,physiotherapeut gesucht,4
+1098,de,9,ausbildung pflegefachassistenz,4
+527,de,9,ergotherapeut /in,4
+397,de,9,logopad,4
+397,de,9,fachliche leitung logopadie,4
+1524,de,9,stellvertretende pflegedienstleitung,4
+61,de,9,ausbildung zur/ zum medizinische/n fachangestellte/n,4
+4,en,9,registered nurse,82
+527,en,9,occupational therapist,50
+653,en,9,physiotherapist,23
+397,en,9,speech pathologist,22
+236,en,9,pharmacist,20
+1251,en,9,licensed practical nurse,20
+5,en,9,support worker,19
+653,en,9,physical therapist,17
+4,en,9,staff nurse,15
+89,en,9,director,14
+131,en,9,care assistant,13
+1251,en,9,registered practical nurse,12
+724,en,9,pharmacy assistant,11
+1115,en,9,optometrist,11
+131,en,9,caregiver,10
+,en,9,manager,10
+1229,en,9,rehabilitation consultant,9
+499,en,9,clinic assistant,9
+573,en,9,nurse practitioner,9
+331,en,9,veterinarian,9
+209,en,9,pharmacy technician,8
+9,en,9,team leader,8
+331,en,9,veterinary surgeon,8
+272,en,9,psychologist,8
+1523,en,9,dentist,8
+103,en,9,radiographer,7
+61,en,9,medical assistant,7
+1533,en,9,podiatrist,7
+1251,en,9,enrolled nurse,7
+4,en,9,nurse,6
+5,en,9,community support worker,6
+109,en,9,receptionist,6
+685,en,9,personal support worker,6
+685,en,9,health care aide,6
+236,en,9,pharmacy manager,6
+600,en,9,dental assistant,6
+1056,en,9,general practitioner,6
+397,en,9,speech language pathologist,5
+653,en,9,msk physiotherapist,5
+1087,en,9,phlebotomist,5
+531,en,9,administrative assistant,5
+1529,en,9,massage therapist,5
+637,en,9,dietary aide,5
+566,en,9,mental health clinician,5
+577,en,9,care coordinator,5
+459,en,9,counsellor,5
+310,en,9,medical officer,5
+5,en,9,direct support professional,4
+948,en,9,board certified behavior analyst,4
+310,en,9,physician,4
+912,en,9,clinical psychologist,4
+484,en,9,therapist,4
+367,en,9,clinic manager,4
+109,en,9,medical receptionist,4
+506,en,9,registered manager,4
+89,en,9,associate director,4
+1098,en,9,certified nursing assistant,4
+236,en,9,clinical pharmacist,4
+373,en,9,case manager,4
+434,en,9,dietitian,4
+,en,9,product manager,4
+1522,en,9,dental hygienist,4
+131,en,9,personal care assistant,4
+4,en,9,travel nurse,4
+591,en,9,allied health assistant,4
+131,en,9,care partner,4
+1157,en,9,veterinary nurse,4
+59,en,9,administration officer,4
+,en,9,clinical research associate,4
+719,en,9,healthcare assistant,4
+,en,9,foot reflexologist,4
+,en,9,executive,4
+623,en,9,medical science liaison,4
+1098,es,9,auxiliar de enfermeria,25
+1056,es,9,medico general,18
+4,es,9,enfermero,14
+310,es,9,medico,14
+724,es,9,auxiliar de farmacia,12
+236,es,9,farmaceutico,11
+653,es,9,fisioterapeuta,10
+4,es,9,enfermera,9
+1531,es,9,medico ocupacional,8
+103,es,9,tecnico radiologo,7
+1115,es,9,optometrista,7
+331,es,9,veterinario generalista,7
+600,es,9,asistente dental,6
+236,es,9,quimico farmaceutico,5
+1115,es,9,optico optometrista,5
+310,es,9,medico asistencial,5
+109,es,9,recepcionista,5
+4,es,9,enfermera ocupacional,4
+272,es,9,psicologo,4
+4,es,9,enfermero profesional,4
+209,es,9,regente de farmacia,4
+,es,9,instrumentador quirurgico,4
+,es,9,tecnico,4
+508,es,9,admisionista,4
+131,es,9,cuidador,4
+103,es,9,tecnico radiologo resonancia magnetica,4
+4,fr,9,infirmier,62
+527,fr,9,ergotherapeute,34
+1523,fr,9,chirurgien-dentiste,25
+1056,fr,9,medecin generaliste,23
+653,fr,9,physiotherapeute,22
+397,fr,9,orthophoniste,18
+131,fr,9,auxiliaire de vie,16
+1098,fr,9,aide-soignant,15
+1373,fr,9,opticien,13
+236,fr,9,pharmacien,12
+1531,fr,9,medecin du travail,12
+1087,fr,9,technicien preleveur,11
+1098,fr,9,aide soignant,11
+1521,fr,9,cardiologue,10
+272,fr,9,psychologue,10
+799,fr,9,secretaire medical,10
+1532,fr,9,ophtalmologue,10
+1157,fr,9,technicien en sante animale,9
+1251,fr,9,infirmier auxiliaire,9
+422,fr,9,technicien de laboratoire,9
+1530,fr,9,biologiste medical,8
+4,fr,9,infirmiere,8
+799,fr,9,secretaire medicale,8
+653,fr,9,kinesitherapeute,8
+1534,fr,9,psychomotricien,7
+1529,fr,9,massotherapeute,7
+,fr,9,etudiant en medecine veterinaire,7
+209,fr,9,preparateur,7
+1527,fr,9,audioprothesiste,7
+1107,fr,9,aide,7
+434,fr,9,dietetiste-nutritionniste,6
+685,fr,9,prepose.e aux beneficiaires,6
+799,fr,9,secretaire dentaire,6
+1522,fr,9,hygieniste dentaire,6
+,fr,9,educateur specialise,6
+600,fr,9,assistant dentaire,6
+81,fr,9,orl,6
+,fr,9,orthoptiste,6
+1087,fr,9,infirmier preleveur,6
+1107,fr,9,aide a domicile,6
+1115,fr,9,optometriste,5
+1232,fr,9,inhalotherapeute,5
+1251,fr,9,infirmier.ere auxiliaire,5
+4,fr,9,infirmier.ere,5
+1523,fr,9,chirurgien dentiste,5
+653,fr,9,masseur kinesitherapeute,5
+4,fr,9,infirmier diplome d etat,5
+453,fr,9,cadre de sante,5
+310,fr,9,medecin coordonnateur,5
+577,fr,9,responsable de secteur,5
+1251,fr,9,infirmier auxiliaire autorise,4
+,fr,9,ingenieur biomedical,4
+685,fr,9,prepose aux beneficiaires,4
+508,fr,9,specialiste du service aux patients,4
+4,fr,9,infirmier.ere clinicien,4
+272,fr,9,neuropsychologue,4
+1115,fr,9,optometriste associe,4
+1195,fr,9,aide-technicien en sante animale,4
+331,fr,9,veterinaire,4
+,fr,9,osteopathe,4
+109,fr,9,receptionniste,4
+1109,fr,9,psychiatre,4
+81,fr,9,medecin mpr,4
+81,fr,9,pediatre,4
+653,fr,9,masseur-kinesitherapeute,4
+600,fr,9,assistant dentaire en,4
+4,gr,9,νοσηλευτης / νοσηλευτρια,55
+531,gr,9,γραμματειακη υποστηριξη,52
+236,gr,9,φαρμακοποιος,43
+4,gr,9,νοσηλευτης,31
+1519,gr,9,αισθητικος,29
+1520,gr,9,τεχνικος ιατρικων μηχανηματων,23
+799,gr,9,γραμματεας,22
+527,gr,9,εργοθεραπευτης / εργοθεραπευτρια,15
+724,gr,9,βοηθος φαρμακειου,14
+653,gr,9,φυσικοθεραπευτης / φυσικοθεραπευτρια,14
+272,gr,9,ψυχολογος,12
+531,gr,9,υπαλληλος γραμματειακης υποστηριξης,11
+4,gr,9,νοσηλευτρια / νοσηλευτης,9
+4,gr,9,νοσηλευτης/ρια,8
+600,gr,9,βοηθος οδοντιατρου,8
+653,gr,9,φυσικοθεραπευτης,8
+310,gr,9,ιατρος,7
+397,gr,9,λογοθεραπευτης / λογοθεραπευτρια,7
+723,gr,9,τεχνολογος ιατρικων εργαστηριων,7
+4,gr,9,νοσηλευτες / νοσηλευτριες,6
+236,gr,9,φαρμακοποιος η βοηθος φαρμακοποιου,6
+1233,gr,9,οδηγος,6
+4,gr,9,νοσηλευτες,5
+331,gr,9,κτηνιατρος,5
+604,gr,9,βιολογος,5
+434,gr,9,διαιτολογος,5
+888,gr,9,ιατρικος επισκεπτης,5
+1152,gr,9,τραυματιοφορεας,4
+367,gr,9,clinic manager,4
+4,gr,9,νοσηλευτης/νοσηλευτρια,4
+103,gr,9,τεχνολογος ακτινολογος,4
+799,gr,9,γραμματεας ιατρειου,4
+1520,gr,9,τεχνικος ιατρικων οργανων,4
+,de,10,airbus,14
+1537,en,10,project manager,10
+,en,10,manager,8
+1248,en,10,aircraft maintenance engineer,8
+,en,10,technician,7
+1248,en,10,b2 licensed engineer,6
+1207,en,10,aircraft mechanic,5
+1536,en,10,engineer,5
+,en,10,operations manager,4
+,en,10,director,4
+,en,10,simulator technician,4
+,fr,10,specialiste,4
+1536,fr,10,ingenieur,4
+,fr,10,ajusteur monteur,4
+,fr,10,peintre aeronautique,4
+1550,de,11,controller,60
+1557,de,11,finanzbuchhalter,51
+1547,de,11,bilanzbuchhalter,47
+318,de,11,steuerberater,37
+1572,de,11,steuerfachangestellte,35
+1564,de,11,bezirksleiter immobilienfinanzierung,32
+71,de,11,buchhalter,23
+1572,de,11,steuerfachangestellter,23
+71,de,11,accountant,22
+1573,de,11,steuerfachwirt,20
+438,de,11,trainee financial consultant,19
+1568,de,11,lohnbuchhalter,16
+1540,de,11,debitorenbuchhalter,15
+313,de,11,finance manager,14
+1568,de,11,payroll specialist,13
+229,de,11,kreditorenbuchhalter,12
+248,de,11,financial controller,11
+1550,de,11,business controller,10
+1569,de,11,projektcontroller,9
+1572,de,11,steuerfachangestellter / steuerfachwirt,8
+1572,de,11,steuerassistent,7
+1559,de,11,group accountant,7
+640,de,11,sachbearbeiter buchhaltung,7
+1557,de,11,financial accountant,6
+697,de,11,head of accounting,6
+,de,11,consultant,6
+1556,de,11,head of finance,6
+1213,de,11,sachbearbeiter forderungsmanagement,6
+840,de,11,kreditanalyst,6
+640,de,11,sachbearbeiter finanzbuchhaltung,6
+1573,de,11,diplom-finanzwirt,6
+1547,de,11,bilanzbuchhalter / accountant,5
+925,de,11,werkstudent finance,5
+1568,de,11,personalsachbearbeiter entgeltabrechnung,5
+1558,de,11,hauptbuchhalter,5
+1547,de,11,buchhaltungsmanager fur bilanzbuchhaltung / jahresabschluss,5
+1568,de,11,lohn- und gehaltsbuchhalter,5
+1549,de,11,gewerbekundenberater,5
+1545,de,11,prufungsassistent,5
+921,de,11,ausbildung bankkaufmann,5
+1573,de,11,diplom-finanzwirt / angehende steuerberater,4
+1549,de,11,firmenkundenberater,4
+135,de,11,teamassistent / projektassistent im backoffice,4
+227,de,11,tax manager,4
+1546,de,11,wirtschaftsprufer,4
+1574,de,11,teamleiter,4
+1568,de,11,sachbearbeiter entgeltabrechnung,4
+1560,de,11,ausbildung zum kaufmann fur versicherungen und finanzanlagen,4
+,de,11,sachbearbeiter,4
+697,de,11,buchhaltungsmanager,4
+318,de,11,angehende steuerberater,4
+1570,de,11,objektbuchhalter,4
+1217,de,11,kundenberater,4
+697,de,11,accounting manager,4
+1548,de,11,business analyst,4
+,de,11,duales studium bwl,4
+1568,de,11,specialist payroll,4
+1573,de,11,tax specialist,4
+1573,de,11,finanzwirt,4
+1568,de,11,personalverrechner,4
+,de,11,karrierechance,4
+469,de,11,associate,4
+,de,11,michael page,4
+1563,en,11,manager,80
+71,en,11,accountant,72
+62,en,11,financial analyst,45
+313,en,11,finance manager,35
+1542,en,11,analyst,31
+1554,en,11,director,27
+1543,en,11,assistant manager,26
+469,en,11,associate,25
+129,en,11,relationship manager,24
+1548,en,11,business analyst,23
+1568,en,11,payroll specialist,21
+62,en,11,finance analyst,21
+1557,en,11,financial accountant,21
+708,en,11,finance business partner,19
+248,en,11,financial controller,18
+476,en,11,assistant accountant,16
+476,en,11,accounts assistant,15
+227,en,11,tax manager,15
+102,en,11,product manager,15
+1568,en,11,payroll officer,15
+,en,11,executive,15
+1160,en,11,bookkeeper,13
+640,en,11,accounts executive,13
+1543,en,11,deputy manager,13
+290,en,11,branch manager,12
+1562,en,11,management accountant,12
+248,en,11,controller,12
+99,en,11,project manager,11
+1544,en,11,associate director,11
+1556,en,11,head of finance,10
+697,en,11,accounting manager,10
+268,en,11,finance assistant,9
+560,en,11,audit manager,9
+71,en,11,staff accountant,9
+,en,11,consultant,9
+1568,en,11,payroll administrator,8
+1552,en,11,chief financial officer,8
+229,en,11,accounts payable specialist,8
+816,en,11,billing specialist,8
+1553,en,11,data analyst,8
+568,en,11,finance executive,8
+1565,en,11,paraplanner,7
+1325,en,11,credit controller,7
+200,en,11,specialist,7
+1567,en,11,payroll manager,7
+1332,en,11,tax accountant,7
+1556,en,11,director of finance,7
+1571,en,11,tax analyst,7
+925,en,11,intern,7
+779,en,11,underwriter,7
+1546,en,11,audit,6
+62,en,11,fp&a analyst,6
+946,en,11,mortgage loan officer,6
+776,en,11,finance officer,6
+1095,en,11,compliance analyst,6
+1342,en,11,cost accountant,6
+1164,en,11,sales manager,6
+162,en,11,account executive,5
+,en,11,financial services,5
+229,en,11,accounts payable assistant,5
+1556,en,11,finance director,5
+1079,en,11,fp&a manager,5
+,en,11,tax,5
+1540,en,11,accounts receivable specialist,5
+229,en,11,purchase ledger clerk,5
+1540,en,11,accounts receivable officer,5
+688,en,11,vice president,5
+1574,en,11,team leader,5
+1285,en,11,account manager,5
+1550,en,11,plant controller,5
+93,en,11,officer,5
+229,en,11,accounts payable officer,5
+1568,en,11,payroll analyst,5
+135,en,11,admin assistant,5
+1550,en,11,business controller,4
+229,en,11,accounts payable clerk,4
+229,en,11,accounts payable administrator,4
+71,en,11,project accountant,4
+438,en,11,financial advisor,4
+1562,en,11,assistant management accountant,4
+467,en,11,client service representative,4
+71,en,11,corporate accountant,4
+135,en,11,administrative assistant,4
+482,en,11,advisor,4
+792,en,11,compliance specialist,4
+1106,en,11,avp,4
+640,en,11,accounting clerk,4
+430,en,11,compliance officer,4
+702,en,11,investment analyst,4
+438,en,11,financial planner,4
+313,en,11,commercial finance manager,4
+,en,11,area manager,4
+71,en,11,chartered accountant,4
+640,en,11,accounts officer,4
+476,es,11,auxiliar contable,67
+1019,es,11,analista contable,65
+71,es,11,contador,45
+476,es,11,asistente contable,39
+135,es,11,auxiliar administrativo,19
+1551,es,11,contador general,17
+658,es,11,receptor pagador,17
+1541,es,11,administrativo contable,14
+1576,es,11,analista de tesoreria,12
+1019,es,11,analista de contabilidad,11
+946,es,11,asesor de creditos,10
+816,es,11,auxiliar de facturacion,10
+476,es,11,asistente de contabilidad,10
+476,es,11,asistente contabilidad,10
+135,es,11,asistente administrativo,9
+62,es,11,analista financiero,9
+476,es,11,auxiliar de contabilidad,9
+658,es,11,cajero,9
+1541,es,11,auxiliar administrativo contable,8
+1561,es,11,auditor interno,8
+62,es,11,analista de finanzas,8
+465,es,11,asesor de bienestar financiero,7
+1577,es,11,asistente de tesoreria,7
+1541,es,11,auxiliar contable y administrativo,7
+1555,es,11,gerente de administracion y finanzas,7
+1545,es,11,asistente de auditoria,7
+1213,es,11,gestor de cobranza,7
+1568,es,11,analista de nomina,6
+1546,es,11,auditor,6
+,es,11,asesor comercial,6
+1571,es,11,analista de impuestos,6
+71,es,11,contador publico,5
+1095,es,11,analista de cumplimiento,5
+1568,es,11,analista de nominas,5
+135,es,11,administrativo,5
+1541,es,11,asistente administrativo contable,5
+816,es,11,asistente de facturacion,5
+697,es,11,jefe de contabilidad,5
+918,es,11,coordinador contable,5
+,es,11,gestor comercial,5
+71,es,11,contable,5
+162,es,11,ejecutivo de cuenta,4
+71,es,11,contador administrador,4
+,es,11,ejecutivo comercial,4
+1575,es,11,coordinador de tesoreria,4
+1575,es,11,tesorero,4
+,es,11,analista de control interno,4
+1325,es,11,analista de creditos y cobranzas,4
+1566,es,11,auxiliar de nominas,4
+1556,es,11,director financiero,4
+1540,es,11,analista de cuentas por cobrar,4
+1342,es,11,analista de costos,4
+430,es,11,oficial de cumplimiento,4
+438,es,11,asesor financiero,4
+71,fr,11,comptable,65
+1550,fr,11,controleur de gestion,39
+1538,fr,11,collaborateur comptable,35
+1568,fr,11,gestionnaire de paie,33
+1097,fr,11,technicien comptable,30
+1542,fr,11,analyste,25
+1538,fr,11,collaborateur comptable confirme,25
+248,fr,11,controleur financier,24
+62,fr,11,analyste financier,22
+1554,fr,11,directeur,19
+1558,fr,11,comptable general,19
+,fr,11,gestionnaire,13
+640,fr,11,commis comptable,13
+248,fr,11,controleur,13
+1549,fr,11,charge d'affaires entreprises,12
+482,fr,11,conseiller,12
+1578,fr,11,conseiller en gestion de patrimoine,12
+,fr,11,technicien,11
+697,fr,11,responsable comptable,11
+469,fr,11,associe,10
+482,fr,11,conseiller principal ou conseillere principale,10
+1568,fr,11,gestionnaire de paie confirme,10
+1546,fr,11,auditeur,10
+200,fr,11,specialiste,9
+71,fr,11,comptable confirme,9
+476,fr,11,assistant comptable,9
+1539,fr,11,chef de mission comptable,9
+229,fr,11,comptable fournisseurs,9
+482,fr,11,conseiller ou conseillere,8
+1539,fr,11,responsable de dossiers,8
+1217,fr,11,conseiller clientele,8
+1568,fr,11,gestionnaire paie,7
+1097,fr,11,technicien.ne comptable,7
+1546,fr,11,auditeur financier,7
+1217,fr,11,conseiller commercial,7
+1550,fr,11,controleur de gestion operationnel,7
+1554,fr,11,directeur ou directrice,6
+1540,fr,11,comptable clients,6
+1573,fr,11,fiscaliste,6
+413,fr,11,gestionnaire principal,6
+1551,fr,11,chef comptable,6
+1568,fr,11,specialiste de la paie,6
+1285,fr,11,gestionnaire de comptes,6
+1568,fr,11,technicien a la paie,6
+1563,fr,11,manager,6
+,fr,11,candidature spontanee,6
+1560,fr,11,conseiller clients en assurance,6
+1570,fr,11,comptable copropriete,6
+892,fr,11,expert en sinistres,5
+1097,fr,11,technicien comptable / accounting technician,5
+1568,fr,11,specialiste paie,5
+911,fr,11,analyste principal,5
+93,fr,11,agent ou agente,5
+438,fr,11,conseiller financier,5
+1097,fr,11,technicien-comptable,5
+1217,fr,11,conseiller commercial agence,5
+1560,fr,11,conseiller commercial en protection sociale experimente,5
+1541,fr,11,assistant administratif et comptable,5
+1539,fr,11,chef de mission,5
+1578,fr,11,conseiller en gestion de patrimoine experimente,5
+1560,fr,11,agent general,5
+1578,fr,11,conseiller experimente en gestion de patrimoine,5
+540,fr,11,banquier prive,5
+1555,fr,11,responsable administratif et financier,5
+925,fr,11,stagiaire,4
+469,fr,11,assoc,4
+248,fr,11,controleur financier/controleuse financiere,4
+640,fr,11,commis,4
+1556,fr,11,directeur financier,4
+,fr,11,technicien ou technicienne,4
+62,fr,11,analyste financier principal,4
+1561,fr,11,auditeur interne,4
+640,fr,11,commis a la comptabilite,4
+1546,fr,11,auditeur analyste,4
+895,fr,11,expert-comptable memorialiste,4
+1548,fr,11,business analyst,4
+1556,fr,11,directeur administratif et financier,4
+1549,fr,11,charge d'affaires professionnels,4
+,fr,11,specialiste support pilotage et comptabilite,4
+1560,fr,11,conseiller en assurance,4
+1550,fr,11,controle de gestion,4
+1568,fr,11,gestionnaire paie confirme,4
+99,fr,11,chef de projet moa,4
+1558,fr,11,comptable general experimente,4
+895,fr,11,apprenti comptable,4
+229,fr,11,comptable fournisseur,4
+1550,fr,11,controleur de gestion industriel,4
+950,fr,11,courtier,4
+476,gr,11,βοηθος λογιστη,178
+476,gr,11,βοηθος λογιστηριου,116
+71,gr,11,λογιστης,85
+,gr,11,career opportunities,79
+71,gr,11,λογιστης / λογιστρια,60
+640,gr,11,υπαλληλος λογιστηριου,57
+71,gr,11,accountant,30
+135,gr,11,υπαλληλος γραφειου,27
+697,gr,11,υπευθυνος λογιστηριου,26
+1567,gr,11,υπευθυνος μισθοδοσιας,20
+816,gr,11,υπαλληλος τιμολογησης,14
+71,gr,11,λογιστης / βοηθος λογιστη,10
+936,gr,11,στελεχος λογιστηριου,9
+135,gr,11,γραμματειακη υποστηριξη,9
+1541,gr,11,υπαλληλος γραφειου με γνωσεις λογιστικης,8
+1568,gr,11,payroll specialist,8
+1560,gr,11,ασφαλιστικος και χρηματοοικονομικος συμβουλος,7
+1568,gr,11,υπαλληλος μισθοδοσιας,7
+71,gr,11,λογιστης/λογιστρια,7
+476,gr,11,assistant accountant,6
+1560,gr,11,ασφαλιστικος συμβουλος,6
+71,gr,11,λογιστης α' ταξης,5
+1566,gr,11,payroll assistant,5
+135,gr,11,υπαλληλος γραμματειακης υποστηριξης,5
+,gr,11,οικονομολογος,5
+1560,gr,11,ασφαλιστικος & χρηματοοικονομικος συμβουλος,4
+,gr,11,συμβουλος πωλησεων,4
+135,gr,11,γραμματεας,4
+658,gr,11,ταμιας,4
+476,gr,11,accounting assistant,4
+476,gr,11,βοηθος λογιστηριου / accounting assistant,4
+71,gr,11,λογιστης/στρια,4
+,gr,11,υπαλληλος,4
+697,gr,11,accounting manager,4
+891,de,12,immobilienmakler,32
+1594,de,12,haustechniker,21
+1583,de,12,hausmeister,19
+393,de,12,architekt,17
+725,de,12,property manager,16
+725,de,12,immobilienverwalter,11
+1585,de,12,weg-verwalter,10
+1587,de,12,objektleiter,7
+,de,12,ingenieur,7
+1588,de,12,gartner,7
+725,de,12,technischer property manager,6
+,de,12,werkstudent,5
+1587,de,12,facility manager,4
+,de,12,geschaftsfuhrer fur gebaude-energieberatung & sanierungskoordination,4
+496,de,12,project manager,4
+725,de,12,immobilienkaufmann,4
+1594,en,12,maintenance technician,40
+725,en,12,property manager,34
+393,en,12,architect,33
+1587,en,12,facilities manager,25
+1590,en,12,interior designer,25
+,en,12,manager,14
+891,en,12,real estate agent,13
+1584,en,12,building operator,11
+1580,en,12,architectural designer,11
+1586,en,12,facilities coordinator,10
+1582,en,12,assistant property manager,10
+,en,12,assistant manager,10
+1597,en,12,town planner,9
+,en,12,director,8
+393,en,12,project architect,8
+496,en,12,project manager,8
+1596,en,12,property administrator,8
+1587,en,12,building manager,7
+1583,en,12,porter,7
+1581,en,12,architectural technologist,7
+,en,12,consultant,6
+1016,en,12,leasing consultant,6
+1588,en,12,groundskeeper,6
+,en,12,associate,6
+1596,en,12,property officer,6
+,en,12,associate director,5
+1593,en,12,maintenance supervisor,5
+,en,12,general manager,5
+,en,12,architectural coordinator,5
+,en,12,executive,5
+1016,en,12,leasing agent,4
+,en,12,engineer,4
+1592,en,12,maintenance manager,4
+,en,12,business development manager,4
+1591,en,12,maintenance assistant,4
+1589,en,12,handyperson,4
+1175,en,12,community manager,4
+1594,en,12,facilities technician,4
+,en,12,operations manager,4
+,en,12,project coordinator,4
+,en,12,analyst,4
+,en,12,lighting designer,4
+1581,en,12,architectural technician,4
+891,es,12,agente inmobiliario,18
+1583,es,12,conserje,14
+1591,es,12,auxiliar de mantenimiento,14
+393,es,12,arquitecto,12
+891,es,12,asesor inmobiliario,11
+891,es,12,asesor comercial,10
+1593,es,12,encargado de mantenimiento,8
+1594,es,12,tecnico de mantenimiento,8
+1588,es,12,jardinero,7
+1592,es,12,jefe de mantenimiento,6
+1579,es,12,administrativo,5
+891,es,12,comercial inmobiliario,5
+496,es,12,project manager,5
+1016,es,12,ejecutivo comercial,4
+1586,es,12,facilities coordinator,4
+,es,12,jefe de operaciones,4
+1580,es,12,disenador,4
+1593,es,12,supervisor de mantenimiento,4
+1591,es,12,auxiliar de mantenimiento general,4
+393,es,12,arquitecto proyectista,4
+1592,es,12,gerente de mantenimiento,4
+1594,es,12,tecnico mantenimiento,4
+891,fr,12,conseiller immobilier,13
+393,fr,12,architecte,13
+725,fr,12,gestionnaire immobilier,12
+1594,fr,12,technicien de maintenance,12
+1583,fr,12,concierge,11
+1016,fr,12,agent de location,9
+1581,fr,12,technologue,9
+1595,fr,12,conseiller commercial vefa,9
+,fr,12,technicien,8
+1579,fr,12,adjoint administratif,8
+1590,fr,12,designer d'interieur,7
+1585,fr,12,gestionnaire copropriete,7
+725,fr,12,gestionnaire locatif,7
+,fr,12,directeur,6
+891,fr,12,negociateur immobilier,6
+725,fr,12,property manager,6
+1595,fr,12,conseiller commercial en immobilier neuf,5
+,fr,12,nettoyeur,5
+1590,fr,12,designer d'interieur intermediaire,5
+1591,fr,12,prepose a la maintenance,4
+1581,fr,12,technologue en architecture intermediaire,4
+1589,fr,12,aedn,4
+393,fr,12,architecte intermediaire,4
+1596,fr,12,assistant copropriete,4
+1016,fr,12,conseiller location et developpement,4
+725,fr,12,gestionnaire technique,4
+1596,fr,12,assistant gestion locative,4
+,fr,12,assistant commercial,4
+393,gr,12,αρχιτεκτονας μηχανικος,67
+393,gr,12,αρχιτεκτονας,38
+891,gr,12,συμβουλος ακινητων,24
+393,gr,12,αρχιτεκτων μηχανικος,22
+891,gr,12,συμβουλος ακινητης περιουσιας,16
+1594,gr,12,συντηρητης,13
+393,gr,12,architect,13
+891,gr,12,real estate agent,11
+1594,gr,12,συντηρητης ξενοδοχειου,9
+891,gr,12,συμβουλοι ακινητης περιουσιας,9
+1589,gr,12,συντηρητης γενικων καθηκοντων,6
+,gr,12,μηχανικος,6
+1579,gr,12,υπαλληλος γραφειου,6
+,gr,12,σχεδιαστης / σχεδιαστρια,5
+891,gr,12,μεσιτης ακινητων,5
+1590,gr,12,interior designer,5
+,gr,12,γεωπονος,4
+1594,gr,12,τεχνικος συντηρησης,4
+891,gr,12,μεσιτης,4
+393,gr,12,αρχιτεκτονας η πολιτικος μηχανικος,4
+393,gr,12,αρχιτεκτων,4
+1588,gr,12,κηπουρος,4
+393,gr,12,πολιτικος μηχανικος / αρχιτεκτονας,4
+208,de,13,marketing manager,32
+1607,de,13,performance marketing manager,29
+231,de,13,social media manager,25
+1602,de,13,werkstudent marketing,15
+594,de,13,art director,14
+1083,de,13,online marketing manager,13
+1606,de,13,sea manager,13
+1083,de,13,digital marketing manager,12
+387,de,13,content creator,10
+37,de,13,account manager,10
+887,de,13,seo manager,8
+1603,de,13,mediengestalter,8
+1605,de,13,paid social manager,7
+497,de,13,head of marketing,7
+,de,13,business development manager,7
+1609,de,13,projektmanager,5
+27,de,13,grafikdesigner,5
+1120,de,13,videograf,5
+1605,de,13,media buyer,5
+1600,de,13,creative strategist,5
+208,de,13,marketingmanager,4
+1609,de,13,project manager,4
+27,de,13,designer,4
+1608,de,13,product marketing manager,4
+27,en,13,graphic designer,33
+208,en,13,marketing manager,33
+,en,13,manager,32
+406,en,13,marketing executive,23
+231,en,13,social media manager,18
+615,en,13,video editor,16
+37,en,13,account manager,14
+406,en,13,marketing specialist,14
+1181,en,13,copywriter,12
+1083,en,13,digital marketing manager,12
+,en,13,director,11
+606,en,13,marketing coordinator,11
+1598,en,13,account executive,10
+1002,en,13,brand manager,10
+,en,13,associate,9
+1608,en,13,product marketing manager,9
+497,en,13,head of marketing,8
+670,en,13,marketing associate,8
+,en,13,executive,8
+,en,13,product manager,7
+,en,13,assistant manager,7
+611,en,13,marketing assistant,7
+1600,en,13,creative strategist,6
+,en,13,associate director,6
+1605,en,13,paid media specialist,6
+208,en,13,regional marketing manager,6
+444,en,13,marketing intern,6
+387,en,13,content creator,6
+728,en,13,marketing trainee,6
+671,en,13,intern,6
+1607,en,13,performance marketing manager,5
+839,en,13,digital marketing specialist,5
+231,en,13,social media coordinator,5
+1088,en,13,creative director,5
+1609,en,13,project manager,5
+1604,en,13,producer,5
+319,en,13,communications manager,4
+1118,en,13,reporter,4
+643,en,13,communications specialist,4
+270,en,13,editor,4
+1601,en,13,marketing analyst,4
+1101,en,13,content manager,4
+670,en,13,brand marketing associate,4
+1599,en,13,community manager,4
+27,es,13,disenador grafico,147
+1599,es,13,community manager,31
+611,es,13,asistente de marketing,19
+27,es,13,disenador,15
+1033,es,13,practicante de diseno grafico,14
+1601,es,13,analista de marketing,11
+611,es,13,asistente de mercadeo,11
+1002,es,13,brand manager,10
+606,es,13,coordinador de marketing,9
+1610,es,13,coordinador de trade marketing,7
+27,es,13,disenadora grafica,7
+606,es,13,coordinador de mercadeo,7
+208,es,13,marketing manager,6
+387,es,13,creador de contenido,6
+1610,es,13,supervisor de trade marketing,6
+1598,es,13,ejecutivo de cuentas,5
+387,es,13,content creator,5
+387,es,13,creador de contenido digital,5
+208,es,13,gerente de mercadeo,5
+1604,es,13,productor audiovisual,5
+615,es,13,editor audiovisual,4
+27,es,13,asistente de diseno grafico,4
+444,es,13,practicante de marketing,4
+27,es,13,auxiliar de diseno grafico,4
+,es,13,data analyst,4
+1610,es,13,analista trade marketing,4
+1601,es,13,analista de marketing digital,4
+27,es,13,disenador digital,4
+208,es,13,responsable de marketing,4
+208,es,13,jefe de marketing,4
+27,fr,13,graphiste,13
+643,fr,13,charge de communication,13
+606,fr,13,coordonnateur marketing,12
+,fr,13,specialiste,11
+,fr,13,gestionnaire,11
+,fr,13,conseiller,11
+,fr,13,directeur,10
+208,fr,13,responsable marketing,9
+1118,fr,13,journaliste,8
+27,fr,13,designer graphique,7
+611,fr,13,assistant marketing,6
+,fr,13,coordonnateur,4
+363,fr,13,red bull student marketeer,4
+1609,fr,13,charge de projets,4
+406,fr,13,specialiste marketing,4
+363,fr,13,student marketeer,4
+27,gr,13,graphic designer,12
+1118,gr,13,δημοσιογραφος,11
+27,gr,13,γραφιστας,9
+839,gr,13,digital marketing specialist,8
+27,gr,13,γραφιστας / γραφιστρια,7
+728,gr,13,marketing trainee,7
+406,gr,13,marketing specialist,5
+611,gr,13,marketing assistant,5
+86,de,14,koch,24
+405,de,14,kuchenhilfe,15
+327,de,14,servicekraft,14
+211,de,14,front office agent,13
+1634,de,14,ausbildung fachmann fur systemgastronomie,11
+327,de,14,servicemitarbeiter,8
+246,de,14,barista,8
+388,de,14,barkeeper,7
+1179,de,14,commis de cuisine,6
+86,de,14,koch/kochin,6
+271,de,14,zimmer/reinigungskraft,5
+1620,de,14,spulkraft,5
+1620,de,14,spuler,5
+,de,14,student job,5
+1617,de,14,demi chef de rang,5
+1617,de,14,chef de rang,5
+1620,de,14,spulhilfe,5
+211,de,14,empfangsmitarbeiter,5
+327,de,14,kellner,4
+211,de,14,rezeptionist,4
+1639,de,14,filialleiter,4
+1612,de,14,commis de rang,4
+1624,de,14,front office manager,4
+1618,de,14,reinigungskraft,4
+86,en,14,cook,66
+110,en,14,chef de partie,44
+1616,en,14,chef,38
+435,en,14,assistant manager,28
+1620,en,14,dishwasher,26
+1636,en,14,restaurant manager,25
+,en,14,supervisor,22
+735,en,14,sous chef,20
+86,en,14,line cook,20
+1627,en,14,head chef,18
+327,en,14,server,18
+246,en,14,barista,16
+1284,en,14,general manager,16
+388,en,14,bartender,15
+1639,en,14,store manager,11
+1621,en,14,executive chef,11
+79,en,14,crew,10
+1618,en,14,cleaner,9
+79,en,14,team member,9
+1611,en,14,assistant restaurant manager,9
+529,en,14,guest service agent,9
+,en,14,manager,9
+79,en,14,service crew,9
+1179,en,14,assistant cook,9
+405,en,14,kitchen assistant,8
+1179,en,14,commis chef,8
+1620,en,14,steward,8
+211,en,14,receptionist,8
+1003,en,14,catering assistant,8
+906,en,14,food and beverage attendant,8
+110,en,14,demi chef de partie,8
+,en,14,f&b executive,8
+1638,en,14,shift supervisor,7
+271,en,14,housekeeper,7
+176,en,14,porter,7
+1638,en,14,shift leader,7
+271,en,14,room attendant,7
+1638,en,14,shift manager,7
+1321,en,14,night auditor,7
+1628,en,14,housekeeping manager,7
+906,en,14,food & beverage attendant,7
+,en,14,duty manager,6
+1620,en,14,kitchen porter,6
+1003,en,14,food service worker,6
+79,en,14,team member-franchise,6
+1635,en,14,host,6
+1637,en,14,f&b supervisor,6
+1611,en,14,restaurant assistant manager,6
+1179,en,14,commis,6
+1629,en,14,housekeeping supervisor,5
+1228,en,14,front of house team member,5
+906,en,14,food and beverage assistant,5
+327,en,14,waiter/waitress,5
+732,en,14,kitchen team member,5
+,en,14,sommelier,5
+,en,14,director of sales,5
+271,en,14,housekeeping attendant,5
+,en,14,sales manager,5
+1620,en,14,kitchen steward,5
+1624,en,14,front office manager,4
+732,en,14,kitchen staff,4
+1627,en,14,kitchen manager,4
+86,en,14,first cook,4
+1613,en,14,bar supervisor,4
+1613,en,14,bar manager,4
+1226,en,14,captain,4
+735,en,14,assistant head chef,4
+,en,14,management executive,4
+1628,en,14,executive housekeeper,4
+1635,en,14,hostess,4
+1630,en,14,laundry attendant,4
+1627,en,14,chef de cuisine,4
+86,es,14,cocinero,73
+405,es,14,ayudante de cocina,64
+405,es,14,auxiliar de cocina,40
+327,es,14,mesero,36
+211,es,14,recepcionista,26
+327,es,14,camarero,20
+388,es,14,bartender,18
+246,es,14,barista,16
+1636,es,14,gerente de restaurante,12
+1621,es,14,chef ejecutivo,10
+1620,es,14,steward,9
+585,es,14,colaborador de restaurante,8
+1616,es,14,chef,7
+79,es,14,operario multifuncional comida rapida,7
+1627,es,14,jefe de cocina,7
+1612,es,14,ayudante de camarero,7
+1618,es,14,personal de limpieza,6
+271,es,14,camarera,6
+1625,es,14,parrillero,6
+1635,es,14,hostess,6
+327,es,14,meseros,5
+86,es,14,maestro de cocina,5
+1620,es,14,bachero,5
+86,es,14,cocinero a,5
+1226,es,14,capitan de meseros,5
+176,es,14,botones,5
+211,es,14,recepcionista de hotel,5
+327,es,14,mozo,4
+1636,es,14,administrador de restaurante,4
+1624,es,14,jefe de recepcion,4
+86,es,14,cocineros,4
+405,es,14,asistente de cocina,4
+327,es,14,mozo de salon,4
+735,es,14,sous chef,4
+,es,14,mayordomo,4
+,es,14,encargado,4
+110,es,14,jefe de partida,4
+1631,es,14,maitre,4
+327,es,14,salonero,4
+1623,es,14,runner,4
+86,fr,14,cuisinier,43
+1636,fr,14,directeur/directrice de restaurant,27
+1617,fr,14,chef de rang,26
+327,fr,14,serveur,26
+1620,fr,14,plongeur,24
+1611,fr,14,directeur adjoint/directrice adjointe de la restauration,21
+1179,fr,14,commis de cuisine,20
+110,fr,14,chef de partie,18
+1622,fr,14,serveur/serveuse au comptoir de service alimentaire,17
+1321,fr,14,receptionniste de nuit,14
+211,fr,14,receptionniste,13
+405,fr,14,aide de cuisine,12
+388,fr,14,barman,12
+1627,fr,14,chef de cuisine,11
+1636,fr,14,directeur de restaurant,10
+735,fr,14,second de cuisine,9
+388,fr,14,barman/barmaid,9
+86,fr,14,cuisinier/cuisiniere,8
+1637,fr,14,superviseur/superviseure,8
+585,fr,14,employe polyvalent,8
+79,fr,14,equipier polyvalent,8
+435,fr,14,assistant manager,8
+1612,fr,14,commis de salle,7
+1623,fr,14,runner,7
+388,fr,14,barman / barmaid,7
+1627,fr,14,chef gerant,6
+327,fr,14,serveur polyvalent,6
+1631,fr,14,maitre d'hotel,6
+1637,fr,14,superviseur/superviseure de restaurant,6
+,fr,14,agent,6
+246,fr,14,barista,6
+1627,fr,14,chef cuisinier,6
+1633,fr,14,pizzaiolo,6
+211,fr,14,receptionniste polyvalent,5
+405,fr,14,aide-cuisinier,5
+1636,fr,14,gerant/gerante de restaurant,5
+1620,fr,14,plongeur.euse,5
+,fr,14,contrat saisonnier,5
+,fr,14,extra,5
+585,fr,14,employe polyvalent de restauration,5
+271,fr,14,prepose.e aux chambres,4
+,fr,14,valet,4
+327,fr,14,serveur/serveuse,4
+1291,fr,14,directeur,4
+,fr,14,prepose,4
+1612,fr,14,commis debarrasseur,4
+86,fr,14,cuisinier.ere,4
+405,fr,14,aide-cuisinier/aide-cuisiniere,4
+,fr,14,staybridge suites cannes,4
+585,fr,14,employe de restauration,4
+435,fr,14,adjoint de direction,4
+1284,fr,14,directeur general,4
+211,gr,14,υπαλληλος υποδοχης,246
+246,gr,14,barista,187
+271,gr,14,καμαριερα,170
+327,gr,14,σερβιτορος / σερβιτορα,103
+86,gr,14,μαγειρας,87
+732,gr,14,προσωπικο κουζινας,74
+86,gr,14,μαγειρας α,64
+327,gr,14,σερβιτορος,63
+1615,gr,14,ταμιας,49
+1321,gr,14,νυχτερινος υπαλληλος υποδοχης,44
+86,gr,14,μαγειρας / μαγειρισσα,42
+211,gr,14,receptionist,36
+86,gr,14,μαγειρας β,34
+1620,gr,14,υπαλληλος λαντζας,29
+735,gr,14,sous chef,28
+405,gr,14,βοηθος κουζινας,28
+1179,gr,14,βοηθος μαγειρα,27
+388,gr,14,bartender,24
+86,gr,14,β' μαγειρας,22
+86,gr,14,α' μαγειρας,21
+211,gr,14,receptionist / υπαλληλος υποδοχης,21
+327,gr,14,σερβιτοροι / σερβιτορες,21
+1625,gr,14,ψηστης,20
+271,gr,14,καμαριερες,19
+1614,gr,14,υπαλληλος μπουφε,18
+246,gr,14,barista / ταμιας,16
+1612,gr,14,βοηθος σερβιτορου,15
+327,gr,14,σερβιτοροι,14
+176,gr,14,groom,14
+585,gr,14,προσωπικο εστιατοριων,13
+86,gr,14,μαγειρες,13
+86,gr,14,μαγειρες α,13
+327,gr,14,σερβιτορος α,12
+388,gr,14,barman,12
+86,gr,14,α μαγειρας,12
+1179,gr,14,μαγειρας γ,11
+327,gr,14,service,11
+388,gr,14,barman / barwoman,11
+211,gr,14,υπαλληλος υποδοχης / receptionist,11
+327,gr,14,σερβιτορα / σερβιτορος,10
+211,gr,14,υπαλληλος υποδοχης / front office,10
+1624,gr,14,front office manager,10
+1638,gr,14,υπευθυνος βαρδιας,10
+1619,gr,14,υπαλληλος κρυας κουζινας,9
+1321,gr,14,night auditor,9
+327,gr,14,σερβιτορος/α,9
+211,gr,14,reception,9
+246,gr,14,barista / bartender,9
+1622,gr,14,υπαλληλος εξυπηρετησης πελατων,9
+86,gr,14,β μαγειρας,9
+585,gr,14,προσωπικο εστιατοριου,8
+211,gr,14,front office agent,8
+388,gr,14,barman / barista,8
+1633,gr,14,πιτσαδορος,8
+1632,gr,14,βοηθος ζαχαροπλαστη,8
+327,gr,14,σερβιτορος & βοηθος σερβιτορου,8
+1618,gr,14,καθαριστρια,7
+427,gr,14,spa therapist,7
+211,gr,14,υπαλληλος υποδοχης / front office agent,7
+1620,gr,14,λαντζα,7
+86,gr,14,cook a,7
+1627,gr,14,chef,7
+211,gr,14,υπαλληλος υποδοχης / reception,7
+405,gr,14,βοηθητικο προσωπικο κουζινας,7
+110,gr,14,chef de partie,7
+86,gr,14,a' μαγειρας,7
+1627,gr,14,σεφ,6
+1618,gr,14,υπαλληλος καθαριοτητας,6
+327,gr,14,α' σερβιτορος,6
+1632,gr,14,ζαχαροπλαστης,6
+1620,gr,14,λαντζιερης,6
+1226,gr,14,captain,6
+,gr,14,πωλητης / πωλητρια,6
+529,gr,14,guest relations,6
+211,gr,14,υπαλληλος υποδοχης b,6
+327,gr,14,σερβιτορος/ σερβιτορα,6
+327,gr,14,σερβιτοροι β,6
+,gr,14,υπαλληλος κρατησεων,5
+1632,gr,14,ζαχαροπλαστης α,5
+1629,gr,14,βοηθος προισταμενης οροφων,5
+211,gr,14,υπαλληλος υποδοχης a,5
+1618,gr,14,καθαριστης,5
+86,gr,14,μαγειρας ζεστης κουζινας,5
+327,gr,14,σερβιτορος β,5
+1321,gr,14,night auditor / βραδινος υπαλληλος υποδοχης,5
+1631,gr,14,maitre,5
+246,gr,14,barista / barman,5
+327,gr,14,σερβιτορος / βοηθος σερβιτορου,5
+529,gr,14,guest relations agent,5
+271,gr,14,καμαριερα / καθαριστρια,5
+,gr,14,σεζον,5
+,gr,14,ναυαγοσωστης πισινας,5
+86,gr,14,μαγειρες β,5
+,gr,14,πωλητρια,5
+1626,gr,14,τυλιχτης,5
+327,gr,14,σερβιτορα,5
+86,gr,14,μαγειρας / βοηθος μαγειρα,5
+585,gr,14,προσωπικο εστιασης,5
+211,gr,14,υπαλληλος υποδοχης β,5
+1614,gr,14,μπουφετζης,4
+86,gr,14,μαγειρας / μαγειρισσα ζεστης κουζινας,4
+86,gr,14,μαγειρας α' με πτυχιο,4
+1630,gr,14,υπαλληλος πλυντηριων,4
+1633,gr,14,pizzaiolo,4
+1321,gr,14,νυχτερινος/η υπαλληλος υποδοχης,4
+1624,gr,14,assistant front office manager,4
+1321,gr,14,νυχτερινος υπαλληλος υποδοχης / night auditor,4
+327,gr,14,σερβιτορες / σερβιτοροι,4
+1628,gr,14,housekeeping manager,4
+1639,gr,14,υπευθυνος καταστηματος,4
+1626,gr,14,τυλιχτης / τυλιχτρια,4
+327,gr,14,σερβιτοροι a,4
+1179,gr,14,γ' μαγειρας,4
+327,gr,14,σερβιτορος / σερβιτορα α,4
+1179,gr,14,commis chef,4
+86,gr,14,μαγειρας b,4
+271,gr,14,εμπειρη καμαριερα,4
+1615,gr,14,υπαλληλος ταμειου,4
+1632,gr,14,ζαχαροπλαστης / ζαχαροπλαστρια,4
+1321,gr,14,βραδινος υπαλληλος υποδοχης,4
+1291,gr,14,f&b manager,4
+,gr,14,πωλητης,4
+1620,gr,14,λαντζιερης / λαντζιερα,4
+732,gr,14,υπαλληλος κουζινας,4
+,gr,14,pizza hut,4
+244,de,15,verkaufer,71
+121,de,15,sales manager,61
+1652,de,15,sales development representative,46
+1640,de,15,account manager,39
+47,de,15,account executive,39
+212,de,15,key account manager,37
+244,de,15,sales assistant,26
+46,de,15,vertriebsmitarbeiter,26
+1646,de,15,customer success manager,23
+182,de,15,store manager,22
+1208,de,15,vertriebsmitarbeiter im innendienst,17
+926,de,15,kundenberater,17
+182,de,15,filialleiter,16
+1652,de,15,business development representative,16
+1645,de,15,business development manager,12
+1648,de,15,vertriebsmitarbeiter außendienst,11
+33,de,15,sales consultant,11
+46,de,15,im vertrieb,11
+1208,de,15,mitarbeiter vertriebsinnendienst,11
+1652,de,15,setter im vertrieb,10
+1648,de,15,außendienstmitarbeiter,10
+244,de,15,verkaufer in,10
+244,de,15,verkaufer feinkost,9
+1651,de,15,ausbildung zum kaufmann im einzelhandel,9
+1208,de,15,mitarbeiter im vertriebsinnendienst,8
+,de,15,werkstudent,8
+1643,de,15,verkaufer backerei in,8
+1034,de,15,vertriebsassistenz,8
+1062,de,15,visual merchandiser,8
+934,de,15,call center agent,8
+1208,de,15,inside sales manager,8
+876,de,15,weihnachtsaushilfe,8
+628,de,15,stellvertretender filialleiter,7
+179,de,15,mitarbeiter kundenservice,7
+628,de,15,assistant store manager,7
+1648,de,15,sales manager außendienst,7
+1208,de,15,vertriebsinnendienst,7
+1125,de,15,werkstudent sales,7
+1648,de,15,vertriebsmitarbeiter im außendienst,7
+628,de,15,stellvertretende filialleitung,7
+244,de,15,verkauferin,7
+33,de,15,verkaufsberater / kundenberater autovermietung,6
+1652,de,15,setter,6
+121,de,15,sales manager b2b,6
+33,de,15,verkaufsberater,6
+,de,15,studentische aushilfe,6
+1642,de,15,area sales manager,6
+1208,de,15,vertriebsmitarbeiter innendienst,5
+182,de,15,filialleitung,5
+244,de,15,werkstudent im verkauf,5
+,de,15,associate,5
+179,de,15,kundenbetreuer,5
+1640,de,15,sales account manager,5
+212,de,15,key account manager automotive,4
+56,de,15,merchandiser im außendienst,4
+1642,de,15,gebietsverkaufsleiter,4
+628,de,15,verkaufer als stellvertretende filialleiter,4
+346,de,15,werkstudent customer success,4
+1648,de,15,field sales manager,4
+1640,de,15,account manager it,4
+,de,15,counter manager nars,4
+862,de,15,warenverraumer 7,4
+,de,15,new opening,4
+244,de,15,aushilfe im verkauf,4
+179,de,15,customer service specialist,4
+244,de,15,sales associate,4
+179,de,15,kundenservice,4
+46,de,15,mitarbeiter im vertrieb,4
+244,de,15,mitarbeiter verkauf,4
+26,de,15,kassierer,4
+1648,de,15,sales manager im außendienst,4
+121,en,15,sales manager,89
+1645,en,15,business development manager,76
+1640,en,15,account manager,71
+182,en,15,store manager,68
+46,en,15,sales executive,61
+47,en,15,account executive,59
+244,en,15,sales associate,45
+179,en,15,customer service representative,45
+46,en,15,sales representative,40
+628,en,15,assistant store manager,38
+212,en,15,key account manager,36
+190,en,15,business development executive,36
+1652,en,15,sales development representative,33
+244,en,15,sales assistant,31
+876,en,15,customer assistant,29
+244,en,15,customer sales & service,28
+1642,en,15,area sales manager,27
+180,en,15,assistant manager,26
+56,en,15,merchandiser,25
+1375,en,15,sales engineer,22
+1642,en,15,territory manager,22
+1646,en,15,customer success manager,20
+,en,15,executive,20
+,en,15,manager,19
+179,en,15,customer service officer,18
+244,en,15,retail sales associate,17
+1652,en,15,business development representative,17
+26,en,15,cashier,16
+33,en,15,sales consultant,16
+1349,en,15,regional sales manager,16
+33,en,15,sales advisor,15
+1642,en,15,territory sales manager,15
+179,en,15,customer service agent,14
+401,en,15,sales coordinator,13
+244,en,15,retail assistant,13
+56,en,15,retail merchandiser,11
+91,en,15,supervisor,11
+876,en,15,store assistant,11
+212,en,15,national account manager,11
+47,en,15,enterprise account executive,11
+179,en,15,customer service advisor,10
+190,en,15,business development associate,10
+179,en,15,customer service executive,10
+720,en,15,team leader,9
+1650,en,15,operations manager,9
+1648,en,15,field sales executive,9
+1648,en,15,area sales executive,9
+1648,en,15,outside sales representative,9
+47,en,15,sales account executive,9
+,en,15,director,9
+179,en,15,customer support specialist,9
+532,en,15,sales & marketing executive,9
+1644,en,15,branch manager,8
+733,en,15,area manager,8
+64,en,15,sales specialist,8
+926,en,15,client advisor,7
+244,en,15,retail associate,7
+1208,en,15,inside sales representative,7
+,en,15,associate,7
+1655,en,15,sales supervisor,7
+532,en,15,sales & marketing associate,7
+179,en,15,customer support executive,7
+244,en,15,style associate,7
+,en,15,product specialist,6
+1648,en,15,field sales representative,6
+1117,en,15,key holder,6
+1117,en,15,keyholder,6
+182,en,15,retail store manager,6
+179,en,15,customer service,6
+,en,15,analyst,6
+1640,en,15,sales account manager,6
+876,en,15,christmas customer assistant,5
+179,en,15,customer advisor,5
+961,en,15,retail supervisor,5
+999,en,15,customer service manager,5
+244,en,15,retail sales assistant,5
+179,en,15,customer support representative,5
+1648,en,15,territory sales representative,5
+777,en,15,beauty advisor,5
+121,en,15,national sales manager,5
+179,en,15,customer service associate,5
+876,en,15,store associate,5
+876,en,15,grocery clerk,5
+,en,15,christmas,5
+1208,en,15,inside sales,5
+1653,en,15,director of sales,5
+308,en,15,customer experience associate,5
+431,en,15,team manager,5
+179,en,15,customer service specialist,5
+,en,15,sales,5
+1208,en,15,inside sales executive,5
+1375,en,15,technical sales engineer,4
+1657,en,15,technical sales manager,4
+121,en,15,field sales manager,4
+317,en,15,customer experience manager,4
+244,en,15,seasonal sales associate,4
+813,en,15,brand ambassador,4
+190,en,15,business development,4
+121,en,15,channel sales manager,4
+100,en,15,team member,4
+1177,en,15,department manager,4
+,en,15,stylist,4
+212,en,15,key account executive,4
+1657,en,15,technical sales representative,4
+308,en,15,customer experience specialist,4
+33,en,15,retail consultant,4
+212,en,15,strategic account manager,4
+,en,15,sales operations specialist,4
+,en,15,automotive parts interpreter,4
+,en,15,2683,4
+182,en,15,retail manager,4
+777,en,15,beauty consultant,4
+965,en,15,assistant sales manager,4
+1349,en,15,state head,4
+1658,en,15,outbound sales representative,4
+46,en,15,sales officer,4
+,en,15,executive n,4
+33,es,15,asesor comercial,90
+33,es,15,asesor de ventas,78
+46,es,15,ejecutivo comercial,62
+46,es,15,ejecutivo de ventas,58
+244,es,15,vendedor,53
+33,es,15,asesora de ventas,27
+212,es,15,key account manager,25
+1034,es,15,asistente comercial,22
+26,es,15,cajero,21
+179,es,15,atencion al cliente,18
+46,es,15,representante de ventas,17
+26,es,15,cajera,14
+1655,es,15,supervisor de ventas,14
+46,es,15,comercial,14
+46,es,15,agente de ventas,14
+56,es,15,mercaderista,13
+46,es,15,ejecutivo comercial b2b,12
+182,es,15,encargado de tienda,12
+244,es,15,sales assistant,11
+56,es,15,mercaderista de ruta,11
+1654,es,15,promotor,11
+1034,es,15,asistente de ventas,10
+1640,es,15,account manager,9
+1657,es,15,asesor tecnico comercial,9
+244,es,15,vendedora,9
+47,es,15,ejecutivo de cuentas,9
+244,es,15,dependiente,9
+934,es,15,agente call center,8
+1649,es,15,visitador medico,8
+121,es,15,sales manager,8
+829,es,15,gerente comercial,8
+1654,es,15,promotor de ventas,8
+33,es,15,sales advisor,8
+182,es,15,gerente de tienda,7
+1208,es,15,inside sales,7
+179,es,15,asesor de servicio al cliente,7
+1655,es,15,supervisor comercial,7
+26,es,15,cajero vendedor,7
+182,es,15,store manager,7
+244,es,15,educator,7
+46,es,15,representante comercial,7
+1648,es,15,vendedor preventista,7
+1102,es,15,supervisor de call center,6
+179,es,15,servicio al cliente,6
+46,es,15,gestor comercial,6
+401,es,15,coordinador de ventas,6
+244,es,15,sales assistant 30h,5
+244,es,15,auxiliar de ventas,5
+179,es,15,ejecutivo de atencion al cliente,5
+1657,es,15,vendedor tecnico,5
+46,es,15,sales representative,5
+1648,es,15,vendedor en terreno,5
+1660,es,15,vendedor rutero,5
+64,es,15,sales specialist,5
+91,es,15,supervisor,5
+33,es,15,asesor de venta,5
+1648,es,15,vendedor viajante,5
+33,es,15,asesores comerciales,5
+121,es,15,gerente de ventas,5
+46,es,15,comercial de alarmas,5
+46,es,15,agente comercial,5
+244,es,15,vendedor de tienda,5
+,es,15,analista de ventas,4
+244,es,15,vendedor especialista terminaciones,4
+1654,es,15,promotor vendedor,4
+33,es,15,asesor comercial b2b,4
+1117,es,15,key leader,4
+46,es,15,sales executive,4
+179,es,15,asesor de servicio al cliente y ventas,4
+1648,es,15,prevendedor,4
+,es,15,auxiliar de farmacia,4
+1658,es,15,asesor call center ventas,4
+1648,es,15,vendedor de campo,4
+1648,es,15,vendedor de materiales de construccion de campo,4
+1644,es,15,encargado de sucursal,4
+862,es,15,repositor,4
+1658,es,15,televendedor,4
+47,es,15,account executive,4
+56,es,15,repositor externo,4
+121,es,15,jefe de ventas,4
+1658,es,15,vendedor telefonico,4
+46,es,15,ejecutivo de ventas corporativas,4
+33,es,15,asesor de ventas y atencion,4
+182,es,15,gerente de boutique,4
+46,es,15,ejecutivas de ventas,4
+1034,es,15,administrativo comercial,4
+26,es,15,cajero auxiliar,4
+46,es,15,vendedor freelance,4
+1648,es,15,vendedor territorial b2b,4
+46,es,15,ejecutiva de ventas,4
+46,es,15,vendedor industrial,4
+,es,15,asistente,4
+244,es,15,dependiente de tienda,4
+33,fr,15,conseiller de vente,77
+244,fr,15,vendeur,48
+46,fr,15,representant des ventes,44
+190,fr,15,business developer,36
+182,fr,15,responsable de magasin,30
+829,fr,15,responsable commercial,25
+46,fr,15,commercial,24
+244,fr,15,associe aux ventes,23
+33,fr,15,conseiller commercial,23
+244,fr,15,representant vente au detail,21
+1648,fr,15,commercial terrain,20
+,fr,15,associe,19
+182,fr,15,responsable de boutique,17
+244,fr,15,vendeur conseil,17
+56,fr,15,specialiste mise en marche,17
+26,fr,15,hote de caisse,16
+182,fr,15,directeur de magasin,15
+1375,fr,15,ingenieur commercial,14
+182,fr,15,gerant de magasin,13
+1642,fr,15,chef de secteur,13
+,fr,15,employee,13
+1208,fr,15,commercial sedentaire,13
+1648,fr,15,commercial terrain btob,12
+26,fr,15,caissier,12
+813,fr,15,ambassadeur de marque en cosmetique,12
+1657,fr,15,technico-commercial,12
+47,fr,15,account executive,11
+33,fr,15,conseiller en boutique,11
+1642,fr,15,chef de secteur gms,11
+46,fr,15,attache commercial,11
+1640,fr,15,charge d'affaires,10
+121,fr,15,responsable des ventes,10
+1640,fr,15,account manager,10
+33,fr,15,conseiller,9
+46,fr,15,representant,9
+46,fr,15,representant aux ventes,9
+1208,fr,15,representant des ventes internes,8
+1644,fr,15,directeur de succursale,8
+244,fr,15,vendeurs,8
+628,fr,15,assistant gerant,8
+1640,fr,15,gestionnaire de comptes,8
+,fr,15,gestionnaire,8
+33,fr,15,conseiller aux ventes,8
+720,fr,15,chef d'equipe,8
+46,fr,15,commercial b2b,8
+876,fr,15,employe commercial,8
+33,fr,15,conseiller de vente 35h,8
+,fr,15,intermarche,7
+628,fr,15,responsable adjoint,7
+1648,fr,15,commercial itinerant,7
+1648,fr,15,commercial terrain b2b,7
+33,fr,15,conseiller vendeur,6
+,fr,15,assistant,6
+91,fr,15,superviseur,6
+56,fr,15,marchandiseur,6
+179,fr,15,representant du service a la clientele,6
+212,fr,15,key account manager,6
+,fr,15,agent,6
+33,fr,15,conseiller a la vente,6
+,fr,15,prepose,6
+1645,fr,15,responsable developpement commercial,6
+182,fr,15,store manager,6
+121,fr,15,chef des ventes,6
+46,fr,15,commercial btob,6
+1657,fr,15,technico-commercial itinerant,6
+1034,fr,15,assistant commercial,6
+628,fr,15,responsable adjoint de magasin,6
+1652,fr,15,sales development representative,6
+244,fr,15,vendeur polyvalent,6
+190,fr,15,business developer b2b,5
+179,fr,15,prepose service a la clientele,5
+244,fr,15,vendeur / vendeuse,5
+,fr,15,dynamite,5
+,fr,15,gestionnaire principal,5
+1648,fr,15,representant des ventes externes,5
+1177,fr,15,gerant de departement,5
+33,fr,15,conseiller aux ventes saisonnier,5
+47,fr,15,directeur de comptes,5
+46,fr,15,representant s ventes et marketing,5
+182,fr,15,responsable magasin,5
+56,fr,15,marchandiseur/marchandiseuse,5
+182,fr,15,general manager,5
+926,fr,15,charge de clientele,5
+179,fr,15,expert service client,5
+190,fr,15,charge de developpement commercial,5
+46,fr,15,commercial chr,5
+308,fr,15,customer experience associate,4
+182,fr,15,gerant,4
+1208,fr,15,representant aux ventes internes,4
+1642,fr,15,gestionnaire de territoire,4
+244,fr,15,associes aux ventes,4
+,fr,15,specialiste,4
+,fr,15,directeur,4
+961,fr,15,superviseur/superviseure,4
+1177,fr,15,responsable de departement,4
+628,fr,15,assistant gerant de magasin,4
+1640,fr,15,gestionnaire de compte,4
+64,fr,15,specialiste des ventes,4
+179,fr,15,representant au service a la clientele,4
+733,fr,15,directeur regional,4
+628,fr,15,directeur adjoint,4
+720,fr,15,chef-fe d'equipe,4
+46,fr,15,representants des ventes et marketing,4
+1644,fr,15,responsable d'agence,4
+,fr,15,apm monaco,4
+1648,fr,15,commercial.e terrain,4
+1640,fr,15,responsable d'affaires,4
+1642,fr,15,responsable de secteur,4
+1652,fr,15,teleprospecteur,4
+244,fr,15,vendeur 35h,4
+1654,fr,15,animateur commercial,4
+46,fr,15,commercial.e,4
+46,fr,15,commercial habitat,4
+244,fr,15,vendeur tps plein,4
+33,gr,15,συμβουλος πωλησεων,221
+26,gr,15,ταμιας,100
+,gr,15,lidl ελλας,89
+244,gr,15,πωλητης,85
+179,gr,15,υπαλληλος εξυπηρετησης πελατων,84
+244,gr,15,πωλητης / πωλητρια,83
+876,gr,15,υπαλληλος καταστηματος,66
+46,gr,15,sales representative / εκπροσωπος πωλησεων,64
+244,gr,15,πωλητες,59
+46,gr,15,sales representative,57
+121,gr,15,υπευθυνος πωλησεων,49
+33,gr,15,συμβουλος πωλησεων καταστηματος,48
+46,gr,15,στελεχος πωλησεων,41
+33,gr,15,συμβουλος πωλησης ηλεκτρολογικου υλικου & τεχνολογιας,40
+33,gr,15,sales advisor,36
+46,gr,15,συμβουλος πωλησεων b2b,31
+628,gr,15,υποδιευθυντης/ντρια καταστηματος,30
+244,gr,15,πωλητρια,29
+179,gr,15,εκπροσωπος εξυπηρετησης πελατων,27
+628,gr,15,υποδιευθυντης-τρια καταστηματος,27
+33,gr,15,συμβουλος πωλησης,27
+33,gr,15,συμβουλος πωλησης ηλεκτρολογικου υλικου και τεχνολογιας,23
+1375,gr,15,μηχανικος πωλησεων,22
+961,gr,15,υπευθυνος βαρδιας καταστηματος,22
+,gr,15,υπαλληλος γραφειου,21
+,gr,15,part,21
+33,gr,15,συμβουλος πωλησεων τεχνολογιας,20
+33,gr,15,συμβουλος πωλησεων πολιτισμου,20
+244,gr,15,πωλητες / πωλητριες,19
+,gr,15,lidl hellas,19
+1648,gr,15,εξωτερικος πωλητης,17
+182,gr,15,store manager,16
+26,gr,15,ταμιας καταστηματος,16
+46,gr,15,εκπροσωπος πωλησεων,15
+244,gr,15,πωλητριες / πωλητες,15
+33,gr,15,συμβουλος πωλησεων τεχνολογιας & sda,15
+33,gr,15,συμβουλος πωλησεων οικιακων συσκευων,15
+1654,gr,15,iqos trade specialist,15
+244,gr,15,πωλητης / πωλητρια λιανικης,15
+244,gr,15,πωλητες/τριες πληρους απασχολησης,14
+33,gr,15,iqos advisor,14
+182,gr,15,υπευθυνος καταστηματος,14
+244,gr,15,συμβουλος πωλησεων / υπαλληλος καταστηματος,14
+1649,gr,15,ιατρικος επισκεπτης,14
+46,gr,15,sales representative advisor,13
+244,gr,15,πωλητρια / πωλητης,13
+961,gr,15,shift leader,13
+244,gr,15,πωλητης καταστηματος,13
+33,gr,15,συμβουλος πωλησεων λιανικης,12
+244,gr,15,sales assistant,12
+46,gr,15,sales agent,12
+46,gr,15,πωλητης β2β,12
+56,gr,15,merchandiser,12
+,gr,15,tech hero,12
+46,gr,15,sales representative /εκπροσωπος πωλησεων,11
+46,gr,15,πωλητης b2b,11
+1641,gr,15,γεωπονος,11
+46,gr,15,πωλητης / πωλητρια β2β,11
+1660,gr,15,οδηγος,10
+1654,gr,15,promoters,10
+182,gr,15,διευθυντης καταστηματος,10
+876,gr,15,store operations associate,10
+26,gr,15,υπαλληλος ταμειου,10
+244,gr,15,πωλητες/τριες μερικης απασχολησης,10
+,gr,15,υπευθυνος,9
+33,gr,15,συμβουλος πωλησεων ηλεκτρολογικου υλικου,9
+121,gr,15,διευθυντης πωλησεων,9
+1648,gr,15,εξωτερικος πωλητης / πωλητρια,9
+179,gr,15,customer service representative,9
+46,gr,15,στελεχος πωλησεων b2b,9
+46,gr,15,πωλητης / πωλητρια b2b,8
+33,gr,15,συμβουλος πωλησεων & εξυπηρετησης πελατων,8
+628,gr,15,assistant store manager /υποδιευθυντης καταστηματος,8
+777,gr,15,beauty advisor,8
+244,gr,15,πωλητης/πωλητρια,8
+179,gr,15,συμβουλος εξυπηρετησης πελατων,8
+1062,gr,15,visual merchandiser,8
+182,gr,15,store manager /διευθυντης καταστηματος,7
+1648,gr,15,εξωτερικος πωλητης b2b,7
+46,gr,15,b2b sales representative,7
+244,gr,15,πωλητριες/πωλητες,7
+1658,gr,15,συμβουλος πωλησεων ενεργειας,7
+,gr,15,γραμματειακη υποστηριξη,7
+33,gr,15,συμβουλος πωλησεων καταστηματος ενεργειας,7
+46,gr,15,συνεργατης πωλησεων,7
+1640,gr,15,account manager,7
+244,gr,15,πωλητης / πωλητρια καταστηματος,7
+862,gr,15,υπαλληλος τοποθετησης προιοντων,7
+1658,gr,15,συμβουλος τηλεφωνικων πωλησεων,6
+46,gr,15,b2b εκπροσωπος πωλησεων,6
+33,gr,15,h&m συμβουλος πωλησεων,6
+179,gr,15,εξυπηρετηση πελατων,6
+1647,gr,15,διαχειριστης e,6
+876,gr,15,υπαλληλος super market,6
+33,gr,15,συμβουλος πωλησεων μικροσυσκευων,6
+1656,gr,15,υπαλληλος πρατηριου υγρων καυσιμων,6
+,gr,15,full,6
+1643,gr,15,πωλητης / πωλητρια αρτοζαχαροπλαστειου,6
+628,gr,15,assistant store manager,6
+244,gr,15,πωλητες/τριες,6
+934,gr,15,υπαλληλος τηλεφωνικου κεντρου,6
+,gr,15,αισθητικος,6
+,gr,15,υπαλληλος,6
+1645,gr,15,υπευθυνος αναπτυξης πωλησεων,6
+733,gr,15,area manager,5
+244,gr,15,sales associate,5
+179,gr,15,customer care agent,5
+244,gr,15,πωλητες/πωλητριες μερικης απασχολησης,5
+1656,gr,15,υπαλληλος σε πρατηριο υγρων καυσιμων,5
+,gr,15,τεχνικος service,5
+46,gr,15,πωλητης χονδρικης,5
+244,gr,15,πωλητριες,5
+1657,gr,15,τεχνικος πωλησεων,5
+244,gr,15,πωλητες/πωλητριες petsupermarket ae,5
+33,gr,15,sales consultant,5
+33,gr,15,συμβουλος πωλησης φωτισμου,5
+1656,gr,15,υπαλληλος πρατηριου καυσιμων,5
+1648,gr,15,brand activator,5
+876,gr,15,customer assistant,5
+33,gr,15,family advisor,5
+33,gr,15,συμβουλοι πωλησεων καταστηματων,5
+244,gr,15,πωλητης καταστηματος vodafone,5
+244,gr,15,πωλητρια / πωλητης καταστηματος,5
+179,gr,15,εκπροσωπος εξυπηρετησης πελατων για παροχο ενεργειας,5
+179,gr,15,customer service specialist,5
+244,gr,15,fixed term πωλητης,5
+876,gr,15,υπαλληλοι καταστηματος,5
+,gr,15,υπαλληλος υποδοχης,5
+182,gr,15,υπευθυνη / υπευθυνος καταστηματος,5
+182,gr,15,διευθυντης/ντρια καταστηματος,5
+244,gr,15,συνεργατες πωλησεων,5
+934,gr,15,εξυπηρετηση πελατων nova,4
+179,gr,15,customer service agent,4
+1034,gr,15,γραμματεια πωλησεων,4
+244,gr,15,πωλητης / πωλητρια ενδυματων,4
+876,gr,15,υπαλληλος καταστηματος αβ shop & go,4
+244,gr,15,πωλητες-πωλητριες για τα καταστηματα μας,4
+182,gr,15,διευθυντης,4
+121,gr,15,υπευθυνος πωλησεων εξωτερικου,4
+454,gr,15,τεχνικη υποστηριξη nova,4
+46,gr,15,sales representative food service,4
+33,gr,15,συμβουλος πωλησεων h&m,4
+33,gr,15,συμβουλος πωλησης ηλεκτρολογικου υλικου,4
+33,gr,15,συμβουλος πωλησεων τεχνολογιας & μικροσυσκευων,4
+33,gr,15,greco strom συμβουλος πωλησεων,4
+244,gr,15,πωλητρια καταστηματος,4
+777,gr,15,πωλητης / πωλητρια σε καταστημα καλλυντικων,4
+1647,gr,15,διαχειριστης / διαχειριστρια e-shop,4
+1655,gr,15,επιθεωρητης πωλησεων,4
+1648,gr,15,περιοδευων πωλητης,4
+934,gr,15,call center agent,4
+33,gr,15,iqos advisor store,4
+1177,gr,15,υπευθυνος τμηματος,4
+876,gr,15,υπαλληλος ανθοπωλειου,4
+244,gr,15,apple sales professional,4
+179,gr,15,customer support agent,4
+244,gr,15,πωλητρια / πωλητης λιανικης,4
+934,gr,15,τηλεφωνητης / τηλεφωνητρια,4
+244,gr,15,πωλητης / πωλητρια σε καταστημα οπτικων,4
+244,gr,15,πωλητες/τριες- ταμιες,4
+244,gr,15,πωλητες / πωλητριες λιανικης,4
+33,gr,15,συμβουλος πωλησεων υδραυλικων ειδων καταστηματος,4
+179,gr,15,customer care representative,4
+1034,gr,15,υπαλληλος εμπορικου τμηματος,4
+1658,gr,15,συμβουλος πωλησεων κινητης τηλεφωνιας & ενεργειας,4
+179,gr,15,συμβουλος εξυπηρετησης για παροχο τηλεπικοινωνιων,4
+1648,gr,15,εξωτερικος πωλητης β2β,4
+628,gr,15,βοηθος υπευθυνης / υπευθυνου καταστηματος,4
+454,gr,15,τεχνικη υποστηριξη πελατων nova,4
+46,gr,15,συμβουλος πωλησεων φαρμακειων,4
+179,gr,15,υπαλληλος εξυπηρετησης πελατων & υποστηριξης πωλησεων,4
+244,gr,15,πωλητης / υπαλληλος εξυπηρετησης πελατων,4
+33,gr,15,συμβουλος πωλησεων it & telephony,4
+33,gr,15,συμβουλος πωλησεων δεη fiber,4
+556,de,16,erzieher,35
+1671,de,16,nachhilfelehrer,20
+1275,de,16,kinderpfleger,10
+556,de,16,erzieher / padagogische fachkraft,7
+556,de,16,padagogische fachkraft,7
+1662,de,16,doktorand,5
+349,de,16,chemielaborant,5
+1662,de,16,promotion,5
+1341,de,16,kita-leitung,4
+349,de,16,laborant,4
+70,en,16,teacher,21
+174,en,16,teaching assistant,18
+274,en,16,lecturer,15
+1666,en,16,research associate,15
+374,en,16,research assistant,12
+1663,en,16,english teacher,11
+58,en,16,scientist,11
+1287,en,16,research fellow,10
+,en,16,educator,9
+58,en,16,research scientist,8
+1293,en,16,primary teacher,7
+470,en,16,assistant professor,7
+576,en,16,personality development trainer,7
+127,en,16,preschool teacher,7
+726,en,16,learning support assistant,6
+,en,16,manager,6
+533,en,16,secondary teacher,5
+274,en,16,sessional lecturer,5
+126,en,16,director,5
+174,en,16,hlta,4
+,en,16,training coordinator,4
+556,en,16,early years practitioner,4
+726,en,16,sen teaching assistant,4
+,en,16,assistant director,4
+70,en,16,early intervention teacher,4
+675,en,16,science teacher,4
+1664,en,16,instructor,4
+174,en,16,educational assistant,4
+944,en,16,instructional designer,4
+576,en,16,trainer,4
+790,en,16,music teacher,4
+127,en,16,early childhood teacher,4
+,en,16,discipline support officer,4
+1663,es,16,docente de ingles,13
+70,es,16,docente,9
+1664,es,16,profesor instructor,8
+1663,es,16,profesor de ingles,7
+916,es,16,docente de matematicas,7
+1664,es,16,instructor,5
+722,es,16,analista de laboratorio,5
+298,es,16,coordinador academico,4
+274,es,16,profesor medio tiempo,4
+70,es,16,docentes,4
+1202,es,16,docente de educacion fisica,4
+70,fr,16,enseignante,32
+1670,fr,16,suppleance a long terme,16
+70,fr,16,enseignant regulier,13
+1668,fr,16,educatrice ou educateur en milieu scolaire,12
+1667,fr,16,secretaire,10
+1275,fr,16,auxiliaire de puericulture,9
+556,fr,16,educateur de jeunes enfants,9
+726,fr,16,intervenant en adaptation scolaire,8
+1667,fr,16,secretaire d'ecole,7
+174,fr,16,aide-enseignante,6
+556,fr,16,educatrice,6
+214,fr,16,conseiller en sante mentale et en assiduite,6
+1670,fr,16,suppleant a long terme,6
+,fr,16,conseillere ou conseiller pedagogique,5
+70,fr,16,enseignante ou enseignant,5
+1669,fr,16,surveillante ou surveillant d'eleves,5
+,fr,16,teletravail,5
+,fr,16,benevolat,5
+349,fr,16,technicien de laboratoire,5
+1663,fr,16,enseignante ou enseignant d anglais,4
+1669,fr,16,surveillantes ou surveillants d'eleves,4
+,fr,16,technicienne,4
+655,fr,16,direction adjointe d'etablissement,4
+1275,fr,16,auxiliaire petite enfance,4
+631,gr,16,γραμματειακη υποστηριξη,8
+1664,gr,16,εκπαιδευτικο προσωπικο,8
+549,gr,16,χημικος,6
+1667,gr,16,γραμματεας,6
+631,gr,16,υπαλληλος γραμματειακης υποστηριξης,5
+1667,gr,16,γραμματεας σε κεντρο ξενων γλωσσων,4
+675,gr,16,φυσικος,4
+,de,17,geschaftsfuhrer fur gebaude-energieberatung & sanierungskoordination,6
+1674,de,17,elektroniker,4
+,de,17,produktmanager energiedaten,4
+188,de,17,ingenieur,4
+1682,en,17,project manager,25
+,en,17,manager,11
+1679,en,17,intern,11
+188,en,17,engineer,9
+,en,17,specialist,8
+,en,17,ecologist,6
+188,en,17,project engineer,6
+1675,en,17,environmental consultant,6
+,en,17,supervisor,6
+1674,en,17,electrician,6
+,en,17,analyst,6
+51,en,17,electrical engineer,5
+,en,17,operations manager,5
+1681,en,17,mining engineer,5
+,en,17,operations technician,5
+,en,17,design manager,4
+1682,en,17,lead project manager,4
+,en,17,meter reader,4
+1675,en,17,environmental advisor,4
+188,en,17,water resources engineer,4
+,es,17,puestos vacantes,7
+,es,17,field specialist,7
+1681,es,17,ingeniero de planeamiento,6
+185,es,17,asesor en prevencion de riesgos,6
+,es,17,analista de laboratorio,4
+1682,es,17,project manager,4
+,es,17,operario,4
+1674,es,17,tecnico electrico,4
+,es,17,specialist,4
+,es,17,service delivery coordinator,4
+,es,17,field operator,4
+1673,fr,17,manoeuvre a la production laitiere,24
+,fr,17,technicien,10
+1673,fr,17,manoeuvre en production laitiere,8
+,fr,17,fonderie horne,7
+1677,fr,17,manœuvre agricole en production maraichere,6
+1682,fr,17,charge de projets,5
+1682,fr,17,charge de projet,5
+,fr,17,chef,5
+,fr,17,superviseur,5
+1677,fr,17,manoeuvre en production porcine,5
+,fr,17,operateur,4
+1672,fr,17,agronome,4
+1682,fr,17,directeur de projet,4
+1681,fr,17,ingenieur minier,4
+1677,fr,17,manoeuvre agricole,4
+,fr,17,coordonnateur,4
+1677,fr,17,manoeuvre en production maraichere ouvrier maraicher/ouvriere maraichere,4
+,fr,17,conseiller,4
+1682,fr,17,chef de projet,4
+,fr,17,saisonnier,4
+1680,fr,17,technicien de maintenance,4
+1672,gr,17,γεωπονος,50
+1676,gr,17,μηχανικος περιβαλλοντος,9
+1678,gr,17,μηχανικος πεδιου,8
+1683,gr,17,τεχνικος συντηρησης ανεμογεννητριων,8
+1674,gr,17,ηλεκτρολογος,7
+1680,gr,17,service technician,5
+188,gr,17,χημικος μηχανικος,5
+1680,gr,17,τεχνικος συντηρησης,4
+1674,gr,17,τεχνιτης ηλεκτρολογος,4
+51,gr,17,ηλεκτρολογος / μηχανολογος μηχανικος,4
+,gr,17,εργατης παραγωγης,4
+188,gr,17,μηχανικος,4
+382,de,18,sozialarbeiter,10
+1687,de,18,padagogische fachkraft,7
+,de,18,sachbearbeiter,5
+,de,18,bereichskoordination,4
+,de,18,betriebswirt,4
+382,en,18,social worker,29
+1686,en,18,manager,16
+1685,en,18,director,8
+1017,en,18,youth worker,6
+1684,en,18,advisor,6
+1315,en,18,executive director,6
+834,en,18,case manager,5
+1315,en,18,chief executive officer,5
+,en,18,associate,5
+,en,18,executive,5
+,en,18,operations manager,4
+148,en,18,team leader,4
+,en,18,general manager,4
+,en,18,consultant,4
+,en,18,programme executive,4
+382,es,18,trabajador social,8
+1687,fr,18,educateur specialise,19
+382,fr,18,travailleur social,15
+1688,fr,18,benevolat,12
+1687,fr,18,educateur,5
+,fr,18,technicien en travail social,5
+382,fr,18,assistant social,5
+1684,fr,18,conseiller,4
+382,fr,18,assistant de service social du travail,4
+1687,fr,18,moniteur educateur,4
+1694,de,19,ausbildung tourismuskaufleute mit schwerpunkt reisevermittlung,9
+1339,de,19,fitnesstrainer,7
+,de,19,hannover,6
+1694,de,19,ausbildung zum tourismuskaufmann mit schwerpunkt reisevermittlung,6
+1689,de,19,eventmanager,5
+1690,en,19,lifeguard,7
+1693,en,19,spa therapist,7
+1029,en,19,personal trainer,6
+,en,19,manager,6
+,en,19,member support consultant,6
+,en,19,general manager,5
+,en,19,assistant manager,5
+,en,19,project manager,5
+,en,19,product manager,5
+,en,19,license owner,5
+,en,19,operator & license owner,5
+1689,en,19,event manager,4
+,en,19,production manager,4
+283,en,19,summer fc grassroots soccer coach,4
+1260,en,19,performing artiste,4
+,es,19,anfitrion,6
+,es,19,supervisor de operaciones,5
+1029,fr,19,coach sportif,7
+,fr,19,service civique,7
+283,fr,19,educateur sportif,6
+1694,fr,19,conseiller voyages experimente,6
+1694,fr,19,conseiller voyages,4
+1339,gr,19,γυμναστης / γυμναστρια,55
+1339,gr,19,γυμναστης,19
+1690,gr,19,ναυαγοσωστης,12
+1690,gr,19,ναυαγοσωστης πισινας,11
+1693,gr,19,spa therapist,11
+1691,gr,19,φωτογραφος,9
+1692,gr,19,υπαλληλος υποδοχης,9
+1339,gr,19,γυμναστρια / γυμναστης,5
+1690,gr,19,ναυαγοσωστης / ναυαγοσωστρια,5
+,gr,19,spa manager,5
+,gr,19,οδηγος τουριστικου λεωφορειου,4
+1339,gr,19,γυμναστης/γυμναστρια,4
+,gr,19,γραμματειακη υποστηριξη,4
+1339,gr,19,γυμναστης/ γυμναστρια,4
+,gr,19,αισθητικος,4
+1700,de,20,rechtsanwaltsfachangestellte,17
+75,de,20,legal counsel,10
+899,de,20,jurist,8
+899,de,20,volljurist,7
+140,de,20,rechtsanwalt,6
+1700,de,20,rechtsanwalts- und notarfachangestellte,5
+,de,20,insolvenzsachbearbeiter,4
+437,de,20,associate,4
+1702,de,20,werkstudent legal,4
+75,en,20,legal counsel,101
+437,en,20,associate,66
+877,en,20,legal assistant,38
+651,en,20,paralegal,37
+140,en,20,lawyer,30
+449,en,20,solicitor,19
+437,en,20,associate attorney,16
+437,en,20,legal associate,15
+1703,en,20,legal secretary,14
+437,en,20,associate lawyer,12
+140,en,20,attorney,11
+1696,en,20,employment solicitor,10
+651,en,20,litigation paralegal,9
+1703,en,20,legal administrative assistant,9
+1701,en,20,legal executive,9
+75,en,20,counsel,8
+,en,20,manager,8
+75,en,20,legal advisor,7
+191,en,20,litigation associate,7
+75,en,20,corporate counsel,7
+1697,en,20,family solicitor,6
+599,en,20,company secretary,6
+1697,en,20,family law attorney,5
+1696,en,20,employment lawyer,5
+191,en,20,litigation attorney,5
+877,en,20,litigation legal assistant,5
+1699,en,20,law clerk,5
+140,en,20,property lawyer,5
+1703,en,20,conveyancing secretary,5
+449,en,20,private client solicitor,4
+1698,en,20,associate general counsel,4
+1122,en,20,corporate lawyer,4
+75,en,20,in-house legal counsel,4
+651,en,20,conveyancing paralegal,4
+,en,20,business development manager,4
+1699,en,20,corporate law clerk,4
+1698,en,20,general counsel,4
+437,en,20,associate/ associate,4
+437,en,20,associate / associate,4
+140,es,20,abogado,95
+877,es,20,asistente legal,42
+1122,es,20,abogado corporativo,18
+1695,es,20,procurador,14
+1702,es,20,practicante de derecho,7
+140,es,20,abogada,5
+899,es,20,analista legal,4
+,es,20,profesional,4
+458,es,20,asistente administrativo,4
+1696,es,20,abogado laboral,4
+437,es,20,abogado asociado,4
+1702,es,20,pasante legal,4
+877,es,20,auxiliar juridico,4
+140,fr,20,avocat,34
+899,fr,20,juriste,18
+1704,fr,20,notaire,15
+877,fr,20,adjoint juridique,15
+75,fr,20,conseiller juridique,13
+877,fr,20,assistant juridique,12
+877,fr,20,adjoint.e juridique,8
+651,fr,20,technicien juridique,7
+651,fr,20,parajuriste,6
+75,fr,20,conseiller juridique / legal counsel,5
+899,fr,20,juriste droit des societes,5
+899,fr,20,juriste droit des affaires,5
+,fr,20,specialiste bilingue,4
+140,gr,20,δικηγορος,41
+1705,gr,20,ασκουμενος δικηγορος,8
+75,gr,20,νομικος συμβουλος,7
+1703,gr,20,γραμματειακη υποστηριξη,4
+,gr,20,εκπροσωπος εξωδικαστικου συμβιβασμου,4
+32,de,21,sicherheitsmitarbeiter,33
+,de,21,servicetechniker,8
+1710,de,21,mitarbeiter parkraumuberwachung außendienst,7
+32,en,21,security officer,121
+32,en,21,security guard,48
+1068,en,21,security supervisor,21
+1711,en,21,retail security officer,10
+1709,en,21,control room operator,8
+32,en,21,court security officer,8
+32,en,21,security,8
+32,en,21,tactical security guard,8
+1707,en,21,auxiliary police officer,8
+32,en,21,surveillance security guard,7
+32,en,21,security officers,6
+,en,21,business development manager,6
+,en,21,operations manager,6
+1713,en,21,security technician,6
+32,en,21,unarmed security officer,5
+1712,en,21,manager,5
+,en,21,project manager,5
+1707,en,21,auxiliary police officers,5
+,en,21,surveillance investigator,4
+32,en,21,concierge security guard,4
+1712,en,21,security site manager,4
+1068,en,21,supervisor,4
+1712,en,21,security manager,4
+32,es,21,vigilante de seguridad,29
+32,es,21,guardia de seguridad,28
+32,es,21,agente de seguridad,22
+1713,es,21,tecnico de sistemas de seguridad,12
+32,es,21,vigilante de seguridad centros comerciales,11
+32,es,21,oficial de seguridad,10
+32,es,21,guarda de seguridad,6
+32,es,21,vigilante,6
+1068,es,21,supervisor de seguridad,6
+1709,es,21,operador de monitoreo,5
+32,es,21,vigilador,5
+32,es,21,personal de seguridad,4
+,es,21,tecnico electricista,4
+32,fr,21,agent de securite,90
+1711,fr,21,agent de securite magasin,6
+32,fr,21,agent de securite incendie ssiap1,5
+,fr,21,superviseur des operations,4
+32,fr,21,gardien/gardienne de securite,4
+32,fr,21,agent de securite surveillance,4
+32,fr,21,agent de securite polyvalent,4
+1708,fr,21,devenez agent arme au transport de valeurs,4
+32,fr,21,agent de securite mobile,4
+32,gr,21,προσωπικο ασφαλειας,85
+1713,gr,21,τεχνικος συστηματων ασφαλειας,23
+32,gr,21,φυλακας,9
+1713,gr,21,εγκαταστατης συστηματων ασφαλειας,8
+1706,gr,21,προσωπικο ασφαλειας αερομεταφορων,8
+32,gr,21,θυρωρος/φυλακας,7
+1708,gr,21,οδηγος χρηματαποστολης μονομελους οχηματος,7
+1713,gr,21,τεχνικος εγκαταστατης συστηματων ασφαλειας,6
+1708,gr,21,οδηγοι,6
+,gr,21,καταμετρητες/τριες χρηματαποστολων,6
+32,gr,21,φυλακες,5
+,gr,21,ναυαγοσωστης,4
+1713,gr,21,τεχνικος,4
+32,gr,21,προσωπικο ασφαλειας / φυλακας,4
+1712,gr,21,διευθυντης ασφαλειας,4
+1708,gr,21,συνοδοι χρηματαποστολων,4
+1716,de,22,reinigungskraft,122
+1718,de,22,assistenz der geschaftsfuhrung,17
+1726,de,22,office manager,16
+39,de,22,teamassistenz,12
+1020,de,22,empfangsmitarbeiter,8
+1717,de,22,reinigungskraft mit vorarbeiterfunktion,8
+1718,de,22,executive assistant,8
+39,de,22,kaufmannische assistenz,6
+1716,de,22,glasreiniger,6
+1720,de,22,fachkraft fur arbeitssicherheit,5
+1724,de,22,kaufmannischer mitarbeiter,5
+1725,de,22,ausbildung kaufmann fur buromanagement,5
+1719,de,22,friseur,5
+,de,22,referent der geschaftsfuhrung,4
+1718,en,22,executive assistant,62
+1716,en,22,cleaner,38
+39,en,22,administrative assistant,37
+883,en,22,housekeeper,29
+1020,en,22,receptionist,28
+1715,en,22,beautician,22
+39,en,22,admin assistant,21
+1716,en,22,janitor,11
+,en,22,supervisor,11
+,en,22,manager,11
+39,en,22,administrator,10
+1716,en,22,custodian,10
+39,en,22,office administrator,10
+1726,en,22,office manager,8
+1718,en,22,personal assistant,7
+292,en,22,operations executive,7
+,en,22,executive,7
+1717,en,22,cleaning supervisor,6
+39,en,22,office coordinator,6
+279,en,22,admin executive,6
+,en,22,porter,5
+1719,en,22,hairstylist,5
+883,en,22,housekeeping aide,4
+,en,22,operations coordinator,4
+,en,22,operations manager,4
+279,en,22,administrative executive,4
+1719,en,22,hair stylist,4
+1723,en,22,manicurist,4
+39,en,22,office assistant,4
+39,es,22,asistente administrativo,36
+1020,es,22,recepcionista,26
+39,es,22,auxiliar administrativo,25
+1716,es,22,auxiliar de limpieza,25
+1716,es,22,personal de limpieza,17
+1724,es,22,administrativo,16
+39,es,22,asistente administrativa,16
+1716,es,22,operario de limpieza,16
+1716,es,22,auxiliar de aseo,15
+1714,es,22,analista administrativo,8
+1716,es,22,auxiliar de servicios generales,8
+,es,22,administrador,8
+39,es,22,practicante administrativo,7
+1718,es,22,asistente de gerencia,7
+1716,es,22,miscelaneo,7
+,es,22,conserje,5
+1728,es,22,secretaria administrativa,5
+1716,es,22,limpiador,5
+,es,22,auxiliar de archivo,4
+1716,es,22,operario de aseo,4
+1718,es,22,asistente de direccion,4
+39,fr,22,adjoint administratif,17
+1020,fr,22,receptionniste,12
+39,fr,22,adjoint administratif/adjointe administrative,10
+39,fr,22,assistant administratif,10
+1718,fr,22,assistant de direction,10
+1716,fr,22,prepose a l'entretien menager,7
+,fr,22,candidature spontanee,6
+1724,fr,22,agent administratif,5
+1724,fr,22,commis de bureau,5
+1020,fr,22,hote d accueil,5
+1716,fr,22,agent de proprete,5
+104,fr,22,aide menager,5
+1728,fr,22,secretaire,4
+39,fr,22,adjoint.e administratif.ve,4
+1728,gr,22,γραμματειακη υποστηριξη,132
+1724,gr,22,υπαλληλος γραφειου,113
+1728,gr,22,υπαλληλος γραμματειακης υποστηριξης,32
+1728,gr,22,γραμματεας,30
+1716,gr,22,υπαλληλος καθαριοτητας,25
+,gr,22,lidl ελλας,22
+1716,gr,22,προσωπικο καθαριοτητας,21
+1715,gr,22,αισθητικος,20
+1716,gr,22,καθαριστης-τρια καταστηματος,20
+1718,gr,22,γραμματεας διοικησης,18
+1020,gr,22,υπαλληλος υποδοχης,18
+1723,gr,22,τεχνιτρια νυχιων,17
+1719,gr,22,κομμωτης / κομμωτρια,16
+1716,gr,22,καθαριστρια,13
+39,gr,22,υπαλληλος γραφειου / γραμματειακη υποστηριξη,11
+1720,gr,22,τεχνικος ασφαλειας,9
+1716,gr,22,καθαριστης / καθαριστρια,8
+1718,gr,22,γραμματεια διοικησης,7
+1724,gr,22,υπαλληλος back office,7
+1719,gr,22,κομμωτρια / κομμωτης,7
+1716,gr,22,καθαριστριες,7
+1724,gr,22,υπαλληλος γραφειου με γνωσεις λογιστικης,6
+,gr,22,υπαλληλος ψηφιοποιησης,6
+1724,gr,22,υπαλληλοι γραφειου,6
+1716,gr,22,καθαριστες / καθαριστριες,6
+1716,gr,22,καθαριστρια / καθαριστης,6
+1727,gr,22,τεχνικος εφαρμογων απεντομωσεων,6
+39,gr,22,administrative assistant,5
+1727,gr,22,τεχνικος απεντομωσεων,5
+1728,gr,22,γραμματεια,4
+1716,gr,22,υπαλληλος καθαριοτητας γραφειων,4
+1716,gr,22,υπαλληλος καθαρισμου,4
+1723,gr,22,τεχνιτρια / τεχνιτης νυχιων,4
+1718,gr,22,executive assistant to ceo,4
+1723,gr,22,τεχνιτριες νυχιων,4
+1728,gr,22,υπαλληλος για γραμματειακη υποστηριξη,4
+1723,gr,22,τεχνιτρια ακρων,4
+1727,gr,22,τεχνικος εφαρμογων απεντομωσης,4
+1719,gr,22,κομμωτης,4
