@@ -93,14 +93,19 @@ You can do this at any time before D8.
 
 Please don't paste the key into the chat. The API service doesn't use it; only the labelling script does.
 
-## R4. New tables (draft, waits for D6)
+## R4. New tables
 
 Commit and push, then on the Jobl server:
 
 ```
 cd ~/Jobl/api.jobl.ai && git pull
+.venv/bin/pip install -e '.[scripts]'
 .venv/bin/alembic upgrade head
 ```
+
+This adds two empty tables and the `anthropic` package. The API doesn't use either yet, so it needs no restart, and no existing table changes.
+
+Then tell me, and I choose the ads (D7).
 
 ## R5. Approve the labelling price (waits for D8)
 

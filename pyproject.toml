@@ -29,6 +29,7 @@ dev = [
   "pytest>=8.4.0",
 ]
 scripts = [
+  "anthropic>=2.25,<3",
   "optuna>=3.6.0",
 ]
 # ml/scripts/: the job-title list (openai) and the vector model's ONNX export; not needed to serve the API.

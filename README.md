@@ -418,7 +418,7 @@ psql $DATABASE_URL -c "\copy category_map (original_category, category_id) FROM 
 |---|---|---|
 | Production | `pip install -e .` | API, sync worker, training scripts, test endpoint script |
 | Development | `pip install -e ".[dev]"` | Production + pytest |
-| Scripts | `pip install -e ".[scripts]"` | Production + optuna (required for `tune_categorizer.py`) |
+| Scripts | `pip install -e ".[scripts]"` | Production + anthropic (`label_ads.py`) and optuna (`tune_categorizer.py`) |
 
 ---
 
@@ -629,6 +629,20 @@ Results (100 jobs)
   Avg latency:   138ms
 ─────────────────────────────────────
 ```
+
+---
+
+## Labelled ads for five languages
+
+In progress (`DEV_PLAN.md`, D6–D10): one categoriser each for English, German, French, Spanish and Greek. The training and test ads are in the table `category_labels`, chosen and labelled under `labelling/category-rules.md`. Run on the Jobl server:
+
+| Script | What it does |
+|---|---|
+| `scripts/label_import.py` | Stores earlier test ads, exports test ads for labelling, and stores the labels from Opus and Sonnet |
+| `scripts/label_sample.py test\|train` | Chooses the ads from `jobs`; `--dry-run` only counts |
+| `scripts/label_ads.py test\|train` | Labels ads with Claude Haiku; `--estimate` prints the price, `--batch` halves it. Needs `ANTHROPIC_API_KEY` in `.env` |
+
+All three can be stopped and started again.
 
 ---
 

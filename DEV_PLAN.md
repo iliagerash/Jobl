@@ -273,16 +273,18 @@ Six repos: SnapJobSearch, JobRadars, JobSpire, JobsUA, MyCarriera and Workus.
 
 - `labelling/category-rules.md`: the rules from SalaryIndex, plus short examples for each language.
 - Alembic migration for two new tables:
-  - `category_labels`: the ad's text, language, country, source, category, second choice, who labelled it, rules version, and training or test. The text is stored because ads are deleted from `jobs`.
-  - `job_titles`: one row per job and language, with today's id, category, title, masculine and feminine forms, and vector. French has separate wording for Canada and France where they differ.
+  - `category_labels`: one row per ad with its text, language, country, source, the source's category, training or test, and each model's category, second choice and rules version. The text is stored because ads are deleted from `jobs`.
+  - `job_titles`: one row per job and language, with today's id, category, title, masculine and feminine forms, other names, and vector. French has separate wording for Canada and France where they differ.
 - `scripts/label_sample.py`, `scripts/label_ads.py` (Haiku in batch mode, 20 ads per request) and `scripts/label_import.py` (test labels). Email addresses and phone numbers are removed before anything is sent.
 
 #### D7. Choose the ads (waits for R4)
 
+Runs on the Jobl server: `label_import.py` for the earlier test ads, then `label_sample.py test`, then `label_sample.py train`. About 6 minutes.
+
 | Language | Training | Test |
 | --- | ---: | ---: |
-| English | 35,000, balanced over the main countries | the 500 existing ones |
-| German | 26,000, including every German ad SalaryIndex uses | the 300 existing ones |
+| English | 35,000: 5,000 from each of the six main countries and 5,000 from the others | the 448 existing ones that aren't from Indeed |
+| German | 26,000, including every German ad SalaryIndex uses (16,200 without Indeed and repeats) | the 211 existing ones that aren't from Indeed, and 100 new ones |
 | French | 25,000, half Canada and half France | 300 Canada, 300 France |
 | Spanish | 25,000, balanced over the countries | 600 over the countries |
 | Greek | 25,000 | 300 |
@@ -291,7 +293,8 @@ Six repos: SnapJobSearch, JobRadars, JobSpire, JobsUA, MyCarriera and Workus.
 - One ad per title and employer. No training ad shares its title and employer with a test ad.
 - Each language's test needs at least 200 LinkedIn ads for the comparison with the map. If one has fewer, I add some.
 - The 420 ads from §1.10 join the test ads. Each of those six sources is topped up to 200.
-- Indeed ads are left out of the test, because Indeed is no longer scraped.
+- Indeed ads are left out of training and test, because Indeed is no longer scraped.
+- German, Spanish and Greek source labels are translated with the categories the Parser stored on the ads: Jobl's `category_map` has only a few of them, and the stored ones agree 99% per label. Greek ads mostly have no label, so rare categories are found by known job titles in the ad's title.
 
 #### D8. Test labels and Haiku trial (waits for R3)
 
@@ -385,7 +388,7 @@ Total cost: about $4–8, possibly double. If title matching needs Haiku, that c
 
 ## 7. Built so far
 
-**D1–D4 (release 1), 30 December 2026.** Not committed or deployed yet: R1 is next.
+**D1–D4 (release 1), 30 December 2026.** Released the same day (R1 and R2).
 
 - **Boards:** the six repos no longer import the four fields, and SnapJobSearch's Facebook posts use the new order. Migrations: SnapJobSearch 0028, JobRadars 0037, JobSpire 0036, JobsUA 0030, MyCarriera 0057, Workus 0049. SnapJobSearch needed no new index: the existing one on status and date serves the query.
 - **Parser:** the fields and the unused `/v1/embed` code are gone, the UK is sent as `GB`, migration 0010, new saved contract.
@@ -399,3 +402,16 @@ Total cost: about $4–8, possibly double. If title matching needs Haiku, that c
 - Each board's import code ran in an isolated Workers runtime, before and after its migration, also with an ad that still carries the old fields. The Facebook order is right.
 - The Parser's and Jobl's migrations ran up, down and up again on a throwaway PostgreSQL, Jobl's on the live table structure.
 - All repos' own checks pass.
+
+**D5, 30 December 2026.** All 25 sites, the Parser and Jobl run the new code without the old columns.
+
+- Imports, Facebook posts in the new order and the first LinkedIn run (Canada) worked, without errors in the logs.
+- 20 UK LinkedIn ads sent through the live Parser code all got predicted pay; sent as `uk`, none of 5 did.
+- The migration failed on Workus UK, the Workus board with the most ads, with an internal Cloudflare error (code 7500). Dropping the columns one at a time worked.
+
+**D6, 30 December 2026.** Not committed yet: R4 is next.
+
+- `labelling/category-rules.md` (rules version 1, with examples in four more languages), migration `c1e2f3a4b5d6`, and `scripts/label_sample.py`, `label_ads.py` and `label_import.py` with their shared `labelling_common.py`.
+- Checked on a throwaway PostgreSQL with the live table structure and about 55,000 real ads: the migration up, down and up; import, selection, storing labels, and starting again after a stop.
+- The selection also ran on the live data without storing anything: every language reaches its number of ads.
+- `label_ads.py` ran against a stand-in for Anthropic's API, with refused, cut-off, unreadable and expired answers and an interrupted batch. No real call has been made yet.
