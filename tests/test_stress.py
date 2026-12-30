@@ -2,14 +2,13 @@
 Stress test: simulate production load.
 
 - 1000 random jobs through /v1/process (concurrent)
-- 200 random jobs through /v1/embed as jobs (concurrent)
-- 100 random resumes through /v1/embed as resumes (concurrent)
+- 200 random jobs through /v1/embed (concurrent)
 
-All three run simultaneously.
+Both run simultaneously.
 
 Usage:
     python -u tests/test_stress.py
-    python -u tests/test_stress.py --process-count 500 --embed-jobs 100 --embed-resumes 50
+    python -u tests/test_stress.py --process-count 500 --embed-jobs 100
 """
 
 import argparse
@@ -38,18 +37,6 @@ def load_random_jobs(limit: int) -> list[dict]:
     return [{"title": r[0] or "", "description": r[1] or ""} for r in rows]
 
 
-def load_random_resumes(limit: int) -> list[dict]:
-    from sqlalchemy import text
-    from app.db.session import SessionLocal
-    db = SessionLocal()
-    rows = db.execute(
-        text("SELECT title, description FROM resumes ORDER BY RANDOM() LIMIT :limit"),
-        {"limit": limit},
-    ).fetchall()
-    db.close()
-    return [{"title": r[0] or "", "description": r[1] or ""} for r in rows]
-
-
 def call_process(client: httpx.Client, job: dict) -> dict:
     start = time.time()
     try:
@@ -60,17 +47,16 @@ def call_process(client: httpx.Client, job: dict) -> dict:
             return {
                 "status": "ok", "ms": ms,
                 "has_embedding": data.get("embedding") is not None,
-                "has_skills": len(data.get("skills") or []) > 0,
             }
         return {"status": "error", "ms": ms, "code": resp.status_code}
     except Exception as e:
         return {"status": "error", "ms": (time.time() - start) * 1000, "error": str(e)}
 
 
-def call_embed(client: httpx.Client, text: str, record_type: str) -> dict:
+def call_embed(client: httpx.Client, job: dict) -> dict:
     start = time.time()
     try:
-        resp = client.post(f"{BASE_URL}/embed", json={"text": text, "type": record_type}, timeout=30)
+        resp = client.post(f"{BASE_URL}/embed", json={"title": job["title"], "description": job["description"], "type": "job"}, timeout=30)
         ms = (time.time() - start) * 1000
         if resp.status_code == 200:
             data = resp.json()
@@ -100,16 +86,13 @@ def print_stats(label: str, results: list[dict], total_time: float):
     # Extra stats for /process
     if ok and "has_embedding" in ok[0]:
         with_embedding = sum(1 for r in ok if r.get("has_embedding"))
-        with_skills = sum(1 for r in ok if r.get("has_skills"))
         print(f"    With embedding: {with_embedding}/{len(ok)}")
-        print(f"    With skills:    {with_skills}/{len(ok)}")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Stress test API endpoints")
     parser.add_argument("--process-count", type=int, default=1000)
     parser.add_argument("--embed-jobs", type=int, default=200)
-    parser.add_argument("--embed-resumes", type=int, default=100)
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
@@ -118,18 +101,12 @@ def main():
     jobs = load_random_jobs(total_needed)
     print(f"  {len(jobs)} jobs loaded")
 
-    print(f"Loading {args.embed_resumes} random resumes ...")
-    resumes = load_random_resumes(args.embed_resumes)
-    print(f"  {len(resumes)} resumes loaded")
-
     process_results = []
     embed_job_results = []
-    embed_resume_results = []
 
     print(f"\nStarting stress test ({args.workers} workers):")
     print(f"  /process:       {args.process_count} jobs")
     print(f"  /embed (jobs):   {args.embed_jobs} jobs")
-    print(f"  /embed (resumes): {args.embed_resumes} resumes")
     print()
 
     start_time = time.time()
@@ -145,22 +122,16 @@ def main():
                 tasks.append(("process", i))
             for i in range(args.embed_jobs):
                 tasks.append(("embed_job", i))
-            for i in range(args.embed_resumes):
-                tasks.append(("embed_resume", i))
             random.shuffle(tasks)
 
             for kind, i in tasks:
                 if kind == "process":
                     f = executor.submit(call_process, client, jobs[i])
-                elif kind == "embed_job":
-                    text = f"{jobs[i]['title']} {jobs[i]['description']}"[:2000]
-                    f = executor.submit(call_embed, client, text, "job")
                 else:
-                    text = f"{resumes[i]['title']} {resumes[i]['description']}"[:2000]
-                    f = executor.submit(call_embed, client, text, "resume")
+                    f = executor.submit(call_embed, client, jobs[i])
                 futures[f] = kind
 
-            done_counts = {"process": 0, "embed_job": 0, "embed_resume": 0}
+            done_counts = {"process": 0, "embed_job": 0}
             total_tasks = len(futures)
 
             for future in as_completed(futures):
@@ -170,14 +141,12 @@ def main():
 
                 if kind == "process":
                     process_results.append(result)
-                elif kind == "embed_job":
-                    embed_job_results.append(result)
                 else:
-                    embed_resume_results.append(result)
+                    embed_job_results.append(result)
 
                 done_total = sum(done_counts.values())
                 if done_total % 100 == 0:
-                    print(f"  ... {done_total}/{total_tasks} done (process={done_counts['process']}, embed_jobs={done_counts['embed_job']}, embed_resumes={done_counts['embed_resume']})")
+                    print(f"  ... {done_total}/{total_tasks} done (process={done_counts['process']}, embed_jobs={done_counts['embed_job']})")
 
     total_time = time.time() - start_time
 
@@ -187,7 +156,6 @@ def main():
 
     print_stats("/v1/process", process_results, total_time)
     print_stats("/v1/embed (jobs)", embed_job_results, total_time)
-    print_stats("/v1/embed (resumes)", embed_resume_results, total_time)
 
     # Memory
     print(f"\n  Memory:")

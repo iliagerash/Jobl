@@ -1,0 +1,401 @@
+# Jobl clean-up, five-language categories and job titles: development plan
+
+Two releases:
+
+1. **Retire what isn't needed:** revenue prediction, skills, the copy of resumes and unused endpoints, in Jobl, the Parser and the boards.
+2. **New models for five languages (English, German, French, Spanish and Greek):** a separate categoriser per language, one shared list of job titles (the keywords), a retrained pay prediction, and Jobl switched on for Trabajo, UJob and JobDE.
+
+Release 1 doesn't need the API key or any paid run, so it goes first.
+
+**Two documents, split by who does the work:** this plan holds the reference (§1–§4) and my work (§5, steps D1, D2, …). Your work is in the runbook [ops/stage-categorizer.md](ops/stage-categorizer.md) (steps R1, R2, …). Where one waits for the other, the step says so.
+
+**Stays exactly as it is** (owner, 30 December 2026)
+- Application email, including the early call that decides between the email route and the other boards. An ad without an email then goes to the secondary boards, so that call isn't wasted work.
+- Clean description and expiry date.
+- Vectors for Workus, MyCarriera and empleos.io, and the model that makes them.
+
+**Not in this plan**
+- Portuguese, Danish, Swedish, Ukrainian, Indonesian, Polish, Czech and Romanian. The scripts take a language code, so they can follow later. Swedish, Indonesian, Polish, Czech and Romanian also need adding to language detection first.
+- Changing categories already stored in `jobs`, or the rows of `category_map`.
+- Email extraction for Greek, German and Spanish ads.
+
+**Working rules**
+- The owner commits, pushes, deploys, migrates the live database and sets `.env` values.
+- `keywords`, `job_keywords` and `category_map` are only read, and no rows in `jobs` are changed. The migrations only drop columns from `jobs`. `load_keywords.py --clear` is never run.
+- Long scripts show done/total, elapsed time and ETA, and continue where they stopped.
+- No paid run without the owner's yes to its price.
+- Heavy work on the Jobl server runs under `nice` on at most 12 of its 16 cores.
+
+---
+
+## 1. Facts (measured 29–30 December 2026)
+
+### 1.1 Today's categoriser
+
+- **Model:** TF-IDF and LightGBM, 22 categories. The README's 26 is out of date.
+- **Training data:** 5,473 ads in `job_labelling`: 5,294 English, 179 French. Their ads are no longer in `jobs`, so the text exists only in that table.
+- **Resources:** 1.7 ms per ad on one core, about 13 MB of memory per API process. The API runs 4 processes, and the server has 18 GB available.
+- **Accuracy on 477 English ads** where Claude Opus and Claude Sonnet chose the same category:
+
+| Confidence | Share of ads | Right |
+| --- | ---: | ---: |
+| 0.8 or more | 37% | 92% |
+| 0.5 to 0.8 | 29% | 64% |
+| Below 0.5 | 34% | 30% |
+| All | 100% | 63% |
+
+French has not been tested.
+
+### 1.2 Claude Haiku 5.5 as the labeller
+
+- On the same kind of test it chose the agreed category for 93% of German ads (266 of 287) and 94% of English ads (223 of 237).
+- **Not tested:** French, Spanish and Greek, and labelling through the API with several ads per request. D8 tests both.
+- **Price:** $0.10 per million tokens read and $0.50 per million written; half that in batch mode.
+
+All three models are from the same family and used the same rules, so the scores may be a little flattering.
+
+### 1.3 Ads available
+
+| Language | Ads | Main countries |
+| --- | ---: | --- |
+| English | about 2.6 million | UK, US, Canada, Singapore, Australia, India |
+| Spanish | about 412,000 | Peru, Colombia, Chile, Guatemala, Argentina, Mexico, Spain |
+| German | about 356,000 | Germany; some from Austria and Switzerland |
+| French | about 157,000 | France 77,000, Canada 72,000 |
+| Greek | about 101,000 | Greece (`gr` in Jobl, not `el`) |
+
+### 1.4 How categories reach the boards
+
+- For English and French, `/v1/process` uses the `category_id` it is sent and skips the categoriser. The Parser sends one whenever `category_map` knows the source's label.
+- For other languages it returns no category id, or 22 (Other) when the ad has no source label.
+- The Parser stores the returned id only for destinations with JoblAI switched on. If the id is empty, it keeps the one from `category_map`.
+- For English and French, the category also feeds title matching.
+- Ads without a useful category from the source, saved in the last 3 days:
+
+| Board | Source | Ads | No category | "Other" |
+| --- | --- | ---: | ---: | ---: |
+| jobde.org | XING | 2,828 | all | 0 |
+| ujob.uk | Reed | 317 | all | 0 |
+| mycarriera.gr | Jobfind | 590 | 0 | 550 |
+| mycarriera.gr | Kariera | 265 | 0 | 212 |
+| jobde.org | LinkedIn | 1,792 | 4 | 281 |
+
+### 1.5 Where the revenue, pay and skills fields are used
+
+| Field | Use today |
+| --- | --- |
+| Revenue: `predicted_revenue`, `predicted_rps`, `priority_tier` | **SnapJobSearch chooses its Facebook posts by `predicted_rps`. Without it, posting would stop with no error.** Nothing else reads them |
+| Pay (stays, retrained): `predicted_salary_min`, `_max`, `_period` | Workus shows it as "Est." pay on ads without stated pay: 2,672 of 2,933 recent workus.org ads. The salary filter uses it on SnapJobSearch, JobRadars, JobSpire, JobsUA, MyCarriera and Workus |
+| `skills` on ads | Stored, never read. The skills on candidates' resumes are separate and stay |
+
+All seven columns are in the same six board repos (25 sites), the Parser and Jobl's `jobs`.
+
+### 1.6 Job titles (keywords) today
+
+- 1,391 titles in English, 1,341 in French and 1,321 in Greek, sharing one id per job. No German or Spanish.
+- `/v1/process` matches titles only for English and French, so Greek ads get none although the Greek titles exist.
+- Matching compares the vector of the whole ad with the titles of the ad's category. Its accuracy has never been measured.
+- The boards use the title for search and search suggestions; Workus and MyCarriera also for resume search.
+
+### 1.7 Trabajo, UJob and JobDE today
+
+- None of them gets anything from Jobl. They save about 2,800 ads a day together, against about 10,000 calls a day now.
+- **Trabajo** uses ordinary destinations, so its switch already exists in the Parser.
+- **UJob and JobDE** are filled by their own runs (Reed, CV-Library, XING and LinkedIn), which never look at the switch. That needs Parser code.
+- For LinkedIn ads, the switch also turns on the "is this ad still open?" check. This will be new for Trabajo.
+- Cleaning an English ad replaces the application email with `***email_hidden***`. Only Workus has code that handles this text.
+
+### 1.8 The UK country code
+
+For LinkedIn and job-board ads the Parser sends `uk`, but Jobl's pay model expects `GB`, so 2,282 Workus UK ads in 3 days got no predicted pay.
+
+### 1.9 Pay prediction: today and trial
+
+Test: ads published since 15 November whose title and employer were not in the trial's training data, compared with the pay stated in the ad. Yearly equivalent, middle of the range.
+
+| Country | Within 20%, today | Within 20%, trial | Off by more than half, today | Off by more than half, trial |
+| --- | ---: | ---: | ---: | ---: |
+| US | 29% | 68% | 30% | 4% |
+| Canada | 37% | 77% | 22% | 2% |
+| UK | 52% | 82% | 11% | 2% |
+| Australia | 39% | 80% | 25% | 3% |
+| Singapore | 42% | 64% | 22% | 6% |
+| Germany | no model | 78% | no model | 3% |
+
+Both models are scored on the same ads, except Germany. On all new test ads, including those without a stored prediction, the trial scores 67% in the US and 73% in the UK.
+
+- **What's wrong today:** title, place and category averages mix all five countries (yearly pay in four, monthly in Singapore), a title counts only when it's exactly the same as one in training, and the ad's text isn't used.
+- **The trial:** a linear model per country on words and parts of words in the title, place, category, contract, employer, and the ad's text with all numbers removed. Trained on up to 78,000 ads per country in 1–3 minutes.
+- **Sure or not:** the model can also estimate its own error. On its surest half, 73% (US and Singapore) to 86% (Australia) are within 20%.
+- **Limit of the test:** it only covers ads that state pay. Ads that don't may differ somewhat.
+
+### 1.10 How good the sources' own categories are
+
+70 recent ads from each active source, in English, Spanish, French and German. Opus and Sonnet labelled them without seeing the source's category and agreed on 406 of 420; only those count. The source's category is its label translated through Jobl's copy of `category_map`; Computrabajo has its own. Indeed is left out because it's no longer scraped.
+
+| Source | Right, all ads | Says "Other" | Right when it names a category |
+| --- | ---: | ---: | ---: |
+| Employers' own sites | 60% (41 of 68) | 15 | 74% (39 of 53) |
+| CV-Library | 60% (39 of 65) | 0 | 60% (39 of 65) |
+| Computrabajo | 56% (39 of 70) | 8 | 61% (38 of 62) |
+| MyCareersFuture | 54% (37 of 69) | 7 | 58% (36 of 62) |
+| Workable | 42% (28 of 67) | 29 | 71% (27 of 38) |
+| SmartRecruiters | 36% (24 of 67) | 13 | 44% (24 of 54) |
+| All six | 51% (208 of 406) | 72 | 61% (203 of 334) |
+
+- LinkedIn, from the earlier test: right on 51% of 99 ads.
+- "Other" was right on 5 of 72 ads.
+- **Typical mistakes:** labels too broad for one category ("Engineering" on building jobs, "Customer Service" on restaurant jobs), and company or team names used as labels on Workable.
+- **Today's categoriser** on the 268 English and French ads where the source names a category: 58%, against 60% for the source. On the 95 where it's at least 0.8 confident: 79% against 71%. So today's model isn't good enough to replace the sources everywhere; the new one has to prove it.
+- About 70 ads per source gives a margin of roughly 12 points either way.
+- XING and Reed send no category. Jobfind and Kariera mostly have none or "Other".
+
+The ads and labels are in `~/Work/SalaryIndex/salary/test-ads/`.
+
+### 1.11 How precise the confidence is
+
+Today's categoriser on 740 English and French ads with an agreed category, without Indeed:
+
+| Confidence | Ads | Average confidence | Really right |
+| --- | ---: | ---: | ---: |
+| Below 0.3 | 131 | 21% | 19% |
+| 0.3 to 0.5 | 139 | 40% | 42% |
+| 0.5 to 0.7 | 128 | 60% | 63% |
+| 0.7 to 0.8 | 76 | 76% | 62% |
+| 0.8 to 0.9 | 98 | 85% | 74% |
+| 0.9 to 0.95 | 57 | 93% | 86% |
+| 0.95 or more | 111 | 98% | 95% |
+
+On average the confidence is 5 points off. It's somewhat too sure between 0.7 and 0.95.
+
+Against the source's category, on the 387 of these ads where the source names one:
+
+- **0.5 or more** (249 ads): categoriser right on 75%, source on 64%.
+- **Below 0.5** (138 ads): categoriser right on 30%, source on 49%.
+- Categoriser alone 59%, source alone 58%, categoriser with the source as fallback below 0.5: 66%. That limit was picked on the same ads, so the 66% is slightly flattering.
+
+So today the source helps only where the model is unsure. The new model should be unsure less often.
+
+---
+
+## 2. Decisions
+
+| # | Decision | Why |
+| --- | --- | --- |
+| 1 | One model per language, not per country | Owner, 30 December 2026. Countries share most job words, and rare categories need every example. D10 scores each country separately; a language is split only if one country scores clearly worse |
+| 2 | The category describes the work, not the employer's industry | Same rules as SalaryIndex. They move into this repo in D6 |
+| 3 | Haiku labels the training ads | §1.2 |
+| 4 | Test ads are labelled by Opus and Sonnet, and never used for training | Otherwise the score would only show how well the model copies Haiku |
+| 5 | Training runs on the Jobl server's processor | The dev machine's GeForce 940MX wouldn't help: 1 GB of video memory is very little for this data, and 16 server cores need only minutes |
+| 6 | The categoriser always answers, with its confidence. Below the limit in §3 the answer is "Other" | Replaces the earlier 90% rule for new languages, which was stricter than the sources themselves (36% to 60% right) |
+| 7 | English and French are replaced only if the new model is better | §3 |
+| 8 | Retire revenue prediction and skills in Jobl, the Parser and the six board repos | Owner, 30 December 2026 |
+| 9 | SnapJobSearch's Facebook posts: newest ads with stated pay first, then the newest others | Owner, 30 December 2026 |
+| 10 | LinkedIn ads: the categoriser replaces the LinkedIn map | Owner, 30 December 2026, if it proves better (§3) |
+| 11 | The same rule for every source (owner, 30 December 2026). Source categories are dropped completely if the fallback adds less than 2 points (owner, 30 December 2026) | §1.10 and §1.11. They stay only as a fallback for unsure answers, and only if the test shows they help (§3) |
+| 12 | One job-title list for SalaryIndex and the boards, in all five languages. This is Tasks 4 and 5 of the SalaryIndex brief | Owner, 30 December 2026 |
+| 13 | The list lives in a new table, `job_titles`, and keeps today's ids. `keywords` stays untouched as the way back | Owner, 30 December 2026. Boards store the ids and titles, so old ads and saved searches keep working |
+| 14 | Greek ads get clean text (as now), a category and a title; no email extraction | Owner, 30 December 2026 |
+| 15 | Trabajo, UJob and JobDE get clean text, category and title | Owner, 30 December 2026 |
+| 16 | Delete the copy of resumes: the table (280,000 rows, 2.6 GB), 580 MB of XML files, the hourly import and the training scripts that need it | Owner, 30 December 2026. It trained the live vector model in June. No service reads it, the boards stopped sending resumes on 13 December, and it holds personal data. Only a retraining of the vector model would need such data again |
+| 17 | Delete `/v1/classify`, `/v1/extract`, the document type in `/v1/embed`, the title normaliser, and the Parser's unused `/v1/embed` code | Owner, 30 December 2026. None of it is used |
+| 18 | Keep the pay prediction and retrain it: one model per country for the US, Canada, UK, Australia and Singapore, plus Germany | Owner, 30 December 2026 (§1.9). Boards show an estimate only where the model is sure enough (§3) |
+
+---
+
+## 3. What counts as good enough
+
+Measured on random test ads where both labelling models agree. Rare categories are over-represented in training, never in the test.
+
+- **English and French:** the new model must be right more often than today's on the same ads. No country may be more than 2 points worse.
+- **German, Spanish and Greek:** the categoriser must be right more often than the sources' own categories on the same ads. If it isn't, the language doesn't go live and I report why.
+- **Confidence:** in every language, each confidence band with at least 50 test ads is at most 5 points away from how often it's really right.
+- **Limit for "Other":** the confidence at which half of the answers are right. Below it, the ad goes to "Other".
+- **Source categories:** compare the new categoriser alone with the same model using the source's category as fallback when unsure. If the fallback adds less than 2 points overall, source categories are dropped. If it adds more for some sources, I report which ones and ask.
+- **Job titles:** at least 95% right on 200 random ads per language, the target in the SalaryIndex brief. Ads without a close enough title get none.
+- **Pay prediction:** in each country at least 75% of the estimates shown are within 20% of the real pay, and at most 5% are off by more than half. Less sure estimates aren't returned. If that leaves fewer than 30% of a country's ads with an estimate, I report it and ask.
+- **Haiku as labeller:** at least 90% in each language. If a language falls short, I stop there and ask.
+
+---
+
+## 4. Decisions for later
+
+Nothing here is built without a separate yes.
+
+1. **Jobl for more boards** beyond Trabajo, UJob and JobDE.
+2. **New categories and titles for ads already on the boards.** Free, but category pages would change. Otherwise new ads replace the old ones as they expire.
+
+---
+
+## 5. My work
+
+### Release 1: retire
+
+#### D1. Boards
+
+Six repos: SnapJobSearch, JobRadars, JobSpire, JobsUA, MyCarriera and Workus.
+
+- Stop importing the three revenue fields and `skills`: `ops/lib/parser.mjs`, the importer and its types.
+- **SnapJobSearch:** `/internal/social` chooses by the new order (decision 9), and `ops/social.mjs` stops printing `predicted_rps`.
+- One D1 migration per repo drops the four columns. The `jobs_social` index on SnapJobSearch, JobRadars, JobSpire and JobsUA uses `predicted_rps`, so it goes first; only SnapJobSearch gets a new one.
+- **Deploy first, migrate second:** the old importer writes to these columns. `deploy:all --migrate` does it the wrong way round for this change.
+
+#### D2. Parser
+
+- Stop reading, storing and exporting the four fields. A migration drops the columns.
+- Send `GB` instead of `uk` to Jobl from the LinkedIn and job-board sources (§1.8). LinkedIn's own `uk` address and settings don't change. Workus UK then shows "Est." pay on LinkedIn ads, from today's model until release 2.
+- Remove the unused code for calling `/v1/embed` (decision 17).
+- Update the saved Jobl contract and the tests.
+
+#### D3. Jobl
+
+- Remove the revenue prediction and the skills from `/v1/process`, startup and the sync, with their models, training scripts and the ESCO skill files. Remove the Google Analytics export scripts if nothing else uses them.
+- Migration: drop the four columns from `jobs`, and the `skills` and `skill_labels` tables.
+- `INTELLIGENCE_MODELS_PATH` stays: the pay prediction uses it.
+- Remove `/v1/classify`, `/v1/extract`, the document type in `/v1/embed` and the title normaliser (decision 17).
+- Remove the resume import and the training scripts that need resumes. The migration also drops the `resumes` table (decision 16).
+- README: what the service does now, and 22 categories instead of 26.
+
+#### D4. Check before release 1
+
+- Send 1,000 recent ads through the old and new code. Only the retired fields may differ, plus predicted pay on UK ads.
+- Run each repo's checks, one repo at a time. Test each migration on a local copy, with an import afterwards.
+- Finish the commands in the runbook.
+
+#### D5. After release 1 (waits for R1; R2 waits for this)
+
+- Check that new ads travel from Jobl through the Parser to the boards, that SnapJobSearch still finds ads to post, and the error logs.
+- After R2: check that imports still run on all 25 sites.
+
+### Release 2: categories and job titles
+
+#### D6. Rules, tables and scripts
+
+- `labelling/category-rules.md`: the rules from SalaryIndex, plus short examples for each language.
+- Alembic migration for two new tables:
+  - `category_labels`: the ad's text, language, country, source, category, second choice, who labelled it, rules version, and training or test. The text is stored because ads are deleted from `jobs`.
+  - `job_titles`: one row per job and language, with today's id, category, title, masculine and feminine forms, and vector. French has separate wording for Canada and France where they differ.
+- `scripts/label_sample.py`, `scripts/label_ads.py` (Haiku in batch mode, 20 ads per request) and `scripts/label_import.py` (test labels). Email addresses and phone numbers are removed before anything is sent.
+
+#### D7. Choose the ads (waits for R4)
+
+| Language | Training | Test |
+| --- | ---: | ---: |
+| English | 35,000, balanced over the main countries | the 500 existing ones |
+| German | 26,000, including every German ad SalaryIndex uses | the 300 existing ones |
+| French | 25,000, half Canada and half France | 300 Canada, 300 France |
+| Spanish | 25,000, balanced over the countries | 600 over the countries |
+| Greek | 25,000 | 300 |
+
+- About half of the training ads are random. The rest are picked by source label to fill rare categories: in 477 English test ads, only one was Food Manufacturing and one Consulting.
+- One ad per title and employer. No training ad shares its title and employer with a test ad.
+- Each language's test needs at least 200 LinkedIn ads for the comparison with the map. If one has fewer, I add some.
+- The 420 ads from §1.10 join the test ads. Each of those six sources is topped up to 200.
+- Indeed ads are left out of the test, because Indeed is no longer scraped.
+
+#### D8. Test labels and Haiku trial (waits for R3)
+
+1. Opus and Sonnet label the new test ads (about 2,500: the 1,500 in the table plus the top-ups) separately, inside Claude Code, so without API cost.
+2. Haiku labels all test ads through the API. This costs well under $1 and gives its accuracy per language and the exact price per ad.
+3. Report both. **Stop for the owner's yes to the price** (R5).
+
+#### D9. Label the training ads (waits for R5)
+
+- About 136,000 ads. Estimate: **$3–4 in batch mode or $6–7 at the normal price, possibly double.**
+- Batches usually finish within an hour; the limit is 24 hours.
+- Check the result: number per category and language, and unreadable answers sent again.
+
+#### D10. Train and score the categorisers
+
+- `scripts/train_categorizer.py` gets `--lang`, reads `category_labels` and saves `models/categorizer/<lang>.pkl`.
+- For each language, compare today's method (LightGBM on words) with a linear model on words and parts of words. Parts of words should suit German compounds and Greek and Spanish endings. Keep the better one.
+- Correct the confidence on a slice of ads the model wasn't trained on, so that 0.8 means right 8 times out of 10.
+- Tune on a slice of the training ads, never on the test ads.
+- Score per language, country and category against §3, next to today's model and each source's own category. Test whether French needs separate models for Canada and France.
+- Results go into this plan.
+
+#### D11. Job-title list
+
+1. Start from today's 1,391 jobs and the 222 drafted for SalaryIndex. Add common titles missing from real ads, language by language. Merge duplicates within a category; the same title in several categories is intentional.
+2. Write German and Spanish titles, and check the French and Greek ones. Two models work separately inside Claude Code, without API cost. Where they differ, the wording most used in real ads wins.
+3. Check meanings against the official lists for Canada, Germany and the EU.
+4. **The owner looks through the list** (R6) before anything uses it.
+
+#### D12. Title matching
+
+- Compare on 200 ads per language: today's method, matching on the ad's title only, and both together, with several distance limits. Two models judge the matches.
+- An ad without a category is matched against the whole list, with a stricter limit.
+- If no free method reaches 95%, report it with the price of using Haiku instead.
+
+#### D13. Pay prediction
+
+- `scripts/train_salary.py` replaces the two old scripts. It trains on the cleaned pay in the `salary` schema (stated in the field or the text, never XING's estimates), one model per country.
+- Compare the trial's linear model with LightGBM and with both combined. Train on all ads up to the test date, not the trial's sample. Use the new categories if they help.
+- Each model also estimates its own error. That sets the limit in §3 and the width of the range shown.
+- Test as in §1.9, on ads newer than the training data. Look by hand at the 50 worst misses per country.
+- Germany's estimates are returned by the API, but showing them on JobDE is a separate decision.
+
+#### D14. API
+
+- Load the new pay models from `SALARY_MODELS_DIR`; without that setting, today's models keep working. Results come in the same fields, so the boards need no change.
+
+- Load one categoriser per language from `CATEGORIZER_MODEL_DIR`, and use `job_titles` when `JOB_TITLES=true`. Without these settings, categories and titles work exactly as today. That is also the way back.
+- `/v1/process` has a mode in which the categoriser always decides. The source's category is accepted as a fallback only if D10 shows it's needed. Callers that send `category_id` as today get today's behaviour.
+- All five languages get a category (above their confidence limit) and a title. Application email and expiry stay English and French only.
+- `/v1/embed` uses the same title list, so employer jobs and resumes match the imported ads.
+- Tests for each language, a missing model file, low confidence and both ways of sending a category.
+
+#### D15. Parser
+
+- For boards with Jobl on: take Jobl's category instead of the source's. Boards without Jobl keep using `category_map`.
+- Add a Jobl switch for UJob's and JobDE's own runs. Trabajo needs only its existing switch (R8).
+- If Jobl doesn't answer after 3 tries, the ad is saved with the map's category, as now. This is only a safety net: from 30 November to 29 December, none of the 158,527 ads on boards that really use Jobl was saved without it.
+- telecommut.com's own run ignores the switch too: it's on for Canada, but none of its 1,280 ads in that time went through Jobl. The new switch must leave Telecommut as it is.
+
+#### D16. Trabajo, UJob and JobDE
+
+- Import and store the job title's id, name and distance: one D1 migration per repo.
+- Use the title in search and search suggestions, as the six other repos do. The search index has to be rebuilt with an extra column, so a script refills it from the ads already on the site.
+- Turn `***email_hidden***` into readable text, and do the same on the other boards that receive cleaned English ads and don't handle it yet.
+
+#### D17. Check before release 2
+
+- Send 1,000 recent ads through the old and new code. List what changes per language and board. **This is the last stop before live boards are affected.**
+- Measure memory and speed. Expected for the categorisers: 20–50 MB per model and process, so up to about 1 GB in total. The pay models' memory hasn't been measured; 18 GB is free. Also about 2,800 more ads a day.
+- Run the checks of the Parser and the changed board repos, one at a time. Finish the runbook.
+
+#### D18. After release 2 (waits for R8)
+
+- Check live answers for each language, the error logs and memory, and new ads on Trabajo, UJob, JobDE and MyCarriera.
+- Categorise and match all SalaryIndex ads in the `salary` schema, and report how many still need Haiku. SalaryIndex continues with Task 6.
+
+---
+
+## 6. Time and cost
+
+| Part | Time |
+| --- | --- |
+| D1–D4 (release 1) | about 2–3 hours, across eight repos |
+| D6–D8 | about 1–2 hours |
+| D9 | about 1 hour, 24 at most (Anthropic's queue) |
+| D10–D13 | about 3–4 hours, plus the owner's look at the titles |
+| D14–D17 | about 2–3 hours |
+
+Total cost: about $4–8, possibly double. If title matching needs Haiku, that comes on top, and I ask first.
+
+## 7. Built so far
+
+**D1–D4 (release 1), 30 December 2026.** Not committed or deployed yet: R1 is next.
+
+- **Boards:** the six repos no longer import the four fields, and SnapJobSearch's Facebook posts use the new order. Migrations: SnapJobSearch 0028, JobRadars 0037, JobSpire 0036, JobsUA 0030, MyCarriera 0057, Workus 0049. SnapJobSearch needed no new index: the existing one on status and date serves the query.
+- **Parser:** the fields and the unused `/v1/embed` code are gone, the UK is sent as `GB`, migration 0010, new saved contract.
+- **Jobl:** revenue, skills, `/v1/classify`, `/v1/extract`, the document type, the title normaliser and the resume import are gone. Migration `b7d8e9f0a1c2`.
+- **Also removed in Jobl:** all scripts that trained the vector model, the reranker and the extractor, because they need the resumes, and two one-off scripts that filled the retired columns from the Parser's old MariaDB. They stay in git history (last commit with them: `0d0a3e0`). `export_onnx.py` stays, for the vector model only.
+
+**Checks**
+
+- 1,000 recent ads through the old and new Jobl code: the only differences are the retired fields and predicted pay on 203 UK ads that had none before (all UK ads without stated pay). The vector model was replaced by a stand-in for this run, with the texts sent to it compared: all 1,200 the same. 40 of the ads also went through the real model: same vectors.
+- Without the skills step, everything except the vector took about 77 seconds for the 1,000 ads instead of more than 275.
+- Each board's import code ran in an isolated Workers runtime, before and after its migration, also with an ad that still carries the old fields. The Facebook order is right.
+- The Parser's and Jobl's migrations ran up, down and up again on a throwaway PostgreSQL, Jobl's on the live table structure.
+- All repos' own checks pass.

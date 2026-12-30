@@ -323,9 +323,6 @@ class SyncWorker:
                     "predicted_salary_period": str(row["predicted_salary_period"]).strip() or None
                     if row.get("predicted_salary_period")
                     else None,
-                    "predicted_revenue": _float(row.get("predicted_revenue")),
-                    "predicted_rps": _float(row.get("predicted_rps")),
-                    "priority_tier": str(row["priority_tier"]).strip() or None if row.get("priority_tier") else None,
                     "keyword_id": int(row["keyword_id"]) if row.get("keyword_id") else None,
                     "keyword_title": str(row["keyword_title"]).strip() or None if row.get("keyword_title") else None,
                     "keyword_distance": _float(row.get("keyword_distance")),
@@ -354,7 +351,6 @@ class SyncWorker:
                 published_at, expires_at, is_remote, is_active,
                 category, category_id, destination, destination_job_id,
                 predicted_salary_min, predicted_salary_max, predicted_salary_period,
-                predicted_revenue, predicted_rps, priority_tier,
                 keyword_id, keyword_title, keyword_distance
             ) VALUES (
                 :source_db, :source_job_id, :site_id, :external_id,
@@ -366,7 +362,6 @@ class SyncWorker:
                 :published_at, :expires_at, :is_remote, :is_active,
                 :category, :category_id, :destination, :destination_job_id,
                 :predicted_salary_min, :predicted_salary_max, :predicted_salary_period,
-                :predicted_revenue, :predicted_rps, :priority_tier,
                 :keyword_id, :keyword_title, :keyword_distance
             )
             ON CONFLICT ON CONSTRAINT uq_jobs_source_external
@@ -404,14 +399,10 @@ class SyncWorker:
                 predicted_salary_min = COALESCE(EXCLUDED.predicted_salary_min, jobs.predicted_salary_min),
                 predicted_salary_max = COALESCE(EXCLUDED.predicted_salary_max, jobs.predicted_salary_max),
                 predicted_salary_period = COALESCE(EXCLUDED.predicted_salary_period, jobs.predicted_salary_period),
-                predicted_revenue = COALESCE(EXCLUDED.predicted_revenue, jobs.predicted_revenue),
-                predicted_rps = COALESCE(EXCLUDED.predicted_rps, jobs.predicted_rps),
-                priority_tier = COALESCE(EXCLUDED.priority_tier, jobs.priority_tier),
                 keyword_id = COALESCE(EXCLUDED.keyword_id, jobs.keyword_id),
                 keyword_title = COALESCE(EXCLUDED.keyword_title, jobs.keyword_title),
                 keyword_distance = COALESCE(EXCLUDED.keyword_distance, jobs.keyword_distance),
-                embedding = COALESCE(jobs.embedding, EXCLUDED.embedding),
-                skills = COALESCE(jobs.skills, EXCLUDED.skills)
+                embedding = COALESCE(jobs.embedding, EXCLUDED.embedding)
             """
         )
         with target_engine.begin() as conn:

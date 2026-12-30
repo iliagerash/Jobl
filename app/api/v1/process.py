@@ -199,12 +199,6 @@ class SalaryPrediction(BaseModel):
     salary_period: str
 
 
-class ProfitabilityPrediction(BaseModel):
-    predicted_revenue: float
-    predicted_rps: float
-    priority_tier: str
-
-
 class ProcessResponse(BaseModel):
     title_normalized: str
     description_clean: str
@@ -212,10 +206,8 @@ class ProcessResponse(BaseModel):
     expiry_date: str | None
     category: CategoryOut | None
     embedding: list[float] | None = None
-    skills: list[str] | None = None
     keyword: KeywordOut | None = None
     salary_prediction: SalaryPrediction | None = None
-    profitability: ProfitabilityPrediction | None = None
 
 
 @router.post("/process", response_model=ProcessResponse)
@@ -225,7 +217,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
 
     if not body.full:
         # Light mode: description cleaning, email and expiry extraction only.
-        # Title normalization, language detection and categorization are skipped.
+        # Language detection and categorization are skipped.
         plain_text = BeautifulSoup(clean_result.html, "lxml").get_text(separator=" ")
         raw_expiry = extract_expiry_raw(body.description)
         application_email = _extract_application_email(plain_text)
@@ -256,7 +248,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
         else:
             category = CategoryOut(id=22, title="Other")
 
-        # Embedding + skills for all languages
+        # Embedding for all languages
         plain_text = BeautifulSoup(clean_result.html, "lxml").get_text(separator=" ")
         embedding: list[float] | None = None
         biencoder = getattr(request.app.state, "biencoder", None)
@@ -267,14 +259,6 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
             except Exception:
                 logger.exception("biencoder.encode failed")
 
-        skills: list[str] | None = None
-        skill_extractor = getattr(request.app.state, "skill_extractor", None)
-        if skill_extractor and skill_extractor.is_ready():
-            try:
-                skills = skill_extractor.extract_skills(f"{body.title} {plain_text}", language=lang)
-            except Exception:
-                logger.exception("skill_extractor failed")
-
         return ProcessResponse(
             title_normalized=body.title,
             description_clean=clean_result.html,
@@ -282,17 +266,13 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
             expiry_date=None,
             category=category,
             embedding=embedding,
-            skills=skills,
         )
 
-    # 3. Title — pass through original (normalizer removed)
-    title_normalized = body.title
-
-    # 4. Expiry date — use raw extraction so past dates are still returned
+    # 3. Expiry date — use raw extraction so past dates are still returned
     raw_expiry = extract_expiry_raw(body.description)
     expiry_date: str | None = raw_expiry.isoformat() if raw_expiry else None
 
-    # 5. Extract application email and mask it in HTML.
+    # 4. Extract application email and mask it in HTML.
     # Primary: iterate all hl-email spans and return the first that passes
     # exclusion checks (local-part filter + parent paragraph context).
     # This handles multiple hl-email tags where the first may be an
@@ -324,7 +304,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
     if application_email:
         description_clean = description_clean.replace(application_email, "***email_hidden***")
 
-    # 6. Categorize (skip if category_id provided)
+    # 5. Categorize (skip if category_id provided)
     category: CategoryOut | None = None
     if body.category_id:
         category = CategoryOut(id=body.category_id, title="", confidence=None)
@@ -338,7 +318,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
             except Exception:
                 logger.exception("categorizer.predict failed")
 
-    # 7. Embedding (skip if provided in request)
+    # 6. Embedding (skip if provided in request)
     embedding: list[float] | None = body.embedding
     if not embedding:
         biencoder = getattr(request.app.state, "biencoder", None)
@@ -349,16 +329,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
             except Exception:
                 logger.exception("biencoder.encode failed")
 
-    # 8. Skills (ESCO taxonomy)
-    skills: list[str] | None = None
-    skill_extractor = getattr(request.app.state, "skill_extractor", None)
-    if skill_extractor and skill_extractor.is_ready():
-        try:
-            skills = skill_extractor.extract_skills(f"{body.title} {plain_text}", language=lang)
-        except Exception:
-            logger.exception("skill_extractor.extract_skills failed")
-
-    # 9. Keyword matching (nearest keyword by vector similarity)
+    # 7. Keyword matching (nearest keyword by vector similarity)
     keyword: KeywordOut | None = None
     cat_id = category.id if category else None
     if embedding and cat_id and lang:
@@ -382,7 +353,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
         except Exception:
             logger.exception("keyword matching failed")
 
-    # 10. Salary prediction (only if salary not already stated)
+    # 8. Salary prediction (only if salary not already stated)
     salary_prediction: SalaryPrediction | None = None
     has_salary = body.salary_min and body.salary_min > 0
     salary_predictor = getattr(request.app.state, "salary_predictor", None)
@@ -400,35 +371,13 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
         except Exception:
             logger.exception("salary_predictor.predict failed")
 
-    # 10. Profitability prediction
-    profitability: ProfitabilityPrediction | None = None
-    profitability_predictor = getattr(request.app.state, "profitability_predictor", None)
-    if profitability_predictor and profitability_predictor.is_ready():
-        try:
-            cat_id = category.id if category else None
-            result = profitability_predictor.predict(
-                title=body.title, company_name=body.company_name,
-                country_code=body.country_code or "XX",
-                city_title=body.city_title, region_title=body.region_title,
-                category_id=cat_id, destination=body.destination,
-                is_remote=body.is_remote, contract=body.contract,
-                salary_min=body.salary_min, salary_max=body.salary_max,
-                salary_period=body.salary_period, description=plain_text,
-            )
-            if result:
-                profitability = ProfitabilityPrediction(**result)
-        except Exception:
-            logger.exception("profitability_predictor.predict failed")
-
     return ProcessResponse(
-        title_normalized=title_normalized,
+        title_normalized=body.title,
         description_clean=description_clean,
         application_email=application_email,
         expiry_date=expiry_date,
         category=category,
         embedding=embedding,
-        skills=skills,
         keyword=keyword,
         salary_prediction=salary_prediction,
-        profitability=profitability,
     )

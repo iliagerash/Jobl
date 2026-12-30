@@ -11,12 +11,9 @@ logger = logging.getLogger("jobl.api")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.normalizer = None
     app.state.categorizer = None
     app.state.biencoder = None
-    app.state.skill_extractor = None
     app.state.salary_predictor = None
-    app.state.profitability_predictor = None
 
     # Categorizer (LightGBM)
     if settings.categorizer_model_path:
@@ -34,27 +31,13 @@ async def lifespan(app: FastAPI):
         except Exception:
             logger.exception("biencoder failed to load")
 
-    # Intelligence models (salary + profitability)
+    # Pay prediction
     if settings.intelligence_models_path:
         try:
             from app.services.salary_predictor import SalaryPredictor
             app.state.salary_predictor = SalaryPredictor(settings.intelligence_models_path)
         except Exception:
             logger.exception("salary predictor failed to load")
-
-        try:
-            from app.services.profitability_predictor import ProfitabilityPredictor
-            app.state.profitability_predictor = ProfitabilityPredictor(settings.intelligence_models_path)
-        except Exception:
-            logger.exception("profitability predictor failed to load")
-
-    # Skill extractor (taxonomy from Postgres)
-    try:
-        from app.services.skill_extractor import SkillExtractor
-        from app.db.session import SessionLocal
-        app.state.skill_extractor = SkillExtractor(SessionLocal)
-    except Exception:
-        logger.exception("skill extractor failed to load")
 
     yield
 

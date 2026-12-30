@@ -31,15 +31,9 @@ dev = [
 scripts = [
   "optuna>=3.6.0",
 ]
-# ML pipeline (ml/scripts/) — offline data prep + training, not needed to serve
-# the API. Grows through the implementation plan's phases (sentence-transformers,
-# peft, trl, vllm, onnxruntime, llama-cpp-python land here as each phase needs them).
+# ml/scripts/: the job-title list (openai) and the vector model's ONNX export; not needed to serve the API.
 ml = [
-  "datasketch>=1.6.5",
-  "spacy>=3.7.0",
-  "fasttext-wheel>=0.9.2",
   "openai>=1.30.0",
-  "huggingface-hub>=0.23.0",
   "sentence-transformers>=3.0.0",
 ]
 
@@ -50,7 +44,6 @@ build-backend = "setuptools.build_meta"
 [project.scripts]
 jobl-sync = "sync.main:run"
 jobl-sync-language-backfill = "sync.language_backfill:run"
-jobl-sync-resumes = "sync.resume_xml_import:run"
 
 [tool.setuptools]
 package-dir = {"" = "."}
