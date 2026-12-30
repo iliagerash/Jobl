@@ -1,4 +1,4 @@
-# api.jobl.ai
+# Jobl
 
 FastAPI service for job postings. It cleans HTML descriptions, finds expiry dates and application emails, picks one of 22 categories, makes the vector for semantic search, matches a normalized job title (the "keyword") and predicts pay where none is stated.
 
@@ -76,7 +76,7 @@ The bi-encoder, the categorizer and the pay models are **optional**. Without one
 ## Project Structure
 
 ```
-api.jobl.ai/
+Jobl/
 ├── app/
 │   ├── main.py                  # FastAPI app, lifespan (model loading)
 │   ├── core/config.py           # Settings (pydantic-settings, .env)
@@ -98,7 +98,7 @@ api.jobl.ai/
 ├── ml/scripts/                  # pay model training, keyword taxonomy, ONNX export
 ├── sql/                         # seeds: categories (22), countries, source_countries, category_map.csv
 ├── ops/                         # the owner's runbooks
-├── deploy/                      # systemd unit, nginx site
+├── deploy/                      # systemd unit
 └── pyproject.toml
 ```
 
@@ -388,7 +388,7 @@ sudo -u postgres psql -d jobl -c "CREATE EXTENSION IF NOT EXISTS vector"
 ```
 
 ```bash
-cd api.jobl.ai
+cd Jobl
 python3 -m venv .venv
 source .venv/bin/activate
 
@@ -796,9 +796,9 @@ run goes on with the known markets.
 ### 1. Install application
 
 ```bash
-sudo mkdir -p /home/webadmin/Jobl/api.jobl.ai
-# Copy repo to /home/webadmin/Jobl/api.jobl.ai
-cd /home/webadmin/Jobl/api.jobl.ai
+cd /home/webadmin
+git clone git@github.com:iliagerash/Jobl.git
+cd Jobl
 python3 -m venv .venv
 .venv/bin/pip install -e .
 cp .env.example .env
@@ -825,27 +825,15 @@ sudo systemctl start jobl-api
 sudo systemctl status jobl-api
 ```
 
-The service runs as `webadmin` on `0.0.0.0:8001` with 4 Uvicorn workers (see `deploy/jobl-api.service`). It is enabled at boot and restarted automatically on failure (`Restart=on-failure`, 5s delay). nginx proxies `api.jobl.ai` to `127.0.0.1:8001`.
+The service runs as `webadmin` on `0.0.0.0:8001` with 4 Uvicorn workers (see `deploy/jobl-api.service`). It is enabled at boot and restarted automatically on failure (`Restart=on-failure`, 5s delay). The Parser and the job boards call it by IP address and port; there is no domain name.
 
-### 4. Configure nginx + TLS
-
-```bash
-sudo cp deploy/nginx/api.jobl.ai /etc/nginx/sites-available/api.jobl.ai
-sudo ln -s /etc/nginx/sites-available/api.jobl.ai /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-
-# Obtain Let's Encrypt certificate
-sudo certbot --nginx -d api.jobl.ai
-sudo systemctl reload nginx
-```
-
-### 5. Sync workers (cron or systemd timer)
+### 4. Sync worker (cron or systemd timer)
 
 ```bash
 mkdir -p /home/webadmin/Jobl/logs
 
 # Example cron: run every 12 hours (00:00 and 12:00)
-10 */12 * * * cd /home/webadmin/Jobl/api.jobl.ai && .venv/bin/jobl-sync >> /home/webadmin/Jobl/logs/jobl-sync.log 2>&1
+10 */12 * * * cd /home/webadmin/Jobl && .venv/bin/jobl-sync >> /home/webadmin/Jobl/logs/jobl-sync.log 2>&1
 
 ```
 
@@ -854,7 +842,7 @@ mkdir -p /home/webadmin/Jobl/logs
 Production (`46.224.133.10`) runs the API only via the `jobl-api` systemd service: no pm2, supervisor or screen. The app directory is a git checkout of this repo.
 
 ```bash
-cd /home/webadmin/Jobl/api.jobl.ai
+cd /home/webadmin/Jobl
 git pull
 .venv/bin/pip install -e ".[ml]"      # only if dependencies changed
 .venv/bin/alembic upgrade head        # only if there are new migrations

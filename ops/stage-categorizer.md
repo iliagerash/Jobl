@@ -4,6 +4,8 @@ The plan and my steps are in [DEV_PLAN.md](../DEV_PLAN.md). Steps marked draft g
 
 # Release 1: retire revenue prediction, skills and unused parts
 
+Done on 30 December 2026. The paths below are the ones from before R4.
+
 ## R1. Release
 
 In this order. Nothing is deleted from a database yet.
@@ -85,7 +87,7 @@ This deletes the stored revenue predictions, the skills and the copy of resumes 
 You can do this at any time before D8.
 
 1. Create a key in the Claude Console and set a monthly spend limit of $20 there.
-2. On the Jobl server, add it to `~/Jobl/api.jobl.ai/.env`:
+2. On the Jobl server, add it to `~/Jobl/.env`:
 
    ```
    ANTHROPIC_API_KEY=
@@ -93,19 +95,91 @@ You can do this at any time before D8.
 
 Please don't paste the key into the chat. The API service doesn't use it; only the labelling script does.
 
-## R4. New tables
+## R4. Move the repo up to ~/Jobl, and add the new tables
 
-Commit and push, then on the Jobl server:
+Not around 00:10 or 12:10 UTC, when the sync runs. Jobl is away only for the few seconds of the restart in step 5. Until then it keeps running from the old folder.
+
+1. **GitHub:** in the settings of `iliagerash/api.jobl.ai`, rename the repo to `Jobl`. On the laptop:
+
+   ```
+   cd ~/Work/Jobl
+   git remote set-url origin git@github.com:iliagerash/Jobl.git
+   ```
+
+   Then commit and push.
+
+2. **New Python environment:** on the Jobl server. It gets exactly the package versions of the old one, because another scikit-learn could change what the models answer. This takes about 2 minutes and changes nothing that is running.
+
+   ```
+   cd ~/Jobl
+   api.jobl.ai/.venv/bin/pip freeze --exclude-editable > /tmp/jobl-packages.txt
+   python3 -m venv .venv
+   .venv/bin/pip install -r /tmp/jobl-packages.txt
+   ```
+
+3. **Move the repo:** everything except the old environment, which the running service still uses.
+
+   ```
+   cd ~/Jobl
+   git -C api.jobl.ai remote set-url origin git@github.com:iliagerash/Jobl.git
+   git -C api.jobl.ai pull
+   rmdir data
+   find api.jobl.ai -mindepth 1 -maxdepth 1 ! -name .venv -exec mv -t . {} +
+   .venv/bin/pip install -e '.[scripts]'
+   ```
+
+   `rmdir` only removes the folder if it's empty. If it complains, stop and tell me.
+
+4. **Paths:** in `~/Jobl/.env`, set
+
+   ```
+   INTELLIGENCE_MODELS_PATH=models
+   ```
+
+   and change the sync's line in the crontab:
+
+   ```
+   crontab -l | sed 's#/home/webadmin/Jobl/api.jobl.ai#/home/webadmin/Jobl#' | crontab -
+   crontab -l | grep jobl-sync
+   ```
+
+   The line should now start its command with `cd /home/webadmin/Jobl &&`. The log file stays where it is.
+
+5. **Switch over, and add the tables:**
+
+   ```
+   sudo cp ~/Jobl/deploy/jobl-api.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl restart jobl-api
+   cd ~/Jobl && .venv/bin/alembic upgrade head
+   ```
+
+   The migration adds two empty tables and changes no existing one.
+
+6. **Check:** the service loads its models for up to a minute, then this answers `{"status":"ok"}`:
+
+   ```
+   curl -s localhost:8001/v1/health
+   ```
+
+   Then tell me. I check that it answers from the new folder and that the sync can start, and choose the ads (D7).
+
+7. **Clean up, after my check:** the old folder then holds only the old environment.
+
+   ```
+   ls -A ~/Jobl/api.jobl.ai
+   rm -r ~/Jobl/api.jobl.ai
+   ```
+
+**Way back, before step 7:** move everything back and restore the service file:
 
 ```
-cd ~/Jobl/api.jobl.ai && git pull
-.venv/bin/pip install -e '.[scripts]'
-.venv/bin/alembic upgrade head
+cd ~/Jobl
+find . -mindepth 1 -maxdepth 1 ! -name .venv ! -name api.jobl.ai ! -name logs -exec mv -t api.jobl.ai {} +
+sudo sed -i 's#/home/webadmin/Jobl#/home/webadmin/Jobl/api.jobl.ai#' /etc/systemd/system/jobl-api.service
+sudo systemctl daemon-reload && sudo systemctl restart jobl-api
+crontab -l | sed 's#cd /home/webadmin/Jobl &&#cd /home/webadmin/Jobl/api.jobl.ai \&\&#' | crontab -
 ```
-
-This adds two empty tables and the `anthropic` package. The API doesn't use either yet, so it needs no restart, and no existing table changes.
-
-Then tell me, and I choose the ads (D7).
 
 ## R5. Approve the labelling price (waits for D8)
 

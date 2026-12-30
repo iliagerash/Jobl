@@ -409,7 +409,7 @@ Total cost: about $4–8, possibly double. If title matching needs Haiku, that c
 - 20 UK LinkedIn ads sent through the live Parser code all got predicted pay; sent as `uk`, none of 5 did.
 - The migration failed on Workus UK, the Workus board with the most ads, with an internal Cloudflare error (code 7500). Dropping the columns one at a time worked.
 
-**D6, 30 December 2026.** Not committed yet: R4 is next.
+**D6, 30 December 2026.** Committed; R4 is next, which also moves the repo from `~/Jobl/api.jobl.ai` to `~/Jobl` and renames it to `Jobl`. `EXPORT_DESTINATION=jobl.ai` stays: it is the name under which the sync remembers how far it has read.
 
 - `labelling/category-rules.md` (rules version 1, with examples in four more languages), migration `c1e2f3a4b5d6`, and `scripts/label_sample.py`, `label_ads.py` and `label_import.py` with their shared `labelling_common.py`.
 - Checked on a throwaway PostgreSQL with the live table structure and about 55,000 real ads: the migration up, down and up; import, selection, storing labels, and starting again after a stop.

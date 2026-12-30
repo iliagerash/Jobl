@@ -5,9 +5,9 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=webadmin
-WorkingDirectory=/home/webadmin/Jobl/api.jobl.ai
-EnvironmentFile=/home/webadmin/Jobl/api.jobl.ai/.env
-ExecStart=/home/webadmin/Jobl/api.jobl.ai/.venv/bin/uvicorn app.main:app \
+WorkingDirectory=/home/webadmin/Jobl
+EnvironmentFile=/home/webadmin/Jobl/.env
+ExecStart=/home/webadmin/Jobl/.venv/bin/uvicorn app.main:app \
     --host 0.0.0.0 \
     --port 8001 \
     --workers 4

@@ -27,6 +27,10 @@ data/
 # Logs
 *.log
 
+# Copies of the server's settings and table structure
+/host/
+/schema/
+
 # macOS
 .DS_Store
 
