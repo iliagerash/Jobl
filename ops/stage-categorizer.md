@@ -86,7 +86,7 @@ This deletes the stored revenue predictions, the skills and the copy of resumes 
 
 You can do this at any time before D8.
 
-1. Create a key in the Claude Console and set a monthly spend limit of $20 there.
+1. Create a key in the Claude Console and set a monthly spend limit of $20 for its organization or workspace; a single key can't have one. Max includes $100 of API credit a month once the organization is linked in Claude.ai under Settings > Billing.
 2. On the Jobl server, add it to `~/Jobl/.env`:
 
    ```
@@ -183,7 +183,15 @@ crontab -l | sed 's#cd /home/webadmin/Jobl &&#cd /home/webadmin/Jobl/api.jobl.ai
 
 ## R5. Approve the labelling price (waits for D8)
 
-I report the exact price from the trial. The full run starts only after your yes.
+The trial's price for the 135,803 training ads: about $6.80 in batch mode. The full run starts only after your yes.
+
+Commit and push, then on the Jobl server (no restart needed, only the labelling script changed):
+
+```
+cd ~/Jobl && git pull
+```
+
+Then I start the run and check the result (D9).
 
 ## R6. Look through the job titles (waits for D11)
 
@@ -193,7 +201,7 @@ I give you the list as a file, with new, merged and dropped titles marked.
 
 Read the list of changes from D17, then release in this order:
 
-1. **Jobl:** commit, push, `git pull` on the Jobl server, add these to `.env`, then `sudo systemctl restart jobl-api`:
+1. **Jobl:** commit, push, `git pull` on the Jobl server, install the pinned scikit-learn (command added in D17), add these to `.env`, then `sudo systemctl restart jobl-api`:
 
    ```
    CATEGORIZER_MODEL_DIR=models/categorizer
@@ -204,7 +212,7 @@ Read the list of changes from D17, then release in this order:
 2. **Trabajo, UJob and JobDE:** commit, then `pnpm deploy:all --migrate`, then refill the search index (command added in D17). Deploy any other board repo that D16 changed.
 3. **Parser:** commit, push, then as in R1.
 
-**Way back:** remove the three lines from `.env` and restart Jobl.
+**Way back:** remove the three lines from `.env` and restart Jobl. If D10 finds that today's models answer differently on the new scikit-learn, D17 adds the command that puts the old version back.
 
 ## R8. Switch Jobl on for the three boards (draft, waits for R7)
 

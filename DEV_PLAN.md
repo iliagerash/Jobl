@@ -302,14 +302,31 @@ Runs on the Jobl server: `label_import.py` for the earlier test ads, then `label
 2. Haiku labels all test ads through the API. This costs well under $1 and gives its accuracy per language and the exact price per ad.
 3. Report both. **Stop for the owner's yes to the price** (R5).
 
+**Result, 30 December 2026:** all 3,433 test ads have a label from Opus and Sonnet; they agree on 95%. Haiku only passes with thinking on. Scores are against the ads where Opus and Sonnet agree, 20 ads per request unless stated; an ad without an answer counts as wrong.
+
+| Haiku setting (the same 500 ads, 100 per language) | Right | Training ads in batch mode |
+| --- | ---: | ---: |
+| No thinking, 20 ads per request | 69% | $4.69 |
+| No thinking, 5 ads | 73% | $7.07 |
+| No thinking, 1 ad | 87% | $19.70 |
+| No thinking, the job named before the category | 80% | $5.24 |
+| Low effort | 85% | $5.72 |
+| **Medium effort (chosen)** | **94%** | **$6.65** |
+| Medium effort, 5 ads | 93% | $10.30 |
+
+Checked on 1,000 other ads (200 per language), medium effort was right on 92%: English 90%, German 92%, French 92%, Spanish 93%, Greek 93%. English is exactly at the limit of §3. With 200 ads per language, each figure can be off by about 4 points. The trial cost $0.77.
+
 #### D9. Label the training ads (waits for R5)
 
-- About 136,000 ads. Estimate: **$3–4 in batch mode or $6–7 at the normal price, possibly double.**
+- 135,803 ads, with thinking at medium effort (D8). Price from the trial: **about $6.80 in batch mode**; the script starts only if its estimate is under $10.
 - Batches usually finish within an hour; the limit is 24 hours.
 - Check the result: number per category and language, and unreadable answers sent again.
 
 #### D10. Train and score the categorisers
 
+- First, upgrade scikit-learn (1.9.0 on the server; 1.10.0 is the newest on 30 December 2026) and pin the exact version in `pyproject.toml`, which now accepts anything from 1.5.0. The models are saved scikit-learn objects, so they must run on the version that trained them. Only after R4, because R4 installs from `pyproject.toml`.
+  - Install it in a second environment on the server, `~/Jobl/.venv-new`, with every other package as in the live one. D10 and D13 train there; the live service keeps its environment until R7.
+  - Run today's models in both environments on the same 1,000 ads. If any answer differs, the way back in R7 needs the old environment too.
 - `scripts/train_categorizer.py` gets `--lang`, reads `category_labels` and saves `models/categorizer/<lang>.pkl`.
 - For each language, compare today's method (LightGBM on words) with a linear model on words and parts of words. Parts of words should suit German compounds and Greek and Spanish endings. Keep the better one.
 - Correct the confidence on a slice of ads the model wasn't trained on, so that 0.8 means right 8 times out of 10.
@@ -384,7 +401,7 @@ Runs on the Jobl server: `label_import.py` for the earlier test ads, then `label
 | D10–D13 | about 3–4 hours, plus the owner's look at the titles |
 | D14–D17 | about 2–3 hours |
 
-Total cost: about $4–8, possibly double. If title matching needs Haiku, that comes on top, and I ask first.
+Total cost: about $8: $0.77 for the trial and about $6.80 for the training ads. If title matching needs Haiku, that comes on top, and I ask first.
 
 ## 7. Built so far
 

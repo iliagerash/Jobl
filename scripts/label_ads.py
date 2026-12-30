@@ -2,7 +2,7 @@
 
     .venv/bin/python scripts/label_ads.py test                       the trial: a few hundred requests, one after the other
     .venv/bin/python scripts/label_ads.py train --estimate           tokens and price, labels nothing
-    .venv/bin/python scripts/label_ads.py train --batch --max-usd 8  the full run at half price; usually within an hour
+    .venv/bin/python scripts/label_ads.py train --batch --max-usd 10 the full run at half price; usually within an hour
 
 Needs ANTHROPIC_API_KEY in .env. Only ads without a Haiku label under the current rules are sent, so it can be stopped
 and started again: a batch that is still running is picked up first. Email addresses and phone numbers were removed when
@@ -24,7 +24,8 @@ MODEL = "claude-haiku-5-5"
 PRICE_IN, PRICE_OUT = 0.10, 0.50  # USD per million tokens, prompts up to 100,000 tokens; half in batch mode
 ADS_PER_REQUEST = 20
 TEXT_SENT = 1200
-MAX_TOKENS = 4000
+MAX_TOKENS = 16000  # thinking included
+TOKENS_OUT = {True: 1350, False: 180}  # per request with and without thinking, measured in D8
 BATCH_REQUESTS = 2000  # per batch
 PENDING = ROOT / "data" / "label-batches"  # one file per batch that has not been read yet
 
@@ -80,7 +81,7 @@ class Labeller:
             "messages": [{"role": "user", "content": prompt(ads)}],
             "output_config": {"effort": self.args.effort},
         }
-        p["thinking"] = {"type": "adaptive" if self.args.thinking else "disabled"}
+        p["thinking"] = {"type": "disabled" if self.args.no_thinking else "adaptive"}
         return p
 
     def todo(self) -> list[tuple]:
@@ -115,9 +116,9 @@ class Labeller:
             p = self.params(chunk)
             tokens += self.client.messages.count_tokens(model=p["model"], system=p["system"], messages=p["messages"]).input_tokens
         per_request = tokens / len(sample)
-        out = ADS_PER_REQUEST * 9
+        out = TOKENS_OUT[not self.args.no_thinking]
         usd = len(chunks) * (per_request * PRICE_IN + out * PRICE_OUT) / 1e6
-        print(f"{len(ads):,} ads in {len(chunks):,} requests, about {per_request:,.0f} tokens read and {out} written each (without thinking)")
+        print(f"{len(ads):,} ads in {len(chunks):,} requests, about {per_request:,.0f} tokens read and {out} written each")
         print(f"Estimate: ${usd:.2f} at the normal price, ${usd / 2:.2f} in batch mode")
         return usd
 
@@ -189,7 +190,7 @@ def main() -> None:
     p.add_argument("--estimate", action="store_true", help="only count tokens and print the price")
     p.add_argument("--batch", action="store_true", help="batch mode: half the price, up to 24 hours")
     p.add_argument("--max-usd", type=float, default=1.0, help="don't start above this estimate, stop above this cost (default 1)")
-    p.add_argument("--thinking", action="store_true", help="let Haiku think first: slower and dearer")
+    p.add_argument("--no-thinking", action="store_true", help="cheaper, but mixes up the ads: 69%% right instead of 94%% (DEV_PLAN.md D8)")
     p.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     p.add_argument("--parallel", type=int, default=4, help="requests at a time without --batch")
     p.add_argument("--poll", type=int, default=30, help="seconds between looks at a batch")
