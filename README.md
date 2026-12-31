@@ -15,8 +15,9 @@ A sync worker pulls every job from the Parser's export API into PostgreSQL.
 |---|---|---|
 | Bi-encoder (ONNX) | ~2.5 GB | 1024-dim vectors |
 | LightGBM categorizer | ~13 MB | One of 22 categories |
-| Pay prediction | not measured | LightGBM, one model per country |
-| Job title matching | DB query | Nearest title in `keywords` via pgvector |
+| New categorizers, job titles and pay models | no more than the old ones in total (measured in D14) | Their big arrays exist once in memory for all workers |
+
+The new models are read by `app/services/model_file.py`, which maps the arrays from the file instead of copying them. **Never copy a new model over a file the running API uses** (`cp`, `scp`): write it next to it and rename it (`mv`), as the training scripts do. Otherwise the API can crash.
 
 ---
 
@@ -35,7 +36,7 @@ A sync worker pulls every job from the Parser's export API into PostgreSQL.
 - [Running Locally](#running-locally)
 - [Migrations](#migrations)
 - [Categorizer Training](#categorizer-training)
-  - [Hyperparameter Tuning](#2a-tune-hyperparameters-optional)
+- [Job titles](#job-titles)
 - [Pay prediction](#pay-prediction)
 - [Keyword Taxonomy](#keyword-taxonomy)
 - [Manual Labelling](#manual-labelling)
@@ -54,11 +55,12 @@ POST /v1/process
       ├─ Description cleaning (BeautifulSoup + custom rules)
       ├─ EN/FR only
       │     ├─ Expiry date
-      │     ├─ Application email, masked as ***email_hidden***
-      │     ├─ Category (LightGBM, 22 categories), unless the caller sends category_id
-      │     ├─ Job title (nearest keyword of the category via pgvector)
-      │     └─ Pay prediction (LightGBM per country), unless pay is stated
+      │     └─ Application email, masked as ***email_hidden***
+      ├─ EN, DE, FR, ES and GR (without the new models: EN/FR only)
+      │     ├─ Category (22 categories), unless the caller sends category_id
+      │     └─ Job title of the category
       │   Other languages: original_category passed through
+      ├─ Pay prediction (one model per country), unless pay is stated
       └─ Embedding (bi-encoder ONNX, 1024-dim vector)
 ```
 
@@ -66,7 +68,7 @@ POST /v1/process
 POST /v1/embed
       │
       ├─ Embedding (bi-encoder ONNX, 1024-dim vector)
-      └─ Job title (nearest keyword via pgvector)
+      └─ Job title; the new categorizer first finds the category if none is sent
 ```
 
 The bi-encoder, the categorizer and the pay models are **optional**. Without one, the API still answers and its fields are `null`.
@@ -87,15 +89,19 @@ Jobl/
 │   │   ├── cleaner.py           # HTML cleaner + expiry extractor
 │   │   ├── categorizer.py       # LightGBM job categorizer
 │   │   ├── biencoder.py         # vectors (ONNX)
-│   │   └── salary_predictor.py  # LightGBM pay prediction
+│   │   ├── job_titles.py        # Job title of an ad, from the reviewed list
+│   │   ├── pay_predictor.py     # Pay prediction
+│   │   ├── ad_models.py         # Asks these models for /v1/process and /v1/embed
+│   │   ├── model_file.py        # Model files shared by all workers
+│   │   └── salary_predictor.py  # Old pay prediction
 │   └── api/v1/                  # health.py, process.py, embed.py
 ├── sync/
 │   ├── worker.py, main.py       # jobl-sync: the Parser's export API → jobs
 │   └── language_backfill.py     # jobl-sync-language-backfill
 ├── alembic/versions/            # migrations (linear chain)
 ├── labelling/                   # labelling web app (port 8002)
-├── scripts/                     # categorizer training, keywords, endpoint tests
-├── ml/scripts/                  # pay model training, keyword taxonomy, ONNX export
+├── scripts/                     # training (categories, job titles, pay), labelling, keywords, endpoint tests
+├── ml/scripts/                  # keyword taxonomy, ONNX export
 ├── sql/                         # seeds: categories (22), countries, source_countries, category_map.csv
 ├── ops/                         # the owner's runbooks
 ├── deploy/                      # systemd unit
@@ -130,7 +136,7 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 | `type` | `"job"` \| `"resume"` | no | Controls the embedding prefix (default: `"job"`) |
 | `language` | string | no | ISO 2-letter language code; auto-detected if omitted |
 | `country` | string | no | ISO 2-letter country code |
-| `category_id` | int | no | Restricts keyword matching to this category |
+| `category_id` | int | no | The title is picked from this category. Left out, the new categorizer decides from title and description |
 
 #### Response
 
@@ -150,7 +156,7 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 |---|---|---|
 | `embedding` | array | 1024-dim float vector |
 | `language` | string \| null | Detected or provided language code |
-| `keyword` | object \| null | `{canonical_id, title, distance}` — nearest normalized title within distance 0.5; null if no match |
+| `keyword` | object \| null | `{canonical_id, title, distance}` — the job title, null if none is sure enough; `distance` as in `/v1/process` |
 
 ---
 
@@ -180,11 +186,12 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 |---|---|---|---|
 | `title` | string (1–512 chars) | yes | Raw job title from source |
 | `description` | string | yes | Raw HTML job description |
-| `original_category` | string | no | Source category label; passed through for non-EN/FR jobs |
+| `original_category` | string | no | Source category label; passed through for languages without a categorizer |
+| `category_id` | int | no | The caller's category, returned as it is. **Leave it out to let the categorizer decide** |
 | `country_code` | string | no | ISO 2-letter country code (`GB`, not `UK`); needed for the pay prediction |
 | `city_title` | string | no | City name (improves the pay prediction) |
 | `region_title` | string | no | Region/state name |
-| `company_name` | string | no | Company name (not used yet) |
+| `company_name` | string | no | Company name, for the new pay prediction |
 | `contract` | string | no | Contract type (permanent, contract, etc.) |
 | `is_remote` | bool | no | Whether the job is remote (default: false) |
 | `salary_min` | float | no | Stated salary min (if present, salary prediction is skipped) |
@@ -227,14 +234,14 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 | `expiry_date` | string \| null | ISO date (YYYY-MM-DD), or null if not found / non-EN/FR |
 | `category` | object \| null | `{id, title, confidence}` — null if model not loaded |
 | `embedding` | array \| null | 1024-dim float vector; null if bi-encoder not loaded |
-| `keyword` | object \| null | `{canonical_id, title, distance}` — nearest normalized job title; null if no match within distance 0.5 or category/embedding missing |
-| `salary_prediction` | object \| null | `{salary_min, salary_max, salary_period}` — predicted salary range; null if salary already stated, country not supported (NZ, ZA), or model not loaded |
+| `keyword` | object \| null | `{canonical_id, title, distance}` — the job title, null if none is sure enough. With the new list `distance` is 0.8 × (1 − score), so 0 to 0.4 (MyCarriera hides titles above 0.42); with the old one it is the vectors' distance, up to 0.5 |
+| `salary_prediction` | object \| null | `{salary_min, salary_max, salary_period}` — predicted salary range; null if salary already stated, country without a model, estimate not sure enough (new models), or model not loaded |
 
-`category.confidence` is the model's softmax probability for the predicted class (0–1). It is `null` for non-EN/FR jobs where the model is not run.
+`category.confidence` of the new categorizers says how often such an answer is right: 0.8 means 8 times out of 10. Below 0.5 the ad goes to Other (22). Of the old one it is the softmax probability. It is `null` where no model ran.
 
-For non-EN/FR jobs, `category` is `{"id": null, "title": "<original_category>", "confidence": null}` if `original_category` was provided.
+For languages without a categorizer, `category` is `{"id": null, "title": "<original_category>", "confidence": null}` if `original_category` was provided.
 
-`salary_prediction` is skipped when `salary_min > 0` is provided in the request (salary already stated). Supported countries: AU, CA, GB, SG, US. Period is `monthly` for SG, `yearly` for others.
+`salary_prediction` is skipped when `salary_min > 0` is provided in the request (salary already stated). Supported countries: AU, CA, GB, SG, US, and DE with the new models. Period is `monthly` for SG, `yearly` for others.
 
 ---
 
@@ -321,9 +328,11 @@ A regex (`[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}`) scans the descripti
 
 The first accepted email is returned as `application_email`; all occurrences are replaced with `***email_hidden***` in the HTML output.
 
-### 4. Categorization (EN/FR only)
+### 4. Category, job title and pay
 
-`app/services/categorizer.py` wraps a pickled artifact (TF-IDF vectorizer + native LightGBM booster) trained to classify into 22 categories.
+**New models** (`CATEGORIZER_MODEL_DIR`, `JOB_TITLES`, `SALARY_MODELS_DIR`): `app/services/ad_models.py` asks them, for both endpoints. See [Categorizer Training](#categorizer-training), [Job titles](#job-titles) and [Pay prediction](#pay-prediction). An ad whose category isn't sure is compared with the whole title list, with a stricter limit.
+
+**Old categorizer** (EN/FR only): used without `CATEGORIZER_MODEL_DIR`, or for a language whose file is missing there. `app/services/categorizer.py` wraps a pickled artifact (TF-IDF vectorizer + native LightGBM booster) trained to classify into 22 categories.
 
 Input text: `f"{title} {title} {title} {description_plain}"` — the raw title is repeated 3× to amplify its signal relative to the full description.
 
@@ -335,11 +344,14 @@ Returns `{"id": N, "title": "...", "confidence": 0.xx}` where `confidence` is th
 
 | Condition | Behaviour |
 |---|---|
-| `CATEGORIZER_MODEL_PATH` not set | `category: null` for EN/FR |
+| No new categorizer for EN or FR | The old one answers; `category: null` if `CATEGORIZER_MODEL_PATH` isn't set either |
+| No new categorizer for DE, ES or GR | `original_category` passed through |
+| `JOB_TITLES` not set, or its model fails to load | EN/FR: nearest row of `keywords`; others: `keyword: null` |
+| `SALARY_MODELS_DIR` not set or empty | The old pay models answer |
 | `BIENCODER_MODEL_PATH` not set | `embedding: null`, `keyword: null` |
 | `INTELLIGENCE_MODELS_PATH` not set | `salary_prediction: null` |
-| Any model fails to load at startup | App starts; affected field is `null`; error logged |
-| Non-EN/FR language detected | Description cleaned; `original_category` passed through if provided |
+| Any model fails to load at startup | App starts; error logged; the old model answers, or the field is `null` |
+| Other language detected | Description cleaned, vector made; `original_category` passed through if provided |
 | No email found in description | `application_email: null` |
 | Expiry date not found or past | `expiry_date: null` |
 | Salary already stated (`salary_min > 0`) | `salary_prediction: null` (skipped) |
@@ -435,6 +447,9 @@ All settings are read from environment variables (or `.env`).
 | `CATEGORIZER_MODEL_PATH` | — | Path to `categorizer.pkl` artifact |
 | `BIENCODER_MODEL_PATH` | — | Path to bi-encoder ONNX directory (e.g. `models/biencoder-onnx`) |
 | `INTELLIGENCE_MODELS_PATH` | — | Path to the directory with the pay models `salary_{CC}.pkl` (e.g. `models`) |
+| `CATEGORIZER_MODEL_DIR` | — | Folder with one categorizer per language, `models/categorizer` |
+| `JOB_TITLES` | `false` | Job titles from the reviewed list, by `JOB_TITLES_PATH` (default `models/job_titles.pkl`) |
+| `SALARY_MODELS_DIR` | — | Folder with one pay model per country, `models/salary` |
 | `VERIFIED_LABELLING` | `false` | Labelling UI: show only `verified=true` rows when `true` |
 
 **Sync worker only:**
@@ -531,11 +546,11 @@ The files hold scikit-learn objects, so they need the version in `pyproject.toml
 
 Compares the new models with `models/categorizer.pkl` and with the sources' own categories, on the test ads where Opus and Sonnet agree. Never tune on these ads.
 
-The API doesn't use these models yet (D14). Until then it uses `categorizer.pkl`, a LightGBM model trained by an older version of `train_categorizer.py` (commit `2392689`).
+`categorizer.pkl` is the old LightGBM model, trained by an older version of `train_categorizer.py` (commit `2392689`).
 
 ### 3. Activate the model
 
-Set `CATEGORIZER_MODEL_PATH=models/categorizer.pkl` in `.env` and restart the API.
+Set `CATEGORIZER_MODEL_DIR=models/categorizer` in `.env` and restart the API.
 
 ### 4. Evaluate against live data
 
@@ -580,27 +595,42 @@ All three can be stopped and started again.
 
 ---
 
-## Pay prediction
+## Job titles
 
-LightGBM regression models — one per country — predicting `salary_min` and `salary_max` in the default period (yearly for AU/CA/GB/US, monthly for SG). NZ and ZA excluded due to insufficient data.
+`labelling/job-titles.csv` is the reviewed list of 1,277 jobs in five languages. To change a title, edit the file, then on the server:
 
 ```bash
-# Extract features (requires DATABASE_URL)
-python -u ml/scripts/salary_features.py
-
-# Train (with optional Optuna tuning)
-python -u ml/scripts/train_salary.py
-python -u ml/scripts/train_salary.py --tune --tune-trials 20
-
-# Evaluate
-python -u ml/scripts/eval_salary.py
+.venv/bin/python scripts/load_job_titles.py --check   # only checks the files
+nice .venv/bin/python scripts/load_job_titles.py      # fills job_titles, about 18 minutes
+nice .venv/bin/python scripts/train_job_titles.py     # writes models/job_titles.pkl, 5 to 25 minutes; then restart the API
 ```
 
-Outputs: `models/salary_{CC}.pkl` per country.
+`app/services/job_titles.py` picks an ad's title from the jobs of its category: it compares the ad's title with all names of each job (vector, words, parts of words, level such as assistant or manager), and a small model turns that into a score. Below the language's limit the ad gets no title. The limits aim at 95% right titles; ads without a sure category are compared with the whole list and have a stricter limit.
 
-Features: target-encoded title, city, region, category; country, work mode, contract type, description word count.
+The model learns from two sets:
 
-Set `INTELLIGENCE_MODELS_PATH=models` in `.env` and restart the API.
+- `labelling/job-title-matches.csv`: 2,000 ads with all the titles that are right for them, as judged by Opus and Sonnet. They also set the limits. `unsure_titles` are those where the two differed; they aren't used for training.
+- 120,000 training ads whose titles Claude Haiku chose (`scripts/label_titles.py`, $3.57), stored in `category_labels.labels` under `titles`. Where Opus judged an ad again, `titles_opus` counts. New ads are also compared with these ads' titles, and the most similar ones vote.
+
+After adding jobs to the list, the labelled ads don't know them yet; the matcher then finds them only by their names. The API uses the matcher with `JOB_TITLES=true`. Results: `DEV_PLAN.md`, D12.
+
+## Pay prediction
+
+The API estimates the pay of ads that don't state it.
+
+**New models (`SALARY_MODELS_DIR`):** one per country for US, CA, GB, AU, SG and DE. A linear model reads the words of the ad (title, text, employer, place), a LightGBM corrects it, and a second LightGBM estimates how far off the answer is. If that is above the country's limit, no estimate is given. Pay words and numbers are removed from the text first. Singapore's estimates are monthly, all others yearly.
+
+They learn from ads with stated pay in the `salary` schema (built by the scripts of SalaryIndex). On the Jobl server, in the environment with scikit-learn 1.10:
+
+```bash
+nice .venv-new/bin/python -u scripts/train_salary.py --test                 # scores it on ads since 15 November, about 30 minutes
+nice .venv-new/bin/python -u scripts/train_salary.py --test --country DE    # one country
+nice .venv-new/bin/python -u scripts/train_salary.py                        # writes models/salary/<country>.pkl, about 32 minutes; then restart the API
+```
+
+Training needs up to 10 GB of memory. Results: `DEV_PLAN.md`, D13.
+
+**Old models (used without `SALARY_MODELS_DIR`):** `app/services/salary_predictor.py` reads `models/salary_<country>.pkl` from `INTELLIGENCE_MODELS_PATH`. Their training scripts are deleted.
 
 ---
 

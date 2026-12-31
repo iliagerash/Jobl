@@ -371,7 +371,7 @@ title_id,language_code,category_id,wording,ads
 1427,fr,2,mecanicien de vehicules lourds,6
 1425,fr,2,peintre automobile,6
 1423,fr,2,carrossier peintre,6
-1311,fr,2,directeur adjoint aux ventes,5
+,fr,2,directeur adjoint aux ventes,5
 689,fr,2,mecanicien automobile confirme,5
 1423,fr,2,carrossier,5
 1136,fr,2,commis aux pieces,4
@@ -808,7 +808,7 @@ title_id,language_code,category_id,wording,ads
 426,en,5,project administrator,6
 142,en,5,laborer,6
 1467,en,5,contracts administrator,6
-1466,en,5,planning manager,6
+,en,5,planning manager,6
 ,en,5,assistant manager,6
 ,en,5,intern,6
 115,en,5,drafter,5
@@ -817,12 +817,12 @@ title_id,language_code,category_id,wording,ads
 ,en,5,technician,5
 ,en,5,quality manager,5
 ,en,5,utility locator,5
-255,en,5,health and safety manager,5
+1730,en,5,health and safety manager,5
 1461,en,5,m&e coordinator,5
 ,en,5,architectural coordinator,5
 ,en,5,associate director,4
 1009,en,5,project director,4
-554,en,5,joiner,4
+1733,en,5,joiner,4
 498,en,5,plumber,4
 113,en,5,intermediate civil engineer,4
 1465,en,5,director of construction,4
@@ -885,7 +885,7 @@ title_id,language_code,category_id,wording,ads
 1472,fr,5,technicien de maintenance cvc,7
 1009,fr,5,directeur de projets,6
 1460,fr,5,technicien en mecanique du batiment,6
-554,fr,5,menuisier,6
+1733,fr,5,menuisier,6
 1464,fr,5,charge d'affaires,6
 16,fr,5,chef de projet,6
 1472,fr,5,frigoriste,5
@@ -1486,7 +1486,7 @@ title_id,language_code,category_id,wording,ads
 367,en,9,clinic manager,4
 109,en,9,medical receptionist,4
 506,en,9,registered manager,4
-89,en,9,associate director,4
+,en,9,associate director,4
 1098,en,9,certified nursing assistant,4
 236,en,9,clinical pharmacist,4
 373,en,9,case manager,4
@@ -2165,7 +2165,7 @@ title_id,language_code,category_id,wording,ads
 671,en,13,intern,6
 1607,en,13,performance marketing manager,5
 839,en,13,digital marketing specialist,5
-231,en,13,social media coordinator,5
+,en,13,social media coordinator,5
 1088,en,13,creative director,5
 1609,en,13,project manager,5
 1604,en,13,producer,5
@@ -2539,7 +2539,7 @@ title_id,language_code,category_id,wording,ads
 1615,gr,14,υπαλληλος ταμειου,4
 1632,gr,14,ζαχαροπλαστης / ζαχαροπλαστρια,4
 1321,gr,14,βραδινος υπαλληλος υποδοχης,4
-1291,gr,14,f&b manager,4
+1735,gr,14,f&b manager,4
 ,gr,14,πωλητης,4
 1620,gr,14,λαντζιερης / λαντζιερα,4
 732,gr,14,υπαλληλος κουζινας,4
@@ -2707,7 +2707,7 @@ title_id,language_code,category_id,wording,ads
 ,en,15,sales,5
 1208,en,15,inside sales executive,5
 1375,en,15,technical sales engineer,4
-1657,en,15,technical sales manager,4
+,en,15,technical sales manager,4
 121,en,15,field sales manager,4
 317,en,15,customer experience manager,4
 244,en,15,seasonal sales associate,4
@@ -2995,7 +2995,7 @@ title_id,language_code,category_id,wording,ads
 ,gr,15,tech hero,12
 46,gr,15,sales representative /εκπροσωπος πωλησεων,11
 46,gr,15,πωλητης b2b,11
-1641,gr,15,γεωπονος,11
+,gr,15,γεωπονος,11
 46,gr,15,πωλητης / πωλητρια β2β,11
 1660,gr,15,οδηγος,10
 1654,gr,15,promoters,10

@@ -27,7 +27,6 @@ TEXT_SENT = 1200
 MAX_TOKENS = 16000  # thinking included
 TOKENS_OUT = {True: 1350, False: 180}  # per request with and without thinking, measured in D8
 BATCH_REQUESTS = 2000  # per batch
-PENDING = ROOT / "data" / "label-batches"  # one file per batch that has not been read yet
 
 SYSTEM = (
     RULES
@@ -68,6 +67,11 @@ def parse(answer: str, ids: list[int]) -> list[tuple[int, int, int | None]]:
 
 
 class Labeller:
+    """Sends ads to Haiku and stores the answers. label_titles.py changes what is asked and stored."""
+
+    pending = ROOT / "data" / "label-batches"  # one file per batch that has not been read yet
+    tokens_out = TOKENS_OUT
+
     def __init__(self, conn, client, args) -> None:
         self.conn, self.client, self.args = conn, client, args
         self.usage: Counter[str] = Counter()
@@ -102,28 +106,34 @@ class Labeller:
         self.stops[message.stop_reason] += 1
         if message.stop_reason != "end_turn":  # refused or cut off: these ads stay unlabelled
             return 0
-        rows = parse("".join(b.text for b in message.content if b.type == "text"), ids)
+        return self.store("".join(b.text for b in message.content if b.type == "text"), ids)
+
+    def store(self, answer: str, ids: list[int]) -> int:
+        rows = parse(answer, ids)
         if rows:
             save_labels(self.conn, "haiku", rows)
         return len(rows)
 
+    def chunked(self, ads: list[tuple]) -> list[list[tuple]]:
+        return [ads[i:i + ADS_PER_REQUEST] for i in range(0, len(ads), ADS_PER_REQUEST)]
+
     def estimate(self, ads: list[tuple]) -> float:
         """The price of labelling these ads, from the real token count of up to 20 requests spread over them."""
-        chunks = chunked(ads)
+        chunks = self.chunked(ads)
         sample = chunks[:: max(1, len(chunks) // 20)][:20]
         tokens = 0
         for chunk in sample:
             p = self.params(chunk)
             tokens += self.client.messages.count_tokens(model=p["model"], system=p["system"], messages=p["messages"]).input_tokens
         per_request = tokens / len(sample)
-        out = TOKENS_OUT[not self.args.no_thinking]
+        out = self.tokens_out[not self.args.no_thinking]
         usd = len(chunks) * (per_request * PRICE_IN + out * PRICE_OUT) / 1e6
         print(f"{len(ads):,} ads in {len(chunks):,} requests, about {per_request:,.0f} tokens read and {out} written each")
         print(f"Estimate: ${usd:.2f} at the normal price, ${usd / 2:.2f} in batch mode")
         return usd
 
     def direct(self, ads: list[tuple], label: str) -> None:
-        chunks = chunked(ads)
+        chunks = self.chunked(ads)
         progress, done, read = Progress(label, len(ads)), 0, 0
         with ThreadPoolExecutor(self.args.parallel) as pool:
             futures = {pool.submit(self.client.messages.create, **self.params(c)): c for c in chunks}
@@ -140,17 +150,17 @@ class Labeller:
                 raise
 
     def send_batches(self, ads: list[tuple]) -> None:
-        PENDING.mkdir(parents=True, exist_ok=True)
-        chunks = chunked(ads)
+        self.pending.mkdir(parents=True, exist_ok=True)
+        chunks = self.chunked(ads)
         for i in range(0, len(chunks), BATCH_REQUESTS):
             part = chunks[i:i + BATCH_REQUESTS]
             batch = self.client.messages.batches.create(requests=[{"custom_id": f"r{n}", "params": self.params(c)} for n, c in enumerate(part)])
             ids = {f"r{n}": [a[0] for a in c] for n, c in enumerate(part)}
-            (PENDING / f"{batch.id}.json").write_text(json.dumps(ids))
+            (self.pending / f"{batch.id}.json").write_text(json.dumps(ids))
             print(f"Sent {batch.id}: {len(part):,} requests")
 
     def wait_batches(self) -> None:
-        files = sorted(PENDING.glob("*.json")) if PENDING.exists() else []
+        files = sorted(self.pending.glob("*.json")) if self.pending.exists() else []
         if not files:
             return
         waiting = {f.stem: json.loads(f.read_text()) for f in files}
@@ -170,7 +180,7 @@ class Labeller:
                         rows += self.read(r.result.message, ids[r.custom_id])
                     else:
                         self.stops[r.result.type] += 1
-                (PENDING / f"{batch_id}.json").unlink()
+                (self.pending / f"{batch_id}.json").unlink()
                 finished += len(ids)
                 print(f"Read {batch_id}: {rows:,} ads labelled")
             progress.show(finished + running, f"{len(waiting)} batches open · ${self.usd(True):.2f}", force=True)
@@ -178,8 +188,42 @@ class Labeller:
                 time.sleep(self.args.poll)
 
 
-def chunked(ads: list[tuple]) -> list[list[tuple]]:
-    return [ads[i:i + ADS_PER_REQUEST] for i in range(0, len(ads), ADS_PER_REQUEST)]
+def new_client():
+    import anthropic
+
+    key = dotenv_values(ROOT / ".env").get("ANTHROPIC_API_KEY")
+    if not key:
+        raise SystemExit("ANTHROPIC_API_KEY is missing in .env (R3).")
+    return anthropic.Anthropic(api_key=key, max_retries=5)
+
+
+def run(lab: Labeller) -> None:
+    """Estimate, or label everything that has no label yet; ads without a readable answer are sent twice."""
+    args = lab.args
+    if not args.estimate:
+        lab.wait_batches()
+    ads = lab.todo()
+    if not ads:
+        print("Nothing left to label.")
+    else:
+        usd = lab.estimate(ads)
+        if args.estimate:
+            return
+        if (usd / 2 if args.batch else usd) > args.max_usd:
+            raise SystemExit(f"Not started: the estimate is above --max-usd {args.max_usd}")
+        for attempt in ("", "again "):
+            if args.batch:
+                lab.send_batches(ads)
+                lab.wait_batches()
+            else:
+                lab.direct(ads, f"Labelling {attempt}")
+            sent = {a[0] for a in ads}
+            ads = [a for a in lab.todo() if a[0] in sent]
+            if not ads:
+                break
+    print(f"\nTokens: {lab.usage['in']:,} read, {lab.usage['out']:,} written · ${lab.usd(args.batch):.3f} · answers: {dict(lab.stops)}")
+    if ads:
+        print(f"Without a readable answer: {len(ads):,} ads (run it again to retry)")
 
 
 def main() -> None:
@@ -197,40 +241,11 @@ def main() -> None:
     args = p.parse_args()
     args.langs = args.langs or list(LANGUAGES)
 
-    import anthropic
-
-    key = dotenv_values(ROOT / ".env").get("ANTHROPIC_API_KEY")
-    if not key:
-        raise SystemExit("ANTHROPIC_API_KEY is missing in .env (R3).")
-    client = anthropic.Anthropic(api_key=key, max_retries=5)
-
     with connect(write=not args.estimate) as conn:
         conn.autocommit = True
-        lab = Labeller(conn, client, args)
-        if not args.estimate:
-            lab.wait_batches()
-        ads = lab.todo()
-        if not ads:
-            print("Nothing left to label.")
-        else:
-            usd = lab.estimate(ads)
-            if args.estimate:
-                return
-            if (usd / 2 if args.batch else usd) > args.max_usd:
-                raise SystemExit(f"Not started: the estimate is above --max-usd {args.max_usd}")
-            for attempt in ("", "again "):
-                if args.batch:
-                    lab.send_batches(ads)
-                    lab.wait_batches()
-                else:
-                    lab.direct(ads, f"Labelling {attempt}")
-                sent = {a[0] for a in ads}
-                ads = [a for a in lab.todo() if a[0] in sent]
-                if not ads:
-                    break
-        print(f"\nTokens: {lab.usage['in']:,} read, {lab.usage['out']:,} written · ${lab.usd(args.batch):.3f} · answers: {dict(lab.stops)}")
-        if ads:
-            print(f"Without a readable answer: {len(ads):,} ads (run it again to retry)")
+        run(Labeller(conn, new_client(), args))
+        if args.estimate:
+            return
         for lang, n, labelled in conn.execute(
             """SELECT language_code, count(*), count(labels->'haiku') FROM category_labels WHERE split = %s GROUP BY 1 ORDER BY 1""", (args.split,)
         ):

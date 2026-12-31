@@ -1,10 +1,13 @@
 import logging
 import re
+from typing import Any
 
 from bs4 import BeautifulSoup
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.services.ad_models import Category, Title, categorize, job_title, knows_titles, nearest_keyword, pay
+from app.services.categorizer import CATEGORIES
 from app.services.cleaner import clean_job_description, extract_expiry_raw
 from app.services.language import detect_language_code
 
@@ -210,6 +213,68 @@ class ProcessResponse(BaseModel):
     salary_prediction: SalaryPrediction | None = None
 
 
+def _new_category(body: ProcessRequest, models: Any, lang: str | None, plain_text: str) -> Category | None:
+    """A category sent by the caller counts; leave it out to let the model decide."""
+    if body.category_id:
+        return Category(body.category_id, 1.0)
+    return categorize(models, lang, body.title, plain_text)
+
+
+def _category_out(body: ProcessRequest, category: Category) -> CategoryOut:
+    if body.category_id:
+        return CategoryOut(id=body.category_id, title="", confidence=None)
+    return CategoryOut(id=category.shown, title=CATEGORIES[category.shown], confidence=round(category.confidence, 4))
+
+
+def _embed(title: str, plain_text: str, lang: str | None, models: Any) -> list[float] | None:
+    biencoder = getattr(models, "biencoder", None)
+    if not biencoder or not biencoder.is_ready():
+        return None
+    try:
+        return biencoder.encode(f"[lang={lang}][country=XX][type=job] {title} — {plain_text[:2000]}")
+    except Exception:
+        logger.exception("biencoder.encode failed")
+        return None
+
+
+def _keyword_out(found: Title | None) -> KeywordOut | None:
+    return KeywordOut(canonical_id=found.id, title=found.title, distance=found.distance) if found else None
+
+
+def _new_keyword(body: ProcessRequest, models: Any, lang: str, category: Category | None) -> KeywordOut | None:
+    return _keyword_out(job_title(models, lang, body.title, category, body.country_code)) if knows_titles(models, lang) else None
+
+
+def _has_new_pay(models: Any) -> bool:
+    predictor = getattr(models, "pay_predictor", None)
+    return predictor is not None and predictor.is_ready()
+
+
+def _new_pay(body: ProcessRequest, models: Any, category: Category | None) -> SalaryPrediction | None:
+    if (body.salary_min and body.salary_min > 0) or not _has_new_pay(models):
+        return None
+    found = pay(
+        models, body.country_code, body.title, body.description, category, company=body.company_name, city=body.city_title,
+        region=body.region_title, contract=body.contract, remote=body.is_remote,
+    )
+    return SalaryPrediction(salary_min=found.low, salary_max=found.high, salary_period=found.period) if found else None
+
+
+def _old_pay(body: ProcessRequest, models: Any, category: CategoryOut | None, plain_text: str) -> SalaryPrediction | None:
+    predictor = getattr(models, "salary_predictor", None)
+    if (body.salary_min and body.salary_min > 0) or not predictor or not predictor.is_ready():
+        return None
+    try:
+        result = predictor.predict(
+            title=body.title, country_code=body.country_code or "XX", city_title=body.city_title, region_title=body.region_title,
+            category_id=category.id if category else None, is_remote=body.is_remote, contract=body.contract, description=plain_text,
+        )
+        return SalaryPrediction(**result) if result else None
+    except Exception:
+        logger.exception("salary_predictor.predict failed")
+        return None
+
+
 @router.post("/process", response_model=ProcessResponse)
 def process(body: ProcessRequest, request: Request) -> ProcessResponse:
     # 2. Clean description (always, all languages)
@@ -241,31 +306,27 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
     )
     lang = lang_result.language_code
 
+    models = request.app.state
     if lang not in _EN_FR:
-        # Non-EN/FR: description cleanup only, pass original_category through unchanged
-        if body.original_category:
-            category = CategoryOut(id=None, title=body.original_category)
-        else:
-            category = CategoryOut(id=22, title="Other")
-
-        # Embedding for all languages
+        # Clean text and vector for every language. A category, title and pay come only from the new models.
         plain_text = BeautifulSoup(clean_result.html, "lxml").get_text(separator=" ")
-        embedding: list[float] | None = None
-        biencoder = getattr(request.app.state, "biencoder", None)
-        if biencoder and biencoder.is_ready():
-            try:
-                prefixed = f"[lang={lang}][country=XX][type=job] {body.title} — {plain_text[:2000]}"
-                embedding = biencoder.encode(prefixed)
-            except Exception:
-                logger.exception("biencoder.encode failed")
-
+        has_model = lang in (getattr(models, "categorizers", None) or {})
+        category = _new_category(body, models, lang, plain_text)
+        if has_model and category:
+            shown = _category_out(body, category)
+        elif body.original_category:
+            shown = CategoryOut(id=None, title=body.original_category)
+        else:
+            shown = CategoryOut(id=22, title="Other")
         return ProcessResponse(
             title_normalized=body.title,
             description_clean=clean_result.html,
             application_email=None,
             expiry_date=None,
-            category=category,
-            embedding=embedding,
+            category=shown,
+            embedding=_embed(body.title, plain_text, lang, models),
+            keyword=_new_keyword(body, models, lang, category) if has_model else None,
+            salary_prediction=_new_pay(body, models, category),
         )
 
     # 3. Expiry date — use raw extraction so past dates are still returned
@@ -304,72 +365,37 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
     if application_email:
         description_clean = description_clean.replace(application_email, "***email_hidden***")
 
-    # 5. Categorize (skip if category_id provided)
+    # 5. Category: the caller's, else the language's own model, else the old one
     category: CategoryOut | None = None
-    if body.category_id:
-        category = CategoryOut(id=body.category_id, title="", confidence=None)
+    sure = _new_category(body, models, lang, plain_text)
+    if sure:
+        category = _category_out(body, sure)
     else:
-        categorizer = getattr(request.app.state, "categorizer", None)
+        categorizer = getattr(models, "categorizer", None)
         if categorizer and categorizer.is_ready():
             try:
                 desc_plain = BeautifulSoup(description_clean, "lxml").get_text()
                 cat = categorizer.predict(body.title, desc_plain)
                 category = CategoryOut(id=cat["id"], title=cat["title"], confidence=cat.get("confidence"))
+                sure = Category(cat["id"], cat["confidence"])
             except Exception:
                 logger.exception("categorizer.predict failed")
 
     # 6. Embedding (skip if provided in request)
-    embedding: list[float] | None = body.embedding
-    if not embedding:
-        biencoder = getattr(request.app.state, "biencoder", None)
-        if biencoder and biencoder.is_ready():
-            try:
-                prefixed = f"[lang={lang}][country=XX][type=job] {body.title} — {plain_text[:2000]}"
-                embedding = biencoder.encode(prefixed)
-            except Exception:
-                logger.exception("biencoder.encode failed")
+    embedding = body.embedding or _embed(body.title, plain_text, lang, models)
 
-    # 7. Keyword matching (nearest keyword by vector similarity)
+    # 7. Job title
     keyword: KeywordOut | None = None
-    cat_id = category.id if category else None
-    if embedding and cat_id and lang:
-        try:
-            from sqlalchemy import text as sa_text
-            from app.db.session import SessionLocal
-            db = SessionLocal()
-            vec_str = "[" + ",".join(f"{x:.6f}" for x in embedding) + "]"
-            row = db.execute(sa_text("""
-                SELECT k.canonical_id, k.title, CAST(:vec AS vector) <=> k.embedding AS distance
-                FROM keywords k
-                WHERE k.language_code = :lang
-                  AND k.category_id = :cat_id
-                  AND k.embedding IS NOT NULL
-                ORDER BY CAST(:vec AS vector) <=> k.embedding
-                LIMIT 1
-            """), {"vec": vec_str, "lang": lang, "cat_id": cat_id}).first()
-            if row and row.distance <= 0.5:
-                keyword = KeywordOut(canonical_id=row.canonical_id, title=row.title, distance=round(float(row.distance), 4))
-            db.close()
-        except Exception:
-            logger.exception("keyword matching failed")
+    if knows_titles(models, lang):
+        keyword = _new_keyword(body, models, lang, sure)
+    elif embedding and category and category.id:
+        keyword = _keyword_out(nearest_keyword(embedding, lang, category.id))
 
-    # 8. Salary prediction (only if salary not already stated)
-    salary_prediction: SalaryPrediction | None = None
-    has_salary = body.salary_min and body.salary_min > 0
-    salary_predictor = getattr(request.app.state, "salary_predictor", None)
-    if not has_salary and salary_predictor and salary_predictor.is_ready():
-        try:
-            cat_id = category.id if category else None
-            result = salary_predictor.predict(
-                title=body.title, country_code=body.country_code or "XX",
-                city_title=body.city_title, region_title=body.region_title,
-                category_id=cat_id, is_remote=body.is_remote,
-                contract=body.contract, description=plain_text,
-            )
-            if result:
-                salary_prediction = SalaryPrediction(**result)
-        except Exception:
-            logger.exception("salary_predictor.predict failed")
+    # 8. Pay prediction (only if pay is not already stated)
+    if _has_new_pay(models):
+        salary_prediction = _new_pay(body, models, sure)
+    else:
+        salary_prediction = _old_pay(body, models, category, plain_text)
 
     return ProcessResponse(
         title_normalized=body.title,

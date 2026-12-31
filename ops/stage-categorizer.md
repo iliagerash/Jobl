@@ -193,16 +193,9 @@ cd ~/Jobl && git pull
 
 Then I start the run and check the result (D9).
 
-## R6. Look through the job titles (waits for D11)
+## R6. Look through the job titles (done 30 December, by Claude)
 
-Open `labelling/job-titles.csv` in Numbers or Excel. The column `status` says:
-
-- **new** (337): added. The most useful ones to read.
-- **kept** (933): the English title stays. `fr_before` and `gr_before` show the old French and Greek titles.
-- **merged** (146): the same job as another title. The note names the one that stays.
-- **dropped** (312): wrong category, or not a job title. Old ads keep the title they already have.
-
-Correct any title directly in the file. To undo a drop or a merge, set the status to `kept` and fill in the titles, or just tell me which one. Save it as CSV (UTF-8), then tell me it's done. I check the file and load it into the new table, which nothing uses before R7.
+You left this to me. Every title was proofread and the list is loaded; the result is in `DEV_PLAN.md`, D11. If you ever see a wrong title, tell me which one, or correct it in `labelling/job-titles.csv` and tell me it's done.
 
 ## R7. Release (draft, waits for D17)
 

@@ -9,7 +9,6 @@ Test ads are never read here; scripts/score_categorizer.py uses them.
 
 import argparse
 import os
-import pickle
 import sys
 import time
 
@@ -27,6 +26,7 @@ from labelling_common import LANGUAGES, ROOT, RULES_VERSION, connect
 
 sys.path.insert(0, str(ROOT))
 from app.services.categorizer import LanguageCategorizer, ad_parts, top_share  # noqa: E402
+from app.services.model_file import save_model  # noqa: E402
 
 HELD_BACK = 2500
 C = 0.15
@@ -116,10 +116,7 @@ def main() -> None:
     artifact["temperature"], artifact["calibration"] = fit_confidence(s, right, yb)
 
     out = args.out or str(ROOT / "models" / "categorizer" / f"{args.lang}.pkl")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out + ".tmp", "wb") as f:
-        pickle.dump(artifact, f, protocol=pickle.HIGHEST_PROTOCOL)
-    os.replace(out + ".tmp", out)
+    save_model(out, artifact)
     step(f"5/5 saved {out}, {os.path.getsize(out) / 1e6:.0f} MB; same category as Haiku on held-back ads: {right.mean():.1%}")
     print(bands(checked, right), flush=True)
 

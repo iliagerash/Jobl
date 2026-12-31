@@ -359,16 +359,16 @@ The API uses today's model only for English and French.
 1. Start from today's 1,391 jobs and the 222 drafted for SalaryIndex. Add common titles missing from real ads, language by language. Merge duplicates within a category; the same title in several categories is intentional.
 2. Write German and Spanish titles, and check the French and Greek ones. Two models work separately inside Claude Code, without API cost. Where they differ, the wording most used in real ads wins.
 3. Check meanings against the official lists for Canada, Germany and the EU.
-4. **The owner looks through the list** (R6) before anything uses it.
+4. The list is proofread (R6) before anything uses it. The owner left this to Claude on 30 December.
 
-**Result, 30 December 2026.** The list is `labelling/job-titles.csv`: 1,270 jobs in five languages. Nothing uses it yet, and the table `job_titles` is still empty.
+**Result, 30 December 2026.** The list is `labelling/job-titles.csv`: 1,277 jobs in five languages. It was loaded into the live table `job_titles` the same day (7,308 rows); nothing uses the table before R7.
 
 | | Titles |
 | --- | ---: |
 | Kept from today's 1,391 | 933 |
 | Merged into another title of the same category | 146 |
 | Dropped: wrong category (Physician in Retail) or not a job (Part-Time Staff) | 312 |
-| New | 337 |
+| New | 344 |
 
 - **How:** job titles that at least 4 of the 139,236 labelled ads share in one category (3,599 wordings) were compared with today's list by Opus and Sonnet separately; Opus settled the differences. Merged and dropped ids are not used again. New ids start at 1392.
 - **Coverage:** share of the ads behind those wordings that have a right title in their category, with today's titles and with the new list: English 66% and 87%, German 57% and 95%, French 62% and 90%, Spanish 73% and 97%, Greek 73% and 96%. The new list was made from these wordings, so D12 measures it on other ads. Most of the rest are not job titles or are too vague.
@@ -376,12 +376,43 @@ The API uses today's model only for English and French.
 - **Official lists:** Canada's NOC 2021, the German employment agency's list and the EU's ESCO (3,541 of 3,561 entries; the others couldn't be downloaded). In 257 cases an official list put a translation under another occupation; each was looked at again. In 30 jobs a language has no such job and gets the nearest name, marked in the note.
 - **SalaryIndex:** 10 of its drafted jobs had no match and were added.
 - **Files:** `labelling/job-title-wordings.csv` holds the wordings from ads with the job each belongs to; they become other names. `scripts/load_job_titles.py` checks both files and fills the table (about 18 minutes for the vectors). It was tested on a temporary table.
+- **Proofreading:** five reviewers read every title in every language. 293 were corrected (English 49, German 40, French 99, Spanish 45, Greek 60), and 7 jobs were added that ads use but the list lacked. All merges and drops were confirmed.
 
 #### D12. Title matching
 
 - Compare on 200 ads per language: today's method, matching on the ad's title only, and both together, with several distance limits. Two models judge the matches.
 - An ad without a category is matched against the whole list, with a stricter limit.
 - If no free method reaches 95%, report it with the price of using Haiku instead.
+
+**Result, 30 December 2026.** A free method reaches about 95%, but only by leaving about a quarter of the ads without a title. Measured on 2,000 ads (400 per language), for which Opus and Sonnet each named the right titles from the new list. 645 proposed titles on which they differed, or which neither had named, got a further decision (299 by Claude in the main session, 346 by an Opus judge that didn't know where they came from).
+
+| Method, on the new list | Ads given a title | Titles that are right |
+| --- | ---: | ---: |
+| Today's: title and text as one vector, distance up to 0.5 | 84% | 65% |
+| The same, limit chosen for about 95% | 8% | 96% |
+| The ad's title only as a vector, limit chosen for about 95% | 12% | 97% |
+| Trained score, learned from the 2,000 ads | 66% | 95% |
+| **Chosen: the same, also learned from 120,000 ads labelled by Haiku** | **73%** | **95%** |
+
+The first three rows were measured before the 346 decisions, so they may be slightly low.
+
+- **The chosen method** compares the ad's title with every name of each job in the ad's category (vector, words, parts of words, level such as assistant or manager) and with the labelled ad titles: the 15 most similar ones vote. A small model turns this into a score. Adding the text's vector gives about 1 point more ads, so it's left out.
+- **Haiku's labels** (owner's yes, 30 December): 120,320 ads for $3.57 in batch mode, plus $0.13 for a test on the judged ads, where its first title was right for 89%. Opus then judged 1,686 ads on which Haiku and the matcher differed, inside Claude Code without API cost; its answers replace Haiku's. Haiku's first title was right in 75% of these, the matcher's in 36%.
+- **Checked on 800 other ads**, which got 584 titles, by two fresh judges:
+
+| | Ads given a title | Right (Opus) | Right (Sonnet) |
+| --- | ---: | ---: | ---: |
+| English | 56% | 93% | 96% |
+| German | 78% | 92% | 95% |
+| French | 65% | 92% | 96% |
+| Spanish | 73% | 94% | 96% |
+| Greek | 94% | 96% | 96% |
+| All | 73% | 93.7% | 95.7% |
+
+- **Why not more:** about one English or French ad in six has no fitting title in the list. Most of these are vague (Manager, Technicien, Werkstudent) or rare; the only common gap found is Florist in German retail. Stronger models on the same data gained about 1 point.
+- **No sure category** (110 of the 2,000 ads): compared with the whole list with a stricter limit; 30% get a title.
+- **Ausbildung and dual study** get the title of the job they lead to. SalaryIndex must leave these ads out of its pay figures (its Task 6).
+- **Files:** `app/services/job_titles.py`, `scripts/label_titles.py`, `scripts/train_job_titles.py`, `labelling/job-title-matches.csv` (the judged ads); the labels are in `category_labels.labels` under `titles` and `titles_opus`. The model is `models/job_titles.pkl` on the server: 16 ms per ad and about 400 MB per process. The API runs 4 processes, so D14 must load it once and share it, or accept about 1.6 GB.
 
 #### D13. Pay prediction
 
@@ -390,6 +421,35 @@ The API uses today's model only for English and French.
 - Each model also estimates its own error. That sets the limit in §3 and the width of the range shown.
 - Test as in §1.9, on ads newer than the training data. Look by hand at the 50 worst misses per country.
 - Germany's estimates are returned by the API, but showing them on JobDE is a separate decision.
+
+**Result, 30 December 2026.** Every target in §3 is met in all six countries. Tested on ads published from 15 November, whose title and employer the model hadn't seen; it learned from the ads before that date.
+
+| | Ads tested | Get an estimate | Within 20% of the real pay | Off by more than half | Today's model: within 20% | Today's: off by more than half |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Australia | 4,013 | 100% | 82% | 2.6% | 39% | 25.1% |
+| Canada | 18,520 | 100% | 81% | 1.3% | 37% | 21.9% |
+| Germany | 3,567 | 99% | 80% | 2.1% | no model | no model |
+| UK | 28,638 | 100% | 78% | 2.5% | 51% | 11.6% |
+| US | 20,589 | 81% | 77% | 1.5% | 29% | 29.8% |
+| Singapore | 40,203 | 65% | 77% | 2.0% | 42% | 22.5% |
+
+Today's model is scored on those of the ads for which it had saved an estimate (3,373 in the UK). On the same ads the new one has 69–84% within 20%.
+
+- **Three models compared** (all ads, within 20%):
+
+| | AU | CA | DE | GB | US | SG |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linear only | 79% | 80% | 78% | 76% | 72% | 68% |
+| LightGBM alone (tried on two) | 79% | | 80% | | | |
+| **Both combined (chosen)** | **82%** | **81%** | **80%** | **78%** | **73%** | **69%** |
+
+- **The limit** for giving an estimate is set on the newest 45 days of ads. A limit set on older ads left Singapore at 73%.
+- **Range:** ±14–17% typically; the real middle is inside it for 65–68% of the ads.
+- **New or stored categories** made no difference (tried on Germany). The new ones are used, because that's what the API will have.
+- **The 50 worst misses per country**, read by hand: most are wrong or part-time pay in the ad itself (daily pay marked as hourly, pay for 3 days a week given per month, a super contribution or base pay only). Real mistakes of the model: some doctors and law jobs, interns and trainees, and the Hilton hotel in Mainz.
+- **Ads without stated pay**, the ones that will get estimates: their real pay is unknown, so the figures above can't be checked on them. On about 3,100 recent ones the estimates look plausible; 82% get one in the US, 99–100% in Australia, Canada, Germany and the UK. In Singapore only 18 such ads were found, and 4 got one.
+- **Speed and memory:** 5 ms per ad; about 140 MB per process for all six countries, so about 0.6 GB for the API's 4 processes.
+- **Files:** `app/services/pay_predictor.py`, `scripts/train_salary.py` (test 30 minutes, final training 32 minutes), models in `models/salary/` on the server, trained on all ads up to 27 or 28 December. The three old scripts in `ml/scripts` are deleted; `app/services/salary_predictor.py` and its models stay until R7.
 
 #### D14. API
 
@@ -400,6 +460,18 @@ The API uses today's model only for English and French.
 - All five languages get a category (above their confidence limit) and a title. Application email and expiry stay English and French only.
 - `/v1/embed` uses the same title list, so employer jobs and resumes match the imported ads.
 - Tests for each language, a missing model file, low confidence and both ways of sending a category.
+
+**Result, 31 December 2026.** Built and tested; the live API is unchanged until R7.
+
+- **Settings** as planned. Without them the answers are the same as today. If one model file is missing or broken, only that language or country works as today, and the error is logged.
+- **Letting the categoriser decide** needs no new field: a caller that leaves out `category_id` gets the model's category, one that sends it gets it back. The request and answer formats are unchanged, so the Parser's contract check still passes.
+- **`distance`** of a title is now 0.8 × (1 − score), so between 0 and 0.4. MyCarriera hides titles above 0.42, and the other boards only store the number.
+- **`/v1/embed`** finds the category itself when none is sent, which the boards' runner never does. Without it, most employer jobs and resumes would get no title.
+- **Pay** is estimated in every language, because the models are per country. It needs no category.
+- **Memory:** `app/services/model_file.py` stores the models so that all processes share their big arrays. A process with all new models needs about 2.6 GB of its own, the same as a live one today, plus about 0.4 GB shared by all. The job-title model no longer costs 1.6 GB.
+- **Time:** about 0.3 seconds more per ad, for the vector of the title alone. Live, a long ad takes about 2 seconds, nearly all of it for its vector.
+- **Checked** next to the live API on 36 recent ads in six languages: clean text, email, expiry date and vector are the same as live. 24 of the 30 ads in the five languages got a title, against 10 today. 25 new tests.
+- **Still to do for the boards:** MyCarriera shows a title only if its own `keywords` table has it, and Workus looks names up there too. Without the 344 new jobs in these tables, ads with a new title would show none. Added to D16.
 
 #### D15. Parser
 
@@ -412,12 +484,13 @@ The API uses today's model only for English and French.
 
 - Import and store the job title's id, name and distance: one D1 migration per repo.
 - Use the title in search and search suggestions, as the six other repos do. The search index has to be rebuilt with an extra column, so a script refills it from the ads already on the site.
+- MyCarriera and Workus: fill their `keywords` tables from the new list, so that the new titles are shown and can be searched (D14). Before the boards get the first new titles, so ahead of Jobl in R7.
 - Turn `***email_hidden***` into readable text, and do the same on the other boards that receive cleaned English ads and don't handle it yet.
 
 #### D17. Check before release 2
 
 - Send 1,000 recent ads through the old and new code. List what changes per language and board. **This is the last stop before live boards are affected.**
-- Measure memory and speed. Expected for the categorisers: 20–50 MB per model and process, so up to about 1 GB in total. The pay models' memory hasn't been measured; 18 GB is free. Also about 2,800 more ads a day.
+- Measure memory and speed. Expected for the categorisers: 20–50 MB per model and process, so up to about 1 GB in total. Measured in D14: no more per process than today, plus about 0.4 GB shared. Also about 2,800 more ads a day.
 - Run the checks of the Parser and the changed board repos, one at a time. Finish the runbook.
 
 #### D18. After release 2 (waits for R8)
@@ -437,7 +510,7 @@ The API uses today's model only for English and French.
 | D10–D13 | about 3–4 hours, plus the owner's look at the titles |
 | D14–D17 | about 2–3 hours |
 
-Total cost: about $8: $0.77 for the trial and about $6.80 for the training ads. If title matching needs Haiku, that comes on top, and I ask first.
+Total cost: about $11: $0.77 for the trial, $6.64 for the training ads' categories and $3.70 for their job titles (D12).
 
 ## 7. Built so far
 

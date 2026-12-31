@@ -12,15 +12,13 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from app.services.categorizer import category_text, scrub  # noqa: E402, F401  (scrub is used by the label scripts)
+
 RULES_FILE = ROOT / "labelling" / "category-rules.md"
 RULES = RULES_FILE.read_text(encoding="utf-8")
 RULES_VERSION = int(re.search(r"^Rules version: (\d+)$", RULES, re.M)[1])
 LANGUAGES = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "gr": "Greek"}
 TEXT_LENGTH = 6000  # stored per ad; the labellers read less
-
-_EMAIL_RE = re.compile(r"\S+@\S+")
-# 9 or more digits with the usual separators. A pay range such as "60.000 - 80.000" has more than one space around its dash.
-_PHONE_RE = re.compile(r"(?<![\w.,])(?:\+|\(|00)?\d(?:[ ./()\-]{0,2}\d){8,14}(?!\w)")
 
 
 def connect(write: bool = False) -> psycopg.Connection:
@@ -30,10 +28,6 @@ def connect(write: bool = False) -> psycopg.Connection:
     return psycopg.connect(url, options="" if write else "-c default_transaction_read_only=on")
 
 
-def scrub(text: str) -> str:
-    return _PHONE_RE.sub("[phone]", _EMAIL_RE.sub("[email]", text))
-
-
 def plain_text(description: str | None) -> str:
     """The text the categoriser gets in /v1/process, without email addresses and phone numbers."""
     from bs4 import BeautifulSoup
@@ -41,8 +35,7 @@ def plain_text(description: str | None) -> str:
     from app.services.cleaner import clean_job_description
 
     html = clean_job_description(description or "").html
-    text = re.sub(r"\s+", " ", BeautifulSoup(html, "lxml").get_text(separator=" ")).strip()
-    return scrub(text)[:TEXT_LENGTH]
+    return category_text(BeautifulSoup(html, "lxml").get_text(separator=" "))[:TEXT_LENGTH]
 
 
 def fold(text: str) -> str:

@@ -1,12 +1,9 @@
-import logging
-
 from bs4 import BeautifulSoup
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.services.ad_models import Category, Title, categorize, job_title, knows_titles, nearest_keyword
 from app.services.language import detect_language_code
-
-logger = logging.getLogger("jobl.api.embed")
 
 router = APIRouter()
 
@@ -55,36 +52,15 @@ def embed(body: EmbedRequest, request: Request) -> EmbedResponse:
 
     embedding = biencoder.encode(prefixed)
 
-    keyword: KeywordOut | None = None
-    if lang:
-        try:
-            from sqlalchemy import text as sa_text
-            from app.db.session import SessionLocal
-            db = SessionLocal()
-            vec_str = "[" + ",".join(f"{x:.6f}" for x in embedding) + "]"
-            if body.category_id:
-                row = db.execute(sa_text("""
-                    SELECT k.canonical_id, k.title, CAST(:vec AS vector) <=> k.embedding AS distance
-                    FROM keywords k
-                    WHERE k.language_code = :lang
-                      AND k.category_id = :cat_id
-                      AND k.embedding IS NOT NULL
-                    ORDER BY CAST(:vec AS vector) <=> k.embedding
-                    LIMIT 1
-                """), {"vec": vec_str, "lang": lang, "cat_id": body.category_id}).first()
-            else:
-                row = db.execute(sa_text("""
-                    SELECT k.canonical_id, k.title, CAST(:vec AS vector) <=> k.embedding AS distance
-                    FROM keywords k
-                    WHERE k.language_code = :lang
-                      AND k.embedding IS NOT NULL
-                    ORDER BY CAST(:vec AS vector) <=> k.embedding
-                    LIMIT 1
-                """), {"vec": vec_str, "lang": lang}).first()
-            if row and row.distance <= 0.5:
-                keyword = KeywordOut(canonical_id=row.canonical_id, title=row.title, distance=round(float(row.distance), 4))
-            db.close()
-        except Exception:
-            logger.exception("keyword matching failed")
+    found: Title | None = None
+    if knows_titles(request.app.state, lang):
+        if body.category_id:
+            category = Category(body.category_id, 1.0)
+        else:
+            category = categorize(request.app.state, lang, body.title, plain_text) if plain_text else None
+        found = job_title(request.app.state, lang, body.title, category, body.country)
+    elif lang:
+        found = nearest_keyword(embedding, lang, body.category_id)
+    keyword = KeywordOut(canonical_id=found.id, title=found.title, distance=found.distance) if found else None
 
     return EmbedResponse(embedding=embedding, language=lang, keyword=keyword)
