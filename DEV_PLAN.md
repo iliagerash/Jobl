@@ -480,6 +480,15 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 - If Jobl doesn't answer after 3 tries, the ad is saved with the map's category, as now. This is only a safety net: from 30 November to 29 December, none of the 158,527 ads on boards that really use Jobl was saved without it.
 - telecommut.com's own run ignores the switch too: it's on for Canada, but none of its 1,280 ads in that time went through Jobl. The new switch must leave Telecommut as it is.
 
+**Result, 31 December 2026.** Built in the Parser repo; not deployed (R7).
+
+- **Category:** the Parser no longer sends the source's category, so Jobl picks one. Its answer is saved, "Other" included. The map's category stays when Jobl doesn't answer or has no model for the language. Boards without Jobl keep using the map.
+- **Order:** the Parser must be released after Jobl has its new settings. Before that, English and French ads would be categorised by the old model.
+- **UJob and JobDE:** five new rows in the admin panel's Destinations: `ujob.uk` for uk.linkedin.com, reed.co.uk and cv-library.co.uk, and `jobde.org` for de.linkedin.com and xing.com. They are added switched off, by migration `0011`. The per-city quotas don't change. In the day before, these runs saved 968 and 1,446 ads.
+- **Telecommut** ignores its switch, as before.
+- **Two manual maintenance jobs** needed a change. `category_update` puts the map's categories back on saved ads; it now leaves the ads of boards with Jobl alone. `process` checks saved ads' pages; it leaves out UJob and JobDE, as before.
+- **Tests:** 9 new ones, plus one of the migration on a real PostgreSQL 17, also as a user without special rights.
+
 #### D16. Trabajo, UJob and JobDE
 
 - Import and store the job title's id, name and distance: one D1 migration per repo.

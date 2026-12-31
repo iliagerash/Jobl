@@ -210,11 +210,21 @@ Read the list of changes from D17, then release in this order:
    ```
 
 2. **Trabajo, UJob and JobDE:** commit, then `pnpm deploy:all --migrate`, then refill the search index (command added in D17). Deploy any other board repo that D16 changed.
-3. **Parser:** commit, push, then as in R1.
+3. **Parser**, only after step 1: commit, push, then on the Parser server:
+
+   ```
+   cd ~/Parser && git pull && ~/.local/bin/uv sync --frozen --no-dev
+   ~/.local/bin/uv run --no-dev alembic upgrade head
+   sudo systemctl restart parser-web parser-sched
+   ```
+
+   The migration comes before the restart. It only adds five rows, switched off.
 
 **Way back:** remove the three lines from `.env` and restart Jobl. Today's models give the same answers on the new scikit-learn (checked in D10), so it can stay.
 
 ## R8. Switch Jobl on for the three boards (draft, waits for R7)
 
 - **Trabajo:** in the Parser's admin panel, turn on the Jobl switch (`process`) for the `trabajo.bz` destinations (24 rows).
-- **UJob and JobDE:** steps added in D15.
+- **UJob and JobDE:** on the same page (Destinations), turn on `process` in the market `uk` for the three `ujob.uk` rows, and in `germany` for the two `jobde.org` rows. The rows were added in R7, step 3.
+
+**Way back:** turn the switch off again. It counts from the next ad on.
