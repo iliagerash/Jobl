@@ -180,6 +180,7 @@ class ProcessRequest(BaseModel):
     destination: str | None = None
     category_id: int | None = None
     embedding: list[float] | None = None
+    with_vector: bool = True  # false: no embedding in the answer, which is several times faster
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -301,7 +302,7 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
             application_email=None,
             expiry_date=None,
             category=shown,
-            embedding=_embed(body.title, plain_text, lang, models),
+            embedding=_embed(body.title, plain_text, lang, models) if body.with_vector else None,
             keyword=_keyword(body, models, lang, category) if has_model else None,
             salary_prediction=_pay(body, models, category),
         )
@@ -348,8 +349,10 @@ def process(body: ProcessRequest, request: Request) -> ProcessResponse:
     if sure:
         category = _category_out(body, sure)
 
-    # 6. Embedding (skip if provided in request)
-    embedding = body.embedding or _embed(body.title, plain_text, lang, models)
+    # 6. Embedding (skip if provided in request or not wanted)
+    embedding = body.embedding
+    if embedding is None and body.with_vector:
+        embedding = _embed(body.title, plain_text, lang, models)
 
     # 7. Job title
     keyword = _keyword(body, models, lang, sure)

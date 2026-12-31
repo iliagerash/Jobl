@@ -53,10 +53,11 @@ class BiEncoder:
         feed = {k: v for k, v in inputs.items() if k in self._input_names}
         outputs = self._session.run(None, feed)
 
-        # Last-token pooling + L2 normalization (Harrier architecture)
+        # Last-token pooling + L2 normalization (Harrier architecture). In a batch, shorter texts end in padding: skip it.
+        last = inputs["attention_mask"].sum(axis=1) - 1
         embeddings = []
         for i in range(len(texts)):
-            emb = outputs[0][i, -1, :]
+            emb = outputs[0][i, last[i], :]
             norm = np.linalg.norm(emb)
             if norm > 0:
                 emb = emb / norm

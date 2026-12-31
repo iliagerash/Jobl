@@ -87,4 +87,3 @@ class Job(Base):
     # Local AI processing
     title_clean: Mapped[str | None] = mapped_column(TEXT, nullable=True)
     description_clean: Mapped[str | None] = mapped_column(TEXT, nullable=True)
-    embedding: Mapped[str | None] = mapped_column(TEXT, nullable=True)  # pgvector vector(1024), actual type set by migration

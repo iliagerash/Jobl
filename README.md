@@ -55,19 +55,19 @@ POST /v1/process
       ├─ EN/FR only
       │     ├─ Expiry date
       │     └─ Application email, masked as ***email_hidden***
-      ├─ EN, DE, FR, ES and GR (without the new models: EN/FR only)
+      ├─ EN, DE, FR, ES and GR
       │     ├─ Category (22 categories), unless the caller sends category_id
       │     └─ Job title of the category
       │   Other languages: original_category passed through
       ├─ Pay prediction (one model per country), unless pay is stated
-      └─ Embedding (bi-encoder ONNX, 1024-dim vector)
+      └─ Embedding (bi-encoder ONNX, 1024-dim vector), unless with_vector is false
 ```
 
 ```
 POST /v1/embed
       │
       ├─ Embedding (bi-encoder ONNX, 1024-dim vector)
-      └─ Job title; the new categorizer first finds the category if none is sent
+      └─ Job title, unless with_title is false; the categorizer first finds the category if none is sent
 ```
 
 The bi-encoder, the categorizer and the pay models are **optional**. Without one, the API still answers and its fields are `null`.
@@ -112,7 +112,7 @@ Jobl/
 
 ### `POST /v1/embed`
 
-Generates a 1024-dim embedding vector for a job or resume and matches the nearest keyword.
+Generates a 1024-dim embedding vector for a job or resume and finds its job title. The Parser asks it for the vector alone (`with_title: false`), only for jobs it is about to save on Workus or MyCarriera; the vector takes most of the time of a call.
 
 #### Request
 
@@ -134,7 +134,8 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 | `type` | `"job"` \| `"resume"` | no | Controls the embedding prefix (default: `"job"`) |
 | `language` | string | no | ISO 2-letter language code; auto-detected if omitted |
 | `country` | string | no | ISO 2-letter country code |
-| `category_id` | int | no | The title is picked from this category. Left out, the new categorizer decides from title and description |
+| `category_id` | int | no | The title is picked from this category. Left out, the categorizer decides from title and description |
+| `with_title` | bool | no | `false`: only the vector; `keyword` is null (default: true) |
 
 #### Response
 
@@ -196,6 +197,7 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 | `salary_max` | float | no | Stated salary max |
 | `salary_period` | string | no | Salary period (hour, day, week, month, year) |
 | `destination` | string | no | Target job board domain (not used) |
+| `with_vector` | bool | no | `false`: no vector, `embedding` is null, everything else is the same and several times faster (default: true). The Parser always sends false |
 
 #### Response
 
@@ -231,11 +233,11 @@ Generates a 1024-dim embedding vector for a job or resume and matches the neares
 | `application_email` | string \| null | Extracted email, or null |
 | `expiry_date` | string \| null | ISO date (YYYY-MM-DD), or null if not found / non-EN/FR |
 | `category` | object \| null | `{id, title, confidence}` — null if model not loaded |
-| `embedding` | array \| null | 1024-dim float vector; null if bi-encoder not loaded |
-| `keyword` | object \| null | `{canonical_id, title, distance}` — the job title, null if none is sure enough. With the new list `distance` is 0.8 × (1 − score), so 0 to 0.4 (MyCarriera hides titles above 0.42); with the old one it is the vectors' distance, up to 0.5 |
-| `salary_prediction` | object \| null | `{salary_min, salary_max, salary_period}` — predicted salary range; null if salary already stated, country without a model, estimate not sure enough (new models), or model not loaded |
+| `embedding` | array \| null | 1024-dim float vector; null with `with_vector: false`, or if the bi-encoder isn't loaded |
+| `keyword` | object \| null | `{canonical_id, title, distance}` — the job title, null if none is sure enough. `distance` is 0.8 × (1 − score), so 0 to 0.4 (MyCarriera hides titles above 0.42) |
+| `salary_prediction` | object \| null | `{salary_min, salary_max, salary_period}` — predicted salary range; null if salary already stated, country without a model, estimate not sure enough, or model not loaded |
 
-`category.confidence` of the new categorizers says how often such an answer is right: 0.8 means 8 times out of 10. Below 0.5 the ad goes to Other (22). Of the old one it is the softmax probability. It is `null` where no model ran.
+`category.confidence` says how often such an answer is right: 0.8 means 8 times out of 10. Below 0.5 the ad goes to Other (22). It is `null` where no model ran.
 
 For languages without a categorizer, `category` is `{"id": null, "title": "<original_category>", "confidence": null}` if `original_category` was provided.
 
@@ -636,9 +638,6 @@ python -u ml/scripts/review_taxonomy.py
 # Load into database (generates biencoder embeddings)
 # (--clear also deletes every match in job_keywords: never on the live database)
 python -u scripts/load_keywords.py
-
-# Assign active jobs to nearest keywords
-python -u scripts/assign_keywords.py
 ```
 
 The API doesn't use these tables any more: it picks titles from `job_titles` (see [Job titles](#job-titles)).

@@ -401,8 +401,7 @@ class SyncWorker:
                 predicted_salary_period = COALESCE(EXCLUDED.predicted_salary_period, jobs.predicted_salary_period),
                 keyword_id = COALESCE(EXCLUDED.keyword_id, jobs.keyword_id),
                 keyword_title = COALESCE(EXCLUDED.keyword_title, jobs.keyword_title),
-                keyword_distance = COALESCE(EXCLUDED.keyword_distance, jobs.keyword_distance),
-                embedding = COALESCE(jobs.embedding, EXCLUDED.embedding)
+                keyword_distance = COALESCE(EXCLUDED.keyword_distance, jobs.keyword_distance)
             """
         )
         with target_engine.begin() as conn:

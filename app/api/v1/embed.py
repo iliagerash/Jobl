@@ -15,6 +15,7 @@ class EmbedRequest(BaseModel):
     language: str | None = None
     country: str | None = None
     category_id: int | None = None
+    with_title: bool = True  # false: only the vector, no job title
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -53,7 +54,7 @@ def embed(body: EmbedRequest, request: Request) -> EmbedResponse:
     embedding = biencoder.encode(prefixed)
 
     found: Title | None = None
-    if knows_titles(request.app.state, lang):
+    if body.with_title and knows_titles(request.app.state, lang):
         if body.category_id:
             category = Category(body.category_id, 1.0)
         else:

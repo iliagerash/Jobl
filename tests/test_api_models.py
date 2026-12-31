@@ -182,6 +182,31 @@ def test_embed_uses_the_same_titles(new):
     assert new.state.job_titles.asked[-1][2:4] == (None, 0.0)
 
 
+@pytest.mark.parametrize("lang", ["en", "de", "it"])
+def test_without_the_vector_everything_else_is_the_same(new, lang):
+    full, light = (process(new, lang, country_code="DE", original_category="Pflege", with_vector=v) for v in (True, False))
+    assert full.pop("embedding") and light.pop("embedding") is None
+    assert full == light
+
+
+def test_embed_without_the_title(new):
+    title, text = ADS["en"]
+    r = TestClient(new).post("/v1/embed", json={"title": title, "description": text, "with_title": False}).json()
+    assert r["embedding"] and r["keyword"] is None and not new.state.job_titles.asked
+
+
+def test_the_separate_vector_reads_the_same_text(new):
+    """The Parser asks for the vector on its own, from the cleaned text: it must be the vector /v1/process makes."""
+    seen = []
+    new.state.biencoder.encode = lambda text: seen.append(text) or [1.0]
+    for lang in ("en", "de", "it"):
+        seen.clear()
+        r = process(new, lang)
+        in_process = next(t for t in seen if ADS[lang][1] in t)
+        TestClient(new).post("/v1/embed", json={"title": r["title_normalized"], "description": r["description_clean"], "with_title": False})
+        assert seen[-1] == in_process
+
+
 def test_embed_without_models_only_makes_the_vector(bare):
     r = TestClient(bare).post("/v1/embed", json={"title": ADS["en"][0], "description": ADS["en"][1]}).json()
     assert r["keyword"] is None and r["embedding"] and r["language"] == "en"

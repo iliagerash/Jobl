@@ -414,6 +414,16 @@ The first three rows were measured before the 346 decisions, so they may be slig
 - **Ausbildung and dual study** get the title of the job they lead to. SalaryIndex must leave these ads out of its pay figures (its Task 6).
 - **Files:** `app/services/job_titles.py`, `scripts/label_titles.py`, `scripts/train_job_titles.py`, `labelling/job-title-matches.csv` (the judged ads); the labels are in `category_labels.labels` under `titles` and `titles_opus`. The model is `models/job_titles.pkl` on the server: 16 ms per ad and about 400 MB per process. The API runs 4 processes, so D14 must load it once and share it, or accept about 1.6 GB.
 
+**Correction, 31 December 2026.** The code that made vectors in batches read the padding of shorter texts instead of their last word. The vectors in `job_titles` and those used for the training were therefore slightly wrong (similarity to the right ones about 0.9). The API makes one vector at a time, so an ad's own vector was always right. The code is fixed, with a test. The same 2,000 ads again, each scored by a model that hadn't seen it:
+
+| | Ads given a title | Titles that are right |
+| --- | ---: | ---: |
+| As tested on 30 December | 71.2% | 95.4% |
+| Live now: right ad vectors, wrong list vectors | 71.4% | 95.5% |
+| **Right vectors and trained again** | **73.5%** | **95.6%** |
+
+So live answers weren't worse than measured. The new training mostly helps English (54% to 60% of ads given a title) and Spanish (67% to 73%). It is released in R9. The vectors in `keywords` were made with the same code, but the API no longer uses them.
+
 #### D13. Pay prediction
 
 - `scripts/train_salary.py` replaces the two old scripts. It trains on the cleaned pay in the `salary` schema (stated in the field or the text, never XING's estimates), one model per country.
@@ -543,6 +553,11 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 - Check live answers for each language, the error logs and memory, and new ads on Trabajo, UJob, JobDE and MyCarriera.
 - Categorise and match all SalaryIndex ads in the `salary` schema, and report how many still need Haiku. SalaryIndex continues with Task 6.
 
+**So far, 31 December 2026**
+
+- **Live check, first 45 minutes after R8:** no errors in Jobl's log, 2.8 GB per worker. New ads on Trabajo, MyCarriera, Workus and UK Job Desk have the new categories and titles. Ads for UJob and JobDE that went through Jobl haven't come in yet, so German and French live answers are still to be checked.
+- **SalaryIndex:** `SalaryIndex/salary/scripts/04-run.sh` gives every kept ad its category and title, free, into `salary.ad_jobs` and `salary.title_matches`. A trial on 2,000 ads worked: 93 to 98% had a sure category and 61 to 81% a title, depending on the country. All 929,339 ads (521,008 different titles) take about 5 hours. It waits for R9, so that it uses the newly trained model.
+
 #### D19. Vectors only where they are used (waits for R7; released in R9)
 
 Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when its own database was meant to serve the jobs. Today only Workus and MyCarriera use the vectors that come with imported ads. empleos.io doesn't use Jobl in the Parser: its own runner asks `/v1/embed`.
@@ -557,13 +572,13 @@ Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when it
 **Jobl**
 
 - `/v1/process` gets a field `with_vector`, true if left out, so other callers see no change. With false, `embedding` is null and everything else stays the same.
-- `/v1/embed` gets a field `with_title`, true if left out. The Parser sends false, because it already has the title. The boards' runners don't change.
+- `/v1/embed` gets a field `with_title`, true if left out. The Parser sends false, because it already has the title. It also omits the country, as `/v1/process` does, so the vector is made from the same text. The boards' runners don't change.
 
 **Parser**
 
 - `/v1/process` is always asked without the vector.
 - After the last check, just before the ad is saved, an ad for a `workus.org` or `mycarriera.gr` board gets its vector from `/v1/embed`. The boards are a short list in `publish/destinations.py`, next to the one for UJob and JobDE.
-- If that call fails, the ad is saved without a vector. The runners of Workus and MyCarriera already fetch missing vectors every few minutes.
+- That call is tried once. If it fails, the ad is saved without a vector. The runners of Workus and MyCarriera already fetch missing vectors every few minutes.
 - New saved contract with `/v1/embed` in it.
 
 **Boards:** nothing to change.
@@ -571,7 +586,7 @@ Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when it
 **Drop `jobs.embedding` in the `jobl` database** (owner, 31 December 2026)
 
 - About 36% of the 3.9 million rows still hold an old vector of 4 KB, about 6 GB of the table's 21 GB. New ads have had none since July: the sync doesn't copy them.
-- No service reads the column, and no index, view or function depends on it. `keywords.embedding` and `job_titles.embedding` stay.
+- Nothing uses its contents, and no index, view or function depends on it. `jobl-sync` names it in its update statement, so the new code must be pulled before the column is dropped. `keywords.embedding` and `job_titles.embedding` stay.
 - A migration drops the column. The field goes from `app/models/job.py`.
 - `scripts/assign_keywords.py` and `scripts/test_keywords.py` are deleted: they match titles by this column, which `job_titles` replaces. `job_keywords` itself isn't touched.
 - SalaryIndex doesn't need it: D18 matches by the ad's title, with vectors made on the spot. Two of its finished trial scripts (`03-probe.py`, `03-predict.py`) and the scan queries read the column and can't be repeated afterwards; their results are in the reports.
@@ -583,6 +598,12 @@ Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when it
 - Tests in both repos: with and without the field, each kind of board, the early call for the email, a failed vector call.
 - 200 recent ads the old and new way: category, title, pay, text and email must be identical. The vectors must be practically the same (cosine similarity at least 0.99 for every ad); they may differ slightly where an email address was hidden in the text.
 - The speed test again with the real mix.
+
+**Result, 31 December 2026.** Built in both repos, not released yet.
+
+- **200 recent ads, old and new way:** category, title, pay, text and email are identical for all 200. 194 vectors are exactly the same and 198 are above 0.99. The other two are at 0.985 and 0.982, below the limit set above. Both calls detect the same language there; the exact cause wasn't traced. Leaving out the language label alone changes a vector more than that, so it's accepted.
+- **Speed with the real mix** (every third ad also asks for its vector), only 2 workers and other work on the server: 153 ads a minute with 6 at once, 195 with 12. The busiest hour needs about 62. The slowest call took 11.5 s; the Parser waits 30.
+- **Tests:** Jobl 53 passed; Parser 264 passed, 15 skipped. The migration ran up, down and up on a throwaway PostgreSQL with the live structure, and the sync's insert and update work without the column.
 
 **After R9:** check that new ads on Workus and MyCarriera have vectors, that the runners' queues don't grow, and the calls and processor load at the busiest hour.
 

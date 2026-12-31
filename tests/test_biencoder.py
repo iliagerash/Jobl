@@ -42,6 +42,11 @@ def main():
     ms = (time.time() - start) * 1000
     print(f"  Batch encode ({len(texts)} texts): {ms:.1f}ms ({ms/len(texts):.1f}ms/text)")
 
+    # A text gets the same vector in a batch of longer ones as alone
+    for text, batched in zip(texts, embs):
+        same = sum(x * y for x, y in zip(model.encode(text), batched))
+        assert same > 0.999, f"batch and single vectors differ: {same:.3f}"
+
     # Similarity check
     def dot(a, b):
         return sum(x * y for x, y in zip(a, b))

@@ -267,12 +267,55 @@ cd ~/Jobl/models && rm categorizer.pkl salary_??.pkl salary_categories.json sala
 
 **Way back:** turn the switch off again. It counts from the next ad on.
 
-## R9. Vectors only where they are used (waits for D19)
+## R9. Vectors only where they are used
 
-The exact commands follow when D19 is built. No new setting is expected.
+1. **Jobl** first. Nothing changes yet, because the new fields are optional. Answers stop for about 20 seconds.
 
-1. **Jobl** first: pull and restart. Nothing changes yet, because the new fields are optional.
-2. **Parser** second: pull and restart. From then on only ads for Workus and MyCarriera get a vector.
-3. **Jobl's database:** the migration drops the old vectors from `jobs` **for good**. Then rewrite the table to free about 6 GB. It is locked meanwhile, so do both between two syncs (they start at 00:10 and 12:10 UTC). The API keeps answering. The commands will include one that shows the progress.
+   ```
+   cd ~/Jobl && git pull && sudo systemctl restart jobl-api
+   ```
+
+2. **Parser** second. From then on only ads for Workus and MyCarriera get a vector. There is no migration.
+
+   ```
+   cd ~/Parser && git pull && sudo systemctl restart parser-web parser-sched
+   ~/.local/bin/uv run --no-dev parser joblai check
+   ```
+
+   The last command must say that it matches the saved contract. Imports that are already running finish with the old code.
+3. **Train the title matching again**, after step 1. The vectors of the title list were slightly wrong (DEV_PLAN.md D12, correction). The API keeps answering with the old model until the restart at the end. The first command takes about 18 minutes, the second about 5; both show their progress.
+
+   ```
+   cd ~/Jobl
+   nice .venv/bin/python scripts/load_job_titles.py
+   nice .venv/bin/python scripts/train_job_titles.py --output models/job_titles.new.pkl
+   ```
+
+   In the last lines, `all` must say about 73% given, of them about 95% right. Then:
+
+   ```
+   mv models/job_titles.new.pkl models/job_titles.pkl && sudo systemctl restart jobl-api
+   ```
+4. **Jobl's database**, after step 1. This deletes the old vectors in `jobs` **for good**.
+
+   ```
+   cd ~/Jobl && .venv/bin/alembic upgrade head
+   ```
+
+   If it stops with `lock timeout`, the table was busy and nothing was changed: run it again.
+5. **Free the disk space** (about 6 GB). This rewrites `jobs` and locks it meanwhile. Not around 00:10 or 12:10 UTC, when the sync runs, and not while the SalaryIndex script runs (step 6). The API keeps answering. It prints a line every 10 seconds; the indexes come after the table.
+
+   ```
+   DB=$(grep '^DATABASE_URL=' ~/Jobl/.env | cut -d= -f2- | tr -d '"' | sed -E 's/\+psycopg2?//')
+   psql "$DB" -c 'VACUUM (FULL, ANALYZE) jobs' &
+   while kill -0 $! 2>/dev/null; do sleep 10; psql "$DB" -At -F ' · ' -c "SELECT date_trunc('second', now() - a.query_start), p.phase, round(100.0 * heap_blks_scanned / nullif(heap_blks_total, 0)) || '% of the table read', index_rebuild_count || ' indexes done' FROM pg_stat_progress_cluster p JOIN pg_stat_activity a USING (pid)"; done
+   psql "$DB" -c "SELECT pg_size_pretty(pg_total_relation_size('jobs'))"
+   ```
+
+6. **SalaryIndex**, after steps 3 and 5, on the laptop. It gives the 929,339 SalaryIndex ads a category and a job title, about 5 hours, free. It runs on the Jobl server with low priority and goes on when the window is closed. Run it again to see the progress; after a stop it continues where it was. `./04-run.sh stop` stops it.
+
+   ```
+   cd ~/Work/SalaryIndex/salary/scripts && ./04-run.sh
+   ```
 
 **Way back:** put the Parser back to the commit before. Jobl can stay as it is. The dropped vectors can't be brought back, and nothing needs them.
