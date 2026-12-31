@@ -99,7 +99,7 @@ All seven columns are in the same six board repos (25 sites), the Parser and Job
 
 ### 1.7 Trabajo, UJob and JobDE today
 
-- None of them gets anything from Jobl. They save about 2,800 ads a day together, against about 10,000 calls a day now.
+- None of them gets anything from Jobl. They save about 4,600 ads a day together (average of 30 days; JobDE 1,960, Trabajo 1,540, UJob 1,090), against about 25,000 calls a day in a normal week (6,000 to 15,000 over the holidays).
 - **Trabajo** uses ordinary destinations, so its switch already exists in the Parser.
 - **UJob and JobDE** are filled by their own runs (Reed, CV-Library, XING and LinkedIn), which never look at the switch. That needs Parser code.
 - For LinkedIn ads, the switch also turns on the "is this ad still open?" check. This will be new for Trabajo.
@@ -496,7 +496,7 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 - MyCarriera and Workus: fill their `keywords` tables from the new list, so that the new titles are shown and can be searched (D14). Before the boards get the first new titles, so ahead of Jobl in R7.
 - Turn `***email_hidden***` into readable text, and do the same on the other boards that receive cleaned English ads and don't handle it yet.
 
-**Result, 31 December 2026.** Built in seven board repos; not deployed (R7, step 1).
+**Result, 31 December 2026.** Built in seven board repos, deployed and checked the same day (R7, step 1).
 
 - **Trabajo, UJob, JobDE:** the title's id, name and distance are imported (migrations 0029, 0026, 0026). The search finds an ad by its title too, and the suggestions list Jobl's titles first.
 - **Search index:** the migration makes it again, empty. `pnpm jobs:reindex` refills it, newest ads first, with progress; it can be repeated or continued. Until it has run, the search finds only ads imported since. Active ads on 31 December: 38,207 (Trabajo), 23,103 (UJob), 58,170 (JobDE).
@@ -509,13 +509,82 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 #### D17. Check before release 2
 
 - Send 1,000 recent ads through the old and new code. List what changes per language and board. **This is the last stop before live boards are affected.**
-- Measure memory and speed. Expected for the categorisers: 20–50 MB per model and process, so up to about 1 GB in total. Measured in D14: no more per process than today, plus about 0.4 GB shared. Also about 2,800 more ads a day.
+- Measure memory and speed. Expected for the categorisers: 20–50 MB per model and process, so up to about 1 GB in total. Measured in D14: no more per process than today, plus about 0.4 GB shared. Also about 4,600 more ads a day.
 - Run the checks of the Parser and the changed board repos, one at a time. Finish the runbook.
+
+**Result, 31 December 2026.** 1,114 ads of the last 48 hours went through the new code. The old side is what the Parser saved for the same ads. Nothing found that stops the release.
+
+| Board | Ads | Category changes | In Other or without category, old → new | With a job title, old → new | Pay estimate, old → new (ads without stated pay) |
+| --- | --- | --- | --- | --- | --- |
+| Workus UK | 110 | 54% | 10 → 10 | 75 → 77 | 37 → 103 (103) |
+| Workus US | 100 | 52% | 16 → 7 | 54 → 71 | 93 → 79 (93) |
+| Workus CA | 90 | 48% | 1 → 11 | 72 → 59 | 82 → 82 (82) |
+| Workus AU | 70 | 61% | 11 → 5 | 44 → 43 | 69 → 69 (69) |
+| Workus SG | 60 | 45% | 7 → 4 | 44 → 40 | 4 → 0 (4) |
+| Workus NZ, ZA | 42 | 48% | 2 → 2 | 30 → 30 | 0 → 0 (42) |
+| SnapJobSearch | 100 | 54% | 2 → 9 | 68 → 70 | 92 → 75 (92) |
+| JobRadars | 68 | 44% | 1 → 5 | 56 → 44 | 34 → 41 (53) |
+| MyCarriera | 120 | 76% | 84 → 3 | 28 → 102 | 0 → 0 (116) |
+| JobDE (from R8) | 120 | 85% | 75 → 8 | 0 → 92 | 0 → 106 (106) |
+| UJob (from R8) | 110 | 86% | 75 → 5 | 0 → 77 | 0 → 69 (69) |
+| Trabajo (from R8) | 124 | 44% | 6 → 7 | 0 → 87 | 0 → 0 (83) |
+
+- **Text:** the cleaned text is the same as today's for every ad of the boards that use Jobl.
+- **Categories:** 670 of 1,114 change. The old ones mostly name the employer's industry. In a random 50, read by Claude, about 45 changes were right or no worse; clear mistakes were rare ("PPC Deputy Director" to Transport).
+- **Titles:** 135 ads lose the title they have today. In a random 30, many of the old titles were wrong ("Kennel Assistant" had Veterinary Assistant, "Apprentice Catering Equipment Technician" had Cleaning Technician). Some were useful, such as Store Manager for a deputy store manager. One wording to fix some day: Canadian practical nurses get the American "Licensed Vocational Nurse".
+- **Pay:** the US and SnapJobSearch show fewer estimates, because unsure ones are left out (D13). The level stays about the same, but in Australia it drops by about 20% (median).
+- **Speed:** 2.3 s for an ad with its vector, 1.9–2.0 s today.
+- **Memory:** about 2.6 GB of its own per process, today 2.7. All new models are loaded by each process but shared.
+- **Capacity, 4 workers:** 80 to 105 ads a minute at most, with the processor as the limit, so more workers wouldn't help. The busiest hour after R8 needs about 62 a minute. Enough, with little reserve at the peaks; D19 adds it.
+- **Repo checks:** Parser 253 passed, Jobl 48 passed; the board repos were checked in D16 and haven't changed since.
 
 #### D18. After release 2 (waits for R8)
 
 - Check live answers for each language, the error logs and memory, and new ads on Trabajo, UJob, JobDE and MyCarriera.
 - Categorise and match all SalaryIndex ads in the `salary` schema, and report how many still need Haiku. SalaryIndex continues with Task 6.
+
+#### D19. Vectors only where they are used (waits for R7; released in R9)
+
+Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when its own database was meant to serve the jobs. Today only Workus and MyCarriera use the vectors that come with imported ads. empleos.io doesn't use Jobl in the Parser: its own runner asks `/v1/embed`.
+
+**Measured, 24 to 31 December 2026**
+
+- Of about 63,000 calls to `/v1/process` in seven days, only about 21,000 (a third) ended as a saved ad on Workus or MyCarriera. The others went to boards without vectors, or the ad was dropped after the call.
+- So choosing by board alone isn't enough: Jobl is often called before the board is known, to look for the application email. The vector has to come last, when the ad is about to be saved.
+- The same ads with 2 workers on the live server, with 4 and 8 calls at once: 64 and 94 a minute with the vector, 360 and 460 without. The small vector of the title alone, which title matching needs, is included in both.
+- With a third of the ads needing a vector, that makes about 200 ads a minute (calculated) instead of about 100.
+
+**Jobl**
+
+- `/v1/process` gets a field `with_vector`, true if left out, so other callers see no change. With false, `embedding` is null and everything else stays the same. Languages still matched the old way (without the new title list) need the vector, so there it is still made for the title, but not returned.
+- `/v1/embed` gets a field `with_title`, true if left out. The Parser sends false, because it already has the title. The boards' runners don't change.
+
+**Parser**
+
+- `/v1/process` is always asked without the vector.
+- After the last check, just before the ad is saved, an ad for a `workus.org` or `mycarriera.gr` board gets its vector from `/v1/embed`. The boards are a short list in `publish/destinations.py`, next to the one for UJob and JobDE.
+- If that call fails, the ad is saved without a vector. The runners of Workus and MyCarriera already fetch missing vectors every few minutes.
+- New saved contract with `/v1/embed` in it.
+
+**Boards:** nothing to change.
+
+**Drop `jobs.embedding` in the `jobl` database** (owner, 31 December 2026)
+
+- About 36% of the 3.9 million rows still hold an old vector of 4 KB, about 6 GB of the table's 21 GB. New ads have had none since July: the sync doesn't copy them.
+- No service reads the column, and no index, view or function depends on it. `keywords.embedding` and `job_titles.embedding` stay.
+- A migration drops the column. The field goes from `app/models/job.py`.
+- `scripts/assign_keywords.py` and `scripts/test_keywords.py` are deleted: they match titles by this column, which `job_titles` replaces. `job_keywords` itself isn't touched.
+- SalaryIndex doesn't need it: D18 matches by the ad's title, with vectors made on the spot. Two of its finished trial scripts (`03-probe.py`, `03-predict.py`) and the scan queries read the column and can't be repeated afterwards; their results are in the reports.
+- Dropping the column doesn't free the disk space. For that the table is rewritten with `VACUUM FULL`, which locks it. Only the sync is affected, since the API doesn't read `jobs`. There is room: 138 GB free.
+- The migration is tried up and down on a throwaway PostgreSQL. Going down brings back the empty column, not the vectors.
+
+**Checks**
+
+- Tests in both repos: with and without the field, each kind of board, the early call for the email, a failed vector call.
+- 200 recent ads the old and new way: category, title, pay, text and email must be identical. The vectors must be practically the same (cosine similarity at least 0.99 for every ad); they may differ slightly where an email address was hidden in the text.
+- The speed test again with the real mix.
+
+**After R9:** check that new ads on Workus and MyCarriera have vectors, that the runners' queues don't grow, and the calls and processor load at the busiest hour.
 
 ---
 

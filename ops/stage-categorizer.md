@@ -197,11 +197,11 @@ Then I start the run and check the result (D9).
 
 You left this to me. Every title was proofread and the list is loaded; the result is in `DEV_PLAN.md`, D11. If you ever see a wrong title, tell me which one, or correct it in `labelling/job-titles.csv` and tell me it's done.
 
-## R7. Release (draft; steps 2 and 3 wait for D17)
+## R7. Release
 
 Release in this order:
 
-1. **Boards.** This step doesn't wait for D17. In each repo commit, push, and run:
+1. **Boards** (done and checked 31 December). This step doesn't wait for D17. In each repo commit, push, and run:
 
    | Repo | Command |
    | --- | --- |
@@ -214,7 +214,14 @@ Release in this order:
    `jobs:reindex` refills the search index and shows its progress. Until it finishes, the search on that board misses older ads, so run it straight after the deploy. If it stops, run it again.
 
    For Trabajo, UJob and JobDE also run `git pull` in the repo on rekrut: the import there has to pass the titles on.
-2. **Jobl:** read the list of changes from D17 first. Then commit, push, `git pull` on the Jobl server, install the pinned scikit-learn (command added in D17), add these to `.env`, then `sudo systemctl restart jobl-api`:
+2. **Jobl:** the list of changes is in the plan, D17. On the Jobl server:
+
+   ```
+   cd ~/Jobl && git pull
+   .venv/bin/pip install scikit-learn==1.10.0
+   ```
+
+   Add these lines to `~/Jobl/.env`:
 
    ```
    CATEGORIZER_MODEL_DIR=models/categorizer
@@ -222,7 +229,14 @@ Release in this order:
    SALARY_MODELS_DIR=models/salary
    ```
 
-3. **Parser**, only after step 2: commit, push, then on the Parser server:
+   Then restart. Answers stop for about 20 seconds. Ads the Parser handles in that time are saved without Jobl, with the source's text and category.
+
+   ```
+   sudo systemctl restart jobl-api
+   ```
+
+   There is no migration to run.
+3. **Parser**, only after step 2, on the Parser server (the code is pushed):
 
    ```
    cd ~/Parser && git pull && ~/.local/bin/uv sync --frozen --no-dev
@@ -234,9 +248,19 @@ Release in this order:
 
 **Way back:** remove the three lines from `.env` and restart Jobl. Today's models give the same answers on the new scikit-learn (checked in D10), so it can stay.
 
-## R8. Switch Jobl on for the three boards (draft, waits for R7)
+## R8. Switch Jobl on for the three boards (waits for R7)
 
 - **Trabajo:** in the Parser's admin panel, turn on the Jobl switch (`process`) for the `trabajo.bz` destinations (24 rows).
 - **UJob and JobDE:** on the same page (Destinations), turn on `process` in the market `uk` for the three `ujob.uk` rows, and in `germany` for the two `jobde.org` rows. The rows were added in R7, step 3.
 
 **Way back:** turn the switch off again. It counts from the next ad on.
+
+## R9. Vectors only where they are used (waits for D19)
+
+The exact commands follow when D19 is built. No new setting is expected.
+
+1. **Jobl** first: pull and restart. Nothing changes yet, because the new fields are optional.
+2. **Parser** second: pull and restart. From then on only ads for Workus and MyCarriera get a vector.
+3. **Jobl's database:** the migration drops the old vectors from `jobs` **for good**. Then rewrite the table to free about 6 GB. It is locked meanwhile, so do both between two syncs (they start at 00:10 and 12:10 UTC). The API keeps answering. The commands will include one that shows the progress.
+
+**Way back:** put the Parser back to the commit before. Jobl can stay as it is. The dropped vectors can't be brought back, and nothing needs them.
