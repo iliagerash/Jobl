@@ -1,8 +1,8 @@
 """Score the per-language categorizers on the test ads, where Opus and Sonnet agree (DEV_PLAN.md D10).
 
-    .venv/bin/python scripts/score_categorizer.py [--models models/categorizer] [--today models/categorizer.pkl]
+    .venv/bin/python scripts/score_categorizer.py [--models models/categorizer]
 
-Next to today's model and to the category each source gave the ad. Reads only.
+Next to the category each source gave the ad. Reads only.
 """
 
 import argparse
@@ -14,7 +14,7 @@ import numpy as np
 from labelling_common import LANGUAGES, ROOT, connect
 
 sys.path.insert(0, str(ROOT))
-from app.services.categorizer import JobCategorizer, LanguageCategorizer  # noqa: E402
+from app.services.categorizer import LanguageCategorizer  # noqa: E402
 
 BANDS = (0, 0.3, 0.5, 0.7, 0.8, 0.9, 1.01)
 OTHER = 22
@@ -29,11 +29,9 @@ def share(ok: list[bool]) -> str:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--models", default=str(ROOT / "models" / "categorizer"))
-    p.add_argument("--today", default=str(ROOT / "models" / "categorizer.pkl"))
     p.add_argument("--limit", type=float, default=0.0, help="below this confidence an ad goes to Other, or to its source's category")
     p.add_argument("--lang", choices=LANGUAGES, action="append", dest="langs")
     args = p.parse_args()
-    today = JobCategorizer(args.today)
     with connect() as conn:
         for lang in args.langs or LANGUAGES:
             ads = conn.execute(
@@ -42,15 +40,14 @@ def main() -> None:
                 (lang,),
             ).fetchall()
             new = LanguageCategorizer.load(f"{args.models}/{lang}.pkl").predict_many([(a[0], a[1]) for a in ads])
-            old = [today.predict(a[0], a[1])["id"] for a in ads]
             y = [a[5] for a in ads]
-            ok, was = [n[0] == c for n, c in zip(new, y)], [o == c for o, c in zip(old, y)]
-            print(f"\n== {LANGUAGES[lang]}: {len(ads):,} test ads\nnew model {share(ok)} | today's model {share(was)}")
+            ok = [n[0] == c for n, c in zip(new, y)]
+            print(f"\n== {LANGUAGES[lang]}: {len(ads):,} test ads\nright {share(ok)}")
 
             groups = {f"country {c or '-'}": [i for i, a in enumerate(ads) if a[2] == c] for c, n in Counter(a[2] for a in ads).most_common(8) if n >= 20}
             groups |= {f"picked {k}": [i for i, a in enumerate(ads) if a[4] == k] for k in sorted({a[4] for a in ads})}
             for name, g in groups.items():
-                print(f"  {name:<18} {len(g):>4} ads: new {share([ok[i] for i in g])} | today {share([was[i] for i in g])}")
+                print(f"  {name:<18} {len(g):>4} ads: {share([ok[i] for i in g])}")
 
             src = [i for i, a in enumerate(ads) if a[6]]
             if src:

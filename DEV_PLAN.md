@@ -194,7 +194,7 @@ So today the source helps only where the model is unsure. The new model should b
 | 10 | LinkedIn ads: the categoriser replaces the LinkedIn map | Owner, 30 December 2026, if it proves better (§3) |
 | 11 | The same rule for every source (owner, 30 December 2026). Source categories are dropped completely if the fallback adds less than 2 points (owner, 30 December 2026) | §1.10 and §1.11. They stay only as a fallback for unsure answers, and only if the test shows they help (§3) |
 | 12 | One job-title list for SalaryIndex and the boards, in all five languages. This is Tasks 4 and 5 of the SalaryIndex brief | Owner, 30 December 2026 |
-| 13 | The list lives in a new table, `job_titles`, and keeps today's ids. `keywords` stays untouched as the way back | Owner, 30 December 2026. Boards store the ids and titles, so old ads and saved searches keep working |
+| 13 | The list lives in a new table, `job_titles`, and keeps today's ids. `keywords` stays untouched; the API no longer reads it (31 December 2026) | Owner, 30 December 2026. Boards store the ids and titles, so old ads and saved searches keep working |
 | 14 | Greek ads get clean text (as now), a category and a title; no email extraction | Owner, 30 December 2026 |
 | 15 | Trabajo, UJob and JobDE get clean text, category and title | Owner, 30 December 2026 |
 | 16 | Delete the copy of resumes: the table (280,000 rows, 2.6 GB), 580 MB of XML files, the hourly import and the training scripts that need it | Owner, 30 December 2026. It trained the live vector model in June. No service reads it, the boards stopped sending resumes on 13 December, and it holds personal data. Only a retraining of the vector model would need such data again |
@@ -449,13 +449,13 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 - **The 50 worst misses per country**, read by hand: most are wrong or part-time pay in the ad itself (daily pay marked as hourly, pay for 3 days a week given per month, a super contribution or base pay only). Real mistakes of the model: some doctors and law jobs, interns and trainees, and the Hilton hotel in Mainz.
 - **Ads without stated pay**, the ones that will get estimates: their real pay is unknown, so the figures above can't be checked on them. On about 3,100 recent ones the estimates look plausible; 82% get one in the US, 99–100% in Australia, Canada, Germany and the UK. In Singapore only 18 such ads were found, and 4 got one.
 - **Speed and memory:** 5 ms per ad; about 140 MB per process for all six countries, so about 0.6 GB for the API's 4 processes.
-- **Files:** `app/services/pay_predictor.py`, `scripts/train_salary.py` (test 30 minutes, final training 32 minutes), models in `models/salary/` on the server, trained on all ads up to 27 or 28 December. The three old scripts in `ml/scripts` are deleted; `app/services/salary_predictor.py` and its models stay until R7.
+- **Files:** `app/services/pay_predictor.py`, `scripts/train_salary.py` (test 30 minutes, final training 32 minutes), models in `models/salary/` on the server, trained on all ads up to 27 or 28 December. The three old scripts in `ml/scripts` are deleted; `app/services/salary_predictor.py` went too on 31 December; its model files go in R7.
 
 #### D14. API
 
-- Load the new pay models from `SALARY_MODELS_DIR`; without that setting, today's models keep working. Results come in the same fields, so the boards need no change.
+- Load the new pay models from `SALARY_MODEL_PATH`. Results come in the same fields, so the boards need no change.
 
-- Load one categoriser per language from `CATEGORIZER_MODEL_DIR`, and use `job_titles` when `JOB_TITLES=true`. Without these settings, categories and titles work exactly as today. That is also the way back.
+- Load one categoriser per language from the folder in `CATEGORIZER_MODEL_PATH`, and always use the `job_titles` list. The old categoriser, title matching and pay models are removed: the owner wants no way back (31 December 2026). An English or French ad then gets no category if its model is missing.
 - `/v1/process` has a mode in which the categoriser always decides. The source's category is accepted as a fallback only if D10 shows it's needed. Callers that send `category_id` as today get today's behaviour.
 - All five languages get a category (above their confidence limit) and a title. Application email and expiry stay English and French only.
 - `/v1/embed` uses the same title list, so employer jobs and resumes match the imported ads.
@@ -463,7 +463,7 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 
 **Result, 31 December 2026.** Built and tested; the live API is unchanged until R7.
 
-- **Settings** as planned. Without them the answers are the same as today. If one model file is missing or broken, only that language or country works as today, and the error is logged.
+- **Settings:** two folders, `CATEGORIZER_MODEL_PATH` and `SALARY_MODEL_PATH`. The switch `JOB_TITLES` and `INTELLIGENCE_MODELS_PATH` are gone. If one model file is missing or broken, only that language's category or that country's pay is left out, and the error is logged.
 - **Letting the categoriser decide** needs no new field: a caller that leaves out `category_id` gets the model's category, one that sends it gets it back. The request and answer formats are unchanged, so the Parser's contract check still passes.
 - **`distance`** of a title is now 0.8 × (1 − score), so between 0 and 0.4. MyCarriera hides titles above 0.42, and the other boards only store the number.
 - **`/v1/embed`** finds the category itself when none is sent, which the boards' runner never does. Without it, most employer jobs and resumes would get no title.
@@ -556,7 +556,7 @@ Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when it
 
 **Jobl**
 
-- `/v1/process` gets a field `with_vector`, true if left out, so other callers see no change. With false, `embedding` is null and everything else stays the same. Languages still matched the old way (without the new title list) need the vector, so there it is still made for the title, but not returned.
+- `/v1/process` gets a field `with_vector`, true if left out, so other callers see no change. With false, `embedding` is null and everything else stays the same.
 - `/v1/embed` gets a field `with_title`, true if left out. The Parser sends false, because it already has the title. The boards' runners don't change.
 
 **Parser**

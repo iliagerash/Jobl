@@ -11,23 +11,15 @@ logger = logging.getLogger("jobl.api")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.categorizer = None
     app.state.categorizers = {}
     app.state.biencoder = None
     app.state.job_titles = None
-    app.state.salary_predictor = None
     app.state.pay_predictor = None
 
-    # One categorizer per language; the old one only for English or French without a new one
-    if settings.categorizer_model_dir:
+    # One categorizer per language
+    if settings.categorizer_model_path:
         from app.services.categorizer import load_categorizers
-        app.state.categorizers = load_categorizers(settings.categorizer_model_dir)
-    if settings.categorizer_model_path and not {"en", "fr"} <= set(app.state.categorizers):
-        try:
-            from app.services.categorizer import JobCategorizer
-            app.state.categorizer = JobCategorizer(settings.categorizer_model_path)
-        except Exception:
-            logger.exception("categorizer failed to load")
+        app.state.categorizers = load_categorizers(settings.categorizer_model_path)
 
     # Bi-encoder (ONNX)
     if settings.biencoder_model_path:
@@ -37,30 +29,24 @@ async def lifespan(app: FastAPI):
         except Exception:
             logger.exception("biencoder failed to load")
 
-    # Job titles from the reviewed list; they need the bi-encoder. Without them, keywords is searched as before.
-    if settings.job_titles and app.state.biencoder:
+    # Job titles from the reviewed list; they need the bi-encoder
+    if app.state.biencoder:
         try:
             from app.services.job_titles import JobTitleMatcher
             app.state.job_titles = JobTitleMatcher.load(settings.job_titles_path)
         except Exception:
             logger.exception("job titles failed to load")
 
-    # Pay prediction: the new models if there are any, else the old ones
-    if settings.salary_models_dir:
+    # Pay prediction: one model per country
+    if settings.salary_model_path:
         try:
             from app.services.pay_predictor import PayPredictor
-            predictor = PayPredictor(settings.salary_models_dir)
+            predictor = PayPredictor(settings.salary_model_path)
             app.state.pay_predictor = predictor if predictor.is_ready() else None
             if not app.state.pay_predictor:
-                logger.error("no pay models in %s", settings.salary_models_dir)
+                logger.error("no pay models in %s", settings.salary_model_path)
         except Exception:
             logger.exception("pay models failed to load")
-    if settings.intelligence_models_path and not app.state.pay_predictor:
-        try:
-            from app.services.salary_predictor import SalaryPredictor
-            app.state.salary_predictor = SalaryPredictor(settings.intelligence_models_path)
-        except Exception:
-            logger.exception("salary predictor failed to load")
 
     yield
 

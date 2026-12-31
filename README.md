@@ -14,10 +14,9 @@ A sync worker pulls every job from the Parser's export API into PostgreSQL.
 | Component | Per worker | Purpose |
 |---|---|---|
 | Bi-encoder (ONNX) | ~2.5 GB | 1024-dim vectors |
-| LightGBM categorizer | ~13 MB | One of 22 categories |
-| New categorizers, job titles and pay models | no more than the old ones in total (measured in D14) | Their big arrays exist once in memory for all workers |
+| Categorizers, job titles and pay models | ~0.1 GB, plus ~0.4 GB shared by all (measured in D14) | Their big arrays exist once in memory for all workers |
 
-The new models are read by `app/services/model_file.py`, which maps the arrays from the file instead of copying them. **Never copy a new model over a file the running API uses** (`cp`, `scp`): write it next to it and rename it (`mv`), as the training scripts do. Otherwise the API can crash.
+These models are read by `app/services/model_file.py`, which maps the arrays from the file instead of copying them. **Never copy a new model over a file the running API uses** (`cp`, `scp`): write it next to it and rename it (`mv`), as the training scripts do. Otherwise the API can crash.
 
 ---
 
@@ -87,13 +86,12 @@ Jobl/
 │   ├── services/
 │   │   ├── language.py          # langid-based language detection
 │   │   ├── cleaner.py           # HTML cleaner + expiry extractor
-│   │   ├── categorizer.py       # LightGBM job categorizer
+│   │   ├── categorizer.py       # Categories, one model per language
 │   │   ├── biencoder.py         # vectors (ONNX)
 │   │   ├── job_titles.py        # Job title of an ad, from the reviewed list
 │   │   ├── pay_predictor.py     # Pay prediction
 │   │   ├── ad_models.py         # Asks these models for /v1/process and /v1/embed
-│   │   ├── model_file.py        # Model files shared by all workers
-│   │   └── salary_predictor.py  # Old pay prediction
+│   │   └── model_file.py        # Model files shared by all workers
 │   └── api/v1/                  # health.py, process.py, embed.py
 ├── sync/
 │   ├── worker.py, main.py       # jobl-sync: the Parser's export API → jobs
@@ -330,13 +328,7 @@ The first accepted email is returned as `application_email`; all occurrences are
 
 ### 4. Category, job title and pay
 
-**New models** (`CATEGORIZER_MODEL_DIR`, `JOB_TITLES`, `SALARY_MODELS_DIR`): `app/services/ad_models.py` asks them, for both endpoints. See [Categorizer Training](#categorizer-training), [Job titles](#job-titles) and [Pay prediction](#pay-prediction). An ad whose category isn't sure is compared with the whole title list, with a stricter limit.
-
-**Old categorizer** (EN/FR only): used without `CATEGORIZER_MODEL_DIR`, or for a language whose file is missing there. `app/services/categorizer.py` wraps a pickled artifact (TF-IDF vectorizer + native LightGBM booster) trained to classify into 22 categories.
-
-Input text: `f"{title} {title} {title} {description_plain}"` — the raw title is repeated 3× to amplify its signal relative to the full description.
-
-Returns `{"id": N, "title": "...", "confidence": 0.xx}` where `confidence` is the softmax probability of the winning class. Returns `None` when `CATEGORIZER_MODEL_PATH` is not set.
+**Models** (`CATEGORIZER_MODEL_PATH`, `JOB_TITLES_PATH`, `SALARY_MODEL_PATH`): `app/services/ad_models.py` asks them, for both endpoints. See [Categorizer Training](#categorizer-training), [Job titles](#job-titles) and [Pay prediction](#pay-prediction). An ad whose category isn't sure is compared with the whole title list, with a stricter limit.
 
 ---
 
@@ -344,19 +336,18 @@ Returns `{"id": N, "title": "...", "confidence": 0.xx}` where `confidence` is th
 
 | Condition | Behaviour |
 |---|---|
-| No new categorizer for EN or FR | The old one answers; `category: null` if `CATEGORIZER_MODEL_PATH` isn't set either |
-| No new categorizer for DE, ES or GR | `original_category` passed through |
-| `JOB_TITLES` not set, or its model fails to load | EN/FR: nearest row of `keywords`; others: `keyword: null` |
-| `SALARY_MODELS_DIR` not set or empty | The old pay models answer |
+| No categorizer for EN or FR | `category: null` |
+| No categorizer for DE, ES or GR | `original_category` passed through |
+| Job-title model missing or broken | `keyword: null` |
+| `SALARY_MODEL_PATH` not set or empty | `salary_prediction: null` |
 | `BIENCODER_MODEL_PATH` not set | `embedding: null`, `keyword: null` |
-| `INTELLIGENCE_MODELS_PATH` not set | `salary_prediction: null` |
-| Any model fails to load at startup | App starts; error logged; the old model answers, or the field is `null` |
+| Any model fails to load at startup | App starts; error logged; the field is `null` |
 | Other language detected | Description cleaned, vector made; `original_category` passed through if provided |
 | No email found in description | `application_email: null` |
 | Expiry date not found or past | `expiry_date: null` |
 | Salary already stated (`salary_min > 0`) | `salary_prediction: null` (skipped) |
 | Country not supported for salary (NZ, ZA) | `salary_prediction: null` |
-| No matching keyword within distance 0.5 | `keyword: null` |
+| No job title sure enough | `keyword: null` |
 
 ---
 
@@ -444,12 +435,10 @@ All settings are read from environment variables (or `.env`).
 | `APP_NAME` | `"Jobl API"` | OpenAPI title |
 | `APP_VERSION` | `"0.1.0"` | OpenAPI version |
 | `API_PREFIX` | `"/v1"` | URL prefix for all routes |
-| `CATEGORIZER_MODEL_PATH` | — | Path to `categorizer.pkl` artifact |
+| `CATEGORIZER_MODEL_PATH` | — | Folder with one categorizer per language, `models/categorizer` |
 | `BIENCODER_MODEL_PATH` | — | Path to bi-encoder ONNX directory (e.g. `models/biencoder-onnx`) |
-| `INTELLIGENCE_MODELS_PATH` | — | Path to the directory with the pay models `salary_{CC}.pkl` (e.g. `models`) |
-| `CATEGORIZER_MODEL_DIR` | — | Folder with one categorizer per language, `models/categorizer` |
-| `JOB_TITLES` | `false` | Job titles from the reviewed list, by `JOB_TITLES_PATH` (default `models/job_titles.pkl`) |
-| `SALARY_MODELS_DIR` | — | Folder with one pay model per country, `models/salary` |
+| `JOB_TITLES_PATH` | `models/job_titles.pkl` | The job-title model; used when the bi-encoder is loaded |
+| `SALARY_MODEL_PATH` | — | Folder with one pay model per country, `models/salary` |
 | `VERIFIED_LABELLING` | `false` | Labelling UI: show only `verified=true` rows when `true` |
 
 **Sync worker only:**
@@ -499,7 +488,7 @@ curl -X POST http://localhost:8001/v1/process \
 
 ### With ML models
 
-Set `CATEGORIZER_MODEL_PATH`, `BIENCODER_MODEL_PATH` and `INTELLIGENCE_MODELS_PATH` in `.env`, then restart.
+Set `CATEGORIZER_MODEL_PATH`, `BIENCODER_MODEL_PATH` and `SALARY_MODEL_PATH` in `.env`, then restart.
 
 ---
 
@@ -544,13 +533,11 @@ The files hold scikit-learn objects, so they need the version in `pyproject.toml
 .venv/bin/python scripts/score_categorizer.py --limit 0.5
 ```
 
-Compares the new models with `models/categorizer.pkl` and with the sources' own categories, on the test ads where Opus and Sonnet agree. Never tune on these ads.
-
-`categorizer.pkl` is the old LightGBM model, trained by an older version of `train_categorizer.py` (commit `2392689`).
+Compares the models with the sources' own categories, on the test ads where Opus and Sonnet agree. Never tune on these ads.
 
 ### 3. Activate the model
 
-Set `CATEGORIZER_MODEL_DIR=models/categorizer` in `.env` and restart the API.
+Set `CATEGORIZER_MODEL_PATH=models/categorizer` in `.env` and restart the API.
 
 ### 4. Evaluate against live data
 
@@ -612,13 +599,13 @@ The model learns from two sets:
 - `labelling/job-title-matches.csv`: 2,000 ads with all the titles that are right for them, as judged by Opus and Sonnet. They also set the limits. `unsure_titles` are those where the two differed; they aren't used for training.
 - 120,000 training ads whose titles Claude Haiku chose (`scripts/label_titles.py`, $3.57), stored in `category_labels.labels` under `titles`. Where Opus judged an ad again, `titles_opus` counts. New ads are also compared with these ads' titles, and the most similar ones vote.
 
-After adding jobs to the list, the labelled ads don't know them yet; the matcher then finds them only by their names. The API uses the matcher with `JOB_TITLES=true`. Results: `DEV_PLAN.md`, D12.
+After adding jobs to the list, the labelled ads don't know them yet; the matcher then finds them only by their names. Results: `DEV_PLAN.md`, D12.
 
 ## Pay prediction
 
 The API estimates the pay of ads that don't state it.
 
-**New models (`SALARY_MODELS_DIR`):** one per country for US, CA, GB, AU, SG and DE. A linear model reads the words of the ad (title, text, employer, place), a LightGBM corrects it, and a second LightGBM estimates how far off the answer is. If that is above the country's limit, no estimate is given. Pay words and numbers are removed from the text first. Singapore's estimates are monthly, all others yearly.
+The models (`SALARY_MODEL_PATH`): one per country for US, CA, GB, AU, SG and DE. A linear model reads the words of the ad (title, text, employer, place), a LightGBM corrects it, and a second LightGBM estimates how far off the answer is. If that is above the country's limit, no estimate is given. Pay words and numbers are removed from the text first. Singapore's estimates are monthly, all others yearly.
 
 They learn from ads with stated pay in the `salary` schema (built by the scripts of SalaryIndex). On the Jobl server, in the environment with scikit-learn 1.10:
 
@@ -629,8 +616,6 @@ nice .venv-new/bin/python -u scripts/train_salary.py                        # wr
 ```
 
 Training needs up to 10 GB of memory. Results: `DEV_PLAN.md`, D13.
-
-**Old models (used without `SALARY_MODELS_DIR`):** `app/services/salary_predictor.py` reads `models/salary_<country>.pkl` from `INTELLIGENCE_MODELS_PATH`. Their training scripts are deleted.
 
 ---
 
@@ -656,7 +641,7 @@ python -u scripts/load_keywords.py
 python -u scripts/assign_keywords.py
 ```
 
-Keyword matching at request time uses pgvector cosine distance, filtered by `language_code` and `category_id`. Jobs with no keyword within distance 0.5 return `keyword: null`.
+The API doesn't use these tables any more: it picks titles from `job_titles` (see [Job titles](#job-titles)).
 
 ---
 
@@ -707,7 +692,7 @@ Once satisfied, click **⏳ Pending** to reset `verified → false` for that job
 python scripts/generate_training_data.py --output data/
 ```
 
-Exports all rows from `job_labelling` (all categories) to `data/categorizer_training.csv`. These rows trained `models/categorizer.pkl`; the new models use `category_labels` instead.
+Exports all rows from `job_labelling` (all categories) to `data/categorizer_training.csv`. These rows trained the old categorizer; today's models use `category_labels` instead.
 
 ---
 

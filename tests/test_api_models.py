@@ -5,10 +5,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.router import api_router
-from app.api.v1 import embed as embed_api
-from app.api.v1 import process as process_api
 from app.main import app as real_app
-from app.services.ad_models import Title
 from app.services.categorizer import OTHER, load_categorizers
 from app.services.job_titles import JobTitle
 from app.services.pay_predictor import Pay
@@ -30,14 +27,6 @@ class Categorizer:
     def predict_many(self, ads):
         self.seen += ads
         return [(9, self.confidence)]
-
-
-class OldCategorizer:
-    def is_ready(self):
-        return True
-
-    def predict(self, title, text):
-        return {"id": 15, "title": "Retail, Wholesale & Customer Service", "confidence": 0.7}
 
 
 class Encoder:
@@ -71,30 +60,20 @@ class PayModels:
         return Pay(50000.0, 60000.0, "yearly", 0.1) if country == "DE" else None
 
 
-class OldPay:
-    def is_ready(self):
-        return True
-
-    def predict(self, **ad):
-        return {"salary_min": 1.0, "salary_max": 2.0, "salary_period": "yearly"}
-
-
 @pytest.fixture
-def api(monkeypatch):
-    """The API as it is today: old models only."""
-    for module in (process_api, embed_api):
-        monkeypatch.setattr(module, "nearest_keyword", lambda embedding, lang, category: Title(5, f"old {lang} {category}", 0.3))
+def bare():
+    """The API without categories, titles and pay."""
     app = FastAPI()
     app.include_router(api_router, prefix="/v1")
-    app.state.categorizer, app.state.biencoder, app.state.salary_predictor = OldCategorizer(), Encoder(), OldPay()
+    app.state.biencoder = Encoder()
     return app
 
 
 @pytest.fixture
-def new(api):
-    api.state.categorizers = {lang: Categorizer(0.9) for lang in ("en", "de", "fr", "es", "gr")}
-    api.state.job_titles, api.state.pay_predictor, api.state.salary_predictor = Titles(), PayModels(), None
-    return api
+def new(bare):
+    bare.state.categorizers = {lang: Categorizer(0.9) for lang in ("en", "de", "fr", "es", "gr")}
+    bare.state.job_titles, bare.state.pay_predictor = Titles(), PayModels()
+    return bare
 
 
 def process(app, lang, **fields):
@@ -105,21 +84,19 @@ def process(app, lang, **fields):
 
 
 @pytest.mark.parametrize("lang", ["en", "fr"])
-def test_without_the_settings_english_and_french_are_as_before(api, lang):
-    r = process(api, lang, country_code="US")
-    assert r["category"] == {"id": 15, "title": "Retail, Wholesale & Customer Service", "confidence": 0.7}
-    assert r["keyword"] == {"canonical_id": 5, "title": f"old {lang} 15", "distance": 0.3}
-    assert r["salary_prediction"]["salary_max"] == 2
-    r = process(api, lang, category_id=3)
-    assert r["category"] == {"id": 3, "title": "", "confidence": None} and r["keyword"]["title"] == f"old {lang} 3"
+def test_without_models_english_and_french_get_clean_text_and_vector(bare, lang):
+    r = process(bare, lang, country_code="US", original_category="Care")
+    assert r["category"] is None and r["keyword"] is None and r["salary_prediction"] is None
+    assert r["description_clean"] and r["embedding"]
+    assert process(bare, lang, category_id=3)["category"] == {"id": 3, "title": "", "confidence": None}
 
 
 @pytest.mark.parametrize("lang", ["de", "es", "gr", "it"])
-def test_without_the_settings_other_languages_are_as_before(api, lang):
-    r = process(api, lang, original_category="Pflege", category_id=9)
+def test_a_language_without_a_model_keeps_the_sources_category(bare, lang):
+    r = process(bare, lang, original_category="Pflege", category_id=9)
     assert r["category"] == {"id": None, "title": "Pflege", "confidence": None}
     assert r["keyword"] is None and r["salary_prediction"] is None and r["embedding"]
-    assert process(api, lang)["category"]["id"] == 22
+    assert process(bare, lang)["category"]["id"] == 22
 
 
 @pytest.mark.parametrize("lang", ["en", "de", "fr", "es", "gr"])
@@ -163,13 +140,14 @@ def test_pay_is_only_estimated_when_not_stated(new):
     assert process(new, "fr", country_code="FR")["salary_prediction"] is None
 
 
-def test_a_missing_model_leaves_its_language_as_before(new):
+def test_a_missing_model_only_affects_its_language(new):
     del new.state.categorizers["de"], new.state.categorizers["fr"]
     assert process(new, "de", original_category="Pflege")["category"]["id"] is None
-    assert process(new, "fr")["category"]["id"] == 15
+    r = process(new, "fr", original_category="Santé")
+    assert r["category"] is None and r["description_clean"] and r["embedding"]
     new.state.job_titles = None
-    assert process(new, "en")["keyword"]["title"] == "old en 9"
-    assert process(new, "es")["keyword"] is None
+    r = process(new, "en")
+    assert r["keyword"] is None and r["category"]["id"] == 9
 
 
 def test_a_failing_model_does_not_stop_the_answer(new):
@@ -178,7 +156,7 @@ def test_a_failing_model_does_not_stop_the_answer(new):
             raise RuntimeError
 
     new.state.categorizers = dict.fromkeys(["en", "de"], Broken())
-    assert process(new, "en")["category"]["id"] == 15
+    assert process(new, "en")["category"] is None
     assert process(new, "de", original_category="Pflege")["category"]["title"] == "Pflege"
 
 
@@ -204,9 +182,9 @@ def test_embed_uses_the_same_titles(new):
     assert new.state.job_titles.asked[-1][2:4] == (None, 0.0)
 
 
-def test_embed_without_the_settings_is_as_before(api):
-    r = TestClient(api).post("/v1/embed", json={"title": ADS["en"][0], "description": ADS["en"][1]}).json()
-    assert r["keyword"]["title"] == "old en None"
+def test_embed_without_models_only_makes_the_vector(bare):
+    r = TestClient(bare).post("/v1/embed", json={"title": ADS["en"][0], "description": ADS["en"][1]}).json()
+    assert r["keyword"] is None and r["embedding"] and r["language"] == "en"
 
 
 def test_a_broken_model_file_is_left_out(tmp_path):

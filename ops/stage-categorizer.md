@@ -221,13 +221,21 @@ Release in this order:
    .venv/bin/pip install scikit-learn==1.10.0
    ```
 
-   Add these lines to `~/Jobl/.env`:
+   In `~/Jobl/.env`, **before the restart**:
 
-   ```
-   CATEGORIZER_MODEL_DIR=models/categorizer
-   JOB_TITLES=true
-   SALARY_MODELS_DIR=models/salary
-   ```
+   - Change this line (it was `models/categorizer.pkl`):
+
+     ```
+     CATEGORIZER_MODEL_PATH=models/categorizer
+     ```
+
+   - Replace `INTELLIGENCE_MODELS_PATH=models` with:
+
+     ```
+     SALARY_MODEL_PATH=models/salary
+     ```
+
+   With the old lines Jobl would start, but give no categories and no pay estimates.
 
    Then restart. Answers stop for about 20 seconds. Ads the Parser handles in that time are saved without Jobl, with the source's text and category.
 
@@ -246,7 +254,11 @@ Release in this order:
 
    The migration comes before the restart. It only adds five rows, switched off.
 
-**Way back:** remove the three lines from `.env` and restart Jobl. Today's models give the same answers on the new scikit-learn (checked in D10), so it can stay.
+**No way back** (your decision, 31 December): the old categoriser, title matching and pay models are out of the code. After step 2 works, delete their files on the Jobl server:
+
+```
+cd ~/Jobl/models && rm categorizer.pkl salary_??.pkl salary_categories.json salary_metrics.json
+```
 
 ## R8. Switch Jobl on for the three boards (waits for R7)
 

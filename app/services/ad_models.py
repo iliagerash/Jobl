@@ -1,12 +1,10 @@
-"""Category, job title and pay of an ad by the new models (DEV_PLAN.md D14), for /v1/process and /v1/embed.
+"""Category, job title and pay of an ad by the models (DEV_PLAN.md D14), for /v1/process and /v1/embed.
 
-Each function answers None when its model isn't there or fails; the caller then does what it did without it.
+Each function answers None when its model isn't there or fails; the caller then leaves that field out.
 """
 
 import logging
 from typing import Any, NamedTuple
-
-from sqlalchemy import text as sa_text
 
 from app.services.categorizer import OTHER, SURE_CATEGORY, category_text
 from app.services.job_titles import vector_text
@@ -64,25 +62,6 @@ def job_title(models: Any, language: str, title: str, category: Category | None,
         logger.exception("job title matching failed")
         return None
     return Title(found.title_id, found.title, round((1 - found.confidence) * DISTANCE_PER_SCORE, 4)) if found else None
-
-
-def nearest_keyword(embedding: list[float], language: str, category_id: int | None) -> Title | None:
-    """The old way: the nearest row of keywords by the vector of title and text."""
-    from app.db.session import SessionLocal
-
-    try:
-        with SessionLocal() as db:
-            row = db.execute(sa_text(f"""
-                SELECT k.canonical_id, k.title, CAST(:vec AS vector) <=> k.embedding AS distance
-                  FROM keywords k
-                 WHERE k.language_code = :lang {"AND k.category_id = :cat_id" if category_id else ""} AND k.embedding IS NOT NULL
-                 ORDER BY CAST(:vec AS vector) <=> k.embedding
-                 LIMIT 1
-            """), {"vec": "[" + ",".join(f"{x:.6f}" for x in embedding) + "]", "lang": language, "cat_id": category_id}).first()
-    except Exception:
-        logger.exception("keyword matching failed")
-        return None
-    return Title(row.canonical_id, row.title, round(float(row.distance), 4)) if row and row.distance <= 0.5 else None
 
 
 def pay(models: Any, country: str | None, title: str, html: str, category: Category | None, **ad: Any) -> Pay | None:

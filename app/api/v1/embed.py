@@ -2,7 +2,7 @@ from bs4 import BeautifulSoup
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.services.ad_models import Category, Title, categorize, job_title, knows_titles, nearest_keyword
+from app.services.ad_models import Category, Title, categorize, job_title, knows_titles
 from app.services.language import detect_language_code
 
 router = APIRouter()
@@ -59,8 +59,6 @@ def embed(body: EmbedRequest, request: Request) -> EmbedResponse:
         else:
             category = categorize(request.app.state, lang, body.title, plain_text) if plain_text else None
         found = job_title(request.app.state, lang, body.title, category, body.country)
-    elif lang:
-        found = nearest_keyword(embedding, lang, body.category_id)
     keyword = KeywordOut(canonical_id=found.id, title=found.title, distance=found.distance) if found else None
 
     return EmbedResponse(embedding=embedding, language=lang, keyword=keyword)
