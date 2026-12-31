@@ -551,12 +551,11 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 #### D18. After release 2 (waits for R8)
 
 - Check live answers for each language, the error logs and memory, and new ads on Trabajo, UJob, JobDE and MyCarriera.
-- Categorise and match all SalaryIndex ads in the `salary` schema, and report how many still need Haiku. SalaryIndex continues with Task 6.
+- Categorising and matching the SalaryIndex ads moved to `SalaryIndex/DEV_PLAN.md`, Task 5 (31 December 2026).
 
 **So far, 31 December 2026**
 
 - **Live check, first 45 minutes after R8:** no errors in Jobl's log, 2.8 GB per worker. New ads on Trabajo, MyCarriera, Workus and UK Job Desk have the new categories and titles. Ads for UJob and JobDE that went through Jobl haven't come in yet, so German and French live answers are still to be checked.
-- **SalaryIndex:** `SalaryIndex/salary/scripts/04-run.sh` gives every kept ad its category and title, free, into `salary.ad_jobs` and `salary.title_matches`. A trial on 2,000 ads worked: 93 to 98% had a sure category and 61 to 81% a title, depending on the country. All 929,339 ads (521,008 different titles) take about 5 hours. It waits for R9, so that it uses the newly trained model.
 
 #### D19. Vectors only where they are used (waits for R7; released in R9)
 
@@ -599,7 +598,7 @@ Owner, 31 December 2026. Jobl makes a vector for every ad, from the time when it
 - 200 recent ads the old and new way: category, title, pay, text and email must be identical. The vectors must be practically the same (cosine similarity at least 0.99 for every ad); they may differ slightly where an email address was hidden in the text.
 - The speed test again with the real mix.
 
-**Result, 31 December 2026.** Built in both repos, not released yet.
+**Result, 31 December 2026.** Built in both repos and released the same day (R9). `jobs` went from 21 to 13 GB, and the retrained title matching gave 74% of the test ads a title, 95.3% of them right.
 
 - **200 recent ads, old and new way:** category, title, pay, text and email are identical for all 200. 194 vectors are exactly the same and 198 are above 0.99. The other two are at 0.985 and 0.982, below the limit set above. Both calls detect the same language there; the exact cause wasn't traced. Leaving out the language label alone changes a vector more than that, so it's accepted.
 - **Speed with the real mix** (every third ad also asks for its vector), only 2 workers and other work on the server: 153 ads a minute with 6 at once, 195 with 12. The busiest hour needs about 62. The slowest call took 11.5 s; the Parser waits 30.
