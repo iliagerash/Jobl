@@ -197,11 +197,24 @@ Then I start the run and check the result (D9).
 
 You left this to me. Every title was proofread and the list is loaded; the result is in `DEV_PLAN.md`, D11. If you ever see a wrong title, tell me which one, or correct it in `labelling/job-titles.csv` and tell me it's done.
 
-## R7. Release (draft, waits for D17)
+## R7. Release (draft; steps 2 and 3 wait for D17)
 
-Read the list of changes from D17, then release in this order:
+Release in this order:
 
-1. **Jobl:** commit, push, `git pull` on the Jobl server, install the pinned scikit-learn (command added in D17), add these to `.env`, then `sudo systemctl restart jobl-api`:
+1. **Boards.** This step doesn't wait for D17. In each repo commit, push, and run:
+
+   | Repo | Command |
+   | --- | --- |
+   | MyCarriera, Workus | `pnpm deploy:all --migrate` |
+   | JobRadars, SnapJobSearch | `pnpm deploy:all` |
+   | Trabajo | `pnpm deploy:all --migrate && pnpm jobs:reindex --board trabajo --remote` |
+   | UJob | `pnpm deploy:all --migrate && pnpm jobs:reindex --board ujob --remote` |
+   | JobDE | `pnpm deploy:all --migrate && pnpm jobs:reindex --board jobde --remote` |
+
+   `jobs:reindex` refills the search index and shows its progress. Until it finishes, the search on that board misses older ads, so run it straight after the deploy. If it stops, run it again.
+
+   For Trabajo, UJob and JobDE also run `git pull` in the repo on rekrut: the import there has to pass the titles on.
+2. **Jobl:** read the list of changes from D17 first. Then commit, push, `git pull` on the Jobl server, install the pinned scikit-learn (command added in D17), add these to `.env`, then `sudo systemctl restart jobl-api`:
 
    ```
    CATEGORIZER_MODEL_DIR=models/categorizer
@@ -209,8 +222,7 @@ Read the list of changes from D17, then release in this order:
    SALARY_MODELS_DIR=models/salary
    ```
 
-2. **Trabajo, UJob and JobDE:** commit, then `pnpm deploy:all --migrate`, then refill the search index (command added in D17). Deploy any other board repo that D16 changed.
-3. **Parser**, only after step 1: commit, push, then on the Parser server:
+3. **Parser**, only after step 2: commit, push, then on the Parser server:
 
    ```
    cd ~/Parser && git pull && ~/.local/bin/uv sync --frozen --no-dev

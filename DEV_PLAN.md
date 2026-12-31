@@ -496,6 +496,16 @@ Today's model is scored on those of the ads for which it had saved an estimate (
 - MyCarriera and Workus: fill their `keywords` tables from the new list, so that the new titles are shown and can be searched (D14). Before the boards get the first new titles, so ahead of Jobl in R7.
 - Turn `***email_hidden***` into readable text, and do the same on the other boards that receive cleaned English ads and don't handle it yet.
 
+**Result, 31 December 2026.** Built in seven board repos; not deployed (R7, step 1).
+
+- **Trabajo, UJob, JobDE:** the title's id, name and distance are imported (migrations 0029, 0026, 0026). The search finds an ad by its title too, and the suggestions list Jobl's titles first.
+- **Search index:** the migration makes it again, empty. `pnpm jobs:reindex` refills it, newest ads first, with progress; it can be repeated or continued. Until it has run, the search finds only ads imported since. Active ads on 31 December: 38,207 (Trabajo), 23,103 (UJob), 58,170 (JobDE).
+- **MyCarriera** (migration 0058): its list gets the 344 new titles and 66 older ones it lacked, and 621 rows get their new name or category. Live ads and CVs with a renamed title are renamed too. Row ids stay.
+- **Workus** (migration 0050): the whole list again, with the titles' own ids. This also fixes an older bug: a title picked from the suggestions searched for a different one ("Store Manager" found Solution Architect jobs). On the UK board, all 7,366 ads whose title id was in the old table were affected.
+- **`***email_hidden***`** becomes "(email hidden)", or the same in the board's language, when an ad is imported: Trabajo, UJob, JobDE, MyCarriera, JobRadars and SnapJobSearch. Up to 14% of the newest ads had the marker (JobRadars New Zealand). Ads already on the boards keep it until they expire. JobSpire, JobsUA and JobLocator get no such ads; Workus handled it already.
+- **Checked:** type checks and tests of all seven repos; import, suggestions, search and refill on local copies of the three boards.
+- **Open, owner's decision:** whether JobDE shows pay estimates. Not built.
+
 #### D17. Check before release 2
 
 - Send 1,000 recent ads through the old and new code. List what changes per language and board. **This is the last stop before live boards are affected.**
