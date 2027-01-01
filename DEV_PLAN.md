@@ -150,7 +150,7 @@ Both models are scored on the same ads, except Germany. On all new test ads, inc
 - About 70 ads per source gives a margin of roughly 12 points either way.
 - XING and Reed send no category. Jobfind and Kariera mostly have none or "Other".
 
-The ads and labels are in `~/Work/SalaryIndex/salary/test-ads/`.
+The ads and labels were deleted on 1 January 2027; the results are in this section.
 
 ### 1.11 How precise the confidence is
 
